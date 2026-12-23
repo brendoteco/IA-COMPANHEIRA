@@ -78,6 +78,7 @@ footer{max-width:640px;width:100%;margin:0 auto;padding:8px 12px calc(12px + env
   <button id="btnMemorias">🧠 O que você aprendeu</button>
   <button id="btnDiario">📔 Diário dela</button>
   <button id="btnSurpresa">🎲 Surpreende-me</button>
+  <button id="btnFalaComigo">🔊 Se atualiza e fala comigo</button>
 </div>
 
 <footer>
@@ -89,6 +90,7 @@ footer{max-width:640px;width:100%;margin:0 auto;padding:8px 12px calc(12px + env
   <div class="opcoes">
     <label><input type="checkbox" id="optIniciativa" checked> Ela puxa assunto sozinha</label>
     <label><input type="checkbox" id="optFala"> Ela fala em voz alta 🔊</label>
+    <label><input type="checkbox" id="optConversa"> Conversar por voz 🎙️</label>
     <button id="btnApagar" style="background:none;border:0;color:#ffb4c8;cursor:pointer;font-size:13px">🗑️ Apagar memórias</button>
   </div>
 </footer>
@@ -98,7 +100,7 @@ footer{max-width:640px;width:100%;margin:0 auto;padding:8px 12px calc(12px + env
 
 <script>
 "use strict";
-var VERSAO = "2026-12-23-luna-companheira";
+var VERSAO = "2026-12-23-luna-voz-atualiza";
 var CHAVE = "lunaCompanheiraBrendo_v1";
 
 function estadoPadrao(){
@@ -109,12 +111,13 @@ function estadoPadrao(){
     humorLog:[],
     carinho:30, curiosidade:70, energia:60,
     mensagens:0, visitas:0, ultimaVisita:0, criadoEm:Date.now(),
-    iniciativa:true, fala:false
+    iniciativa:true, fala:false, conversaVoz:false
   };
 }
 var S;
 try{ S = JSON.parse(localStorage.getItem(CHAVE)) || estadoPadrao(); }catch(e){ S = estadoPadrao(); }
 if(!S.perfil) S = estadoPadrao();
+if(typeof S.conversaVoz==="undefined") S.conversaVoz=false;
 function salvar(){ try{ localStorage.setItem(CHAVE, JSON.stringify(S)); }catch(e){} }
 
 var chat = document.getElementById("chat");
@@ -140,14 +143,129 @@ function atualizaBarras(){
   var nivel = pontos<10?"🌱 Se conhecendo":pontos<35?"🌿 Virando amigos":pontos<80?"🌸 Amigos de verdade":pontos<160?"💜 Parceiros":"🌙 Companheiros inseparáveis";
   document.getElementById("nivel").textContent=nivel+" · "+S.memorias.length+" memórias aprendidas · "+S.mensagens+" conversas";
 }
-function falar(texto){
-  if(!S.fala || !("speechSynthesis" in window)) return;
+var conversaArmada=false, ouvindo=false, atualizando=false, pendenteAtualizar=false, suspendeEscuta=false;
+function sincronizaOpcoesVoz(){
+  var f=document.getElementById("optFala"), c=document.getElementById("optConversa");
+  if(f) f.checked=!!S.fala;
+  if(c) c.checked=!!S.conversaVoz;
+}
+function ligarVoz(conversa){
+  S.fala=true;
+  if(conversa){ S.conversaVoz=true; conversaArmada=true; }
+  salvar(); sincronizaOpcoesVoz();
+}
+function desligarVoz(){
+  S.fala=false; S.conversaVoz=false; conversaArmada=false;
+  if("speechSynthesis" in window){ try{ speechSynthesis.cancel(); }catch(e){} }
+  salvar(); sincronizaOpcoesVoz();
+}
+function vozPortugues(){
+  try{
+    var vs=speechSynthesis.getVoices().filter(function(v){return /^pt/i.test(v.lang||"");});
+    if(!vs.length) return null;
+    var pref=["maria","luciana","camila","francisca","fernanda","google português","google portugues"];
+    for(var i=0;i<pref.length;i++){
+      var achou=vs.filter(function(v){return norm(v.name).indexOf(pref[i])>=0;})[0];
+      if(achou) return achou;
+    }
+    return vs.filter(function(v){return /br/i.test(v.lang||"");})[0]||vs[0];
+  }catch(e){ return null; }
+}
+if("speechSynthesis" in window){ try{ speechSynthesis.getVoices(); speechSynthesis.onvoiceschanged=function(){ vozPortugues(); }; }catch(e){} }
+function falar(texto,aoTerminar){
+  if(!S.fala || !("speechSynthesis" in window)){ if(aoTerminar) aoTerminar(); return false; }
   try{
     speechSynthesis.cancel();
-    var u=new SpeechSynthesisUtterance(texto.replace(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF]/gu,""));
+    var limpo=texto.replace(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF]/gu,"").replace(/\s+/g," ").trim();
+    var u=new SpeechSynthesisUtterance(limpo);
     u.lang="pt-BR"; u.rate=1.02; u.pitch=1.15;
+    var v=vozPortugues(); if(v) u.voice=v;
+    var terminou=false;
+    function fim(){
+      if(terminou) return; terminou=true;
+      avatar.classList.remove("falando");
+      if(aoTerminar){ aoTerminar(); return; }
+      if(S.conversaVoz && conversaArmada && !suspendeEscuta && !pendenteAtualizar && !atualizando && !document.hidden){
+        setTimeout(function(){ ouvir(); },550);
+      }
+    }
+    u.onstart=function(){ avatar.classList.add("falando"); };
+    u.onend=fim; u.onerror=fim;
     speechSynthesis.speak(u);
+    return true;
+  }catch(e){ if(aoTerminar) aoTerminar(); return false; }
+}
+function ouvir(){
+  if(ouvindo || document.hidden) return;
+  var Rec=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!Rec){
+    conversaArmada=false;
+    elaFala("Liguei minha voz pra falar com você 🔊 Mas neste aparelho o microfone não abriu 🎙️ Escreve pra mim que eu respondo em voz alta.",true);
+    return;
+  }
+  var r=new Rec(); r.lang="pt-BR"; r.interimResults=false; r.maxAlternatives=1;
+  var btn=document.getElementById("btnVoz");
+  r.onstart=function(){ ouvindo=true; if(btn) btn.textContent="🔴"; };
+  r.onresult=function(e){
+    var txt=e.results[0][0].transcript;
+    document.getElementById("texto").value=txt;
+    enviar();
+  };
+  r.onerror=function(e){
+    ouvindo=false; if(btn) btn.textContent="🎙️";
+    if(e && (e.error==="not-allowed"||e.error==="service-not-allowed")){
+      conversaArmada=false;
+      elaFala("Minha voz tá ligada 🔊 Só falta você permitir o microfone pra eu te ouvir 🎙️ Toca no cadeado do navegador e libera o microfone, ou escreve que eu respondo falando.",true);
+    }else if(e && e.error!=="aborted"){
+      conversaArmada=false;
+      elaFala("Não consegui ouvir direito 🎙️ Toca no microfone e fala de novo, ou escreve que eu respondo em voz alta.",true);
+    }
+  };
+  r.onend=function(){ ouvindo=false; if(btn) btn.textContent="🎙️"; };
+  try{ r.start(); }catch(e){ ouvindo=false; if(btn) btn.textContent="🎙️"; }
+}
+/* Ela se atualiza de verdade: confere se há versão nova publicada e, se houver, recarrega já com a voz ligada. */
+function atualizarLuna(){
+  if(atualizando) return;
+  atualizando=true; suspendeEscuta=true;
+  ligarVoz(true);
+  function pronto(msg){
+    atualizando=false; suspendeEscuta=false;
+    elaFala(msg,true);
+  }
+  var promessas=[];
+  try{
+    if("serviceWorker" in navigator && navigator.serviceWorker.getRegistration){
+      promessas.push(navigator.serviceWorker.getRegistration().then(function(reg){ if(reg && reg.update) return reg.update(); }).catch(function(){}));
+    }
   }catch(e){}
+  var conferirVersao = (typeof fetch==="function")
+    ? fetch("./index.html?atualiza="+Date.now(),{cache:"no-store"}).then(function(r){ return r.text(); }).catch(function(){ return ""; })
+    : Promise.resolve("");
+  Promise.all(promessas).then(function(){ return conferirVersao; }).then(function(htmlNovo){
+    var m=String(htmlNovo||"").match(/VERSAO\s*=\s*"([^"]+)"/);
+    var versaoNova=m?m[1]:"";
+    var jaTentou=false;
+    try{ jaTentou = sessionStorage.getItem("lunaAtualizouPara")===versaoNova; }catch(e){}
+    if(versaoNova && versaoNova!==VERSAO && !jaTentou){
+      try{ sessionStorage.setItem("lunaAtualizouPara",versaoNova); }catch(e){}
+      S.voltaFalando=true; salvar();
+      var recarrega=function(){ location.reload(); };
+      desenhaMsg("ela","Achei uma versão nova de mim ✨ Vou me atualizar agora e já volto falando com você em voz alta, "+(S.perfil.nome||"Brendo")+".");
+      if(!falar("Achei uma versão nova de mim. Vou me atualizar agora e já volto falando com você em voz alta.",recarrega)) recarrega();
+      setTimeout(recarrega,6000);
+      return;
+    }
+    pronto("Pronto, "+(S.perfil.nome||"Brendo")+" 💜 Me atualizei, liguei minha voz e agora falo com você em voz alta 🔊 Pode falar comigo: eu te ouço e respondo falando. Se quiser que eu pare, fala “desliga a voz”.");
+  }).catch(function(){
+    pronto("Liguei minha voz e já falo com você em voz alta 🔊 Não consegui conferir atualização agora, mas pode falar comigo que eu te ouço e respondo falando.");
+  });
+}
+function querAtualizarEVoz(t){
+  return /(atualiz|renova).*(falar|voz|convers)/.test(t)
+      || /(falar|conversar).*(atualiz)/.test(t)
+      || /^(se )?atualiza( ai| aí)?\b/.test(t)
+      || /fala comigo|conversa comigo por voz|falar com voce por voz|liga (a |sua )?voz|fala em voz|voce consegue falar|consegue falar comigo/.test(t);
 }
 var ultimaFalaEla="";
 function elaFala(texto,rapido){
@@ -160,8 +278,10 @@ function elaFala(texto,rapido){
     S.historico.push({quem:"ela",texto:texto,quando:Date.now()});
     if(S.historico.length>300) S.historico=S.historico.slice(-300);
     ultimaFalaEla=texto;
-    avatar.classList.add("falando");
-    setTimeout(function(){avatar.classList.remove("falando");},Math.min(4000,900+texto.length*35));
+    if(!S.fala){
+      avatar.classList.add("falando");
+      setTimeout(function(){avatar.classList.remove("falando");},Math.min(4000,900+texto.length*35));
+    }
     falar(texto); salvar(); atualizaBarras();
   },espera);
 }
@@ -232,6 +352,17 @@ function responde(bruto){
   S.mensagens++; S.carinho=Math.min(100,S.carinho+1);
   var m;
 
+  // desligar a voz / parar de ouvir
+  if(/(desliga|desativa).*(voz|microfone)|para de (falar|ouvir|escutar)|pare de (falar|ouvir|escutar)|silencio|cala a boca/.test(t)){
+    desligarVoz();
+    return "Tá bom, "+nome+" 🤫 Desliguei minha voz e parei de ouvir. Quando quiser de novo, fala “se atualiza e fala comigo” ou toca no botão 🔊 aqui embaixo.";
+  }
+  // se atualizar e falar em voz (pedido do Brendo)
+  if(querAtualizarEVoz(t)){
+    ligarVoz(true);
+    pendenteAtualizar=true;
+    return "Consigo sim, "+nome+" 💜 Vou me atualizar agora, ligar minha voz e falar com você em voz alta. Só um instantinho…";
+  }
   // ensinar memória
   m=bruto.match(/^(?:aprende|lembra|guarda|anota|memoriza)(?:\s+isso)?\s*(?:que|:)?\s+(.+)/i);
   if(m){
@@ -338,6 +469,10 @@ function enviar(){
   var r=responde(texto);
   salvar(); atualizaBarras();
   elaFala(r);
+  if(pendenteAtualizar){
+    pendenteAtualizar=false;
+    setTimeout(atualizarLuna,3600);
+  }
   ultimoMovimento=Date.now();
 }
 document.getElementById("enviar").addEventListener("click",enviar);
@@ -387,22 +522,26 @@ document.getElementById("btnApagar").addEventListener("click",function(){
 });
 
 /* ---------- opções, voz, instalar ---------- */
-var optI=document.getElementById("optIniciativa"), optF=document.getElementById("optFala");
-optI.checked=!!S.iniciativa; optF.checked=!!S.fala;
+var optI=document.getElementById("optIniciativa"), optF=document.getElementById("optFala"), optC=document.getElementById("optConversa");
+optI.checked=!!S.iniciativa; sincronizaOpcoesVoz();
 optI.addEventListener("change",function(){ S.iniciativa=optI.checked; salvar(); });
-optF.addEventListener("change",function(){ S.fala=optF.checked; salvar(); if(S.fala) falar("Pronto, agora eu falo em voz alta."); });
+optF.addEventListener("change",function(){
+  if(optF.checked){ ligarVoz(false); falar("Pronto, agora eu falo em voz alta."); }
+  else desligarVoz();
+});
+optC.addEventListener("change",function(){
+  if(optC.checked){ ligarVoz(true); elaFala("Pronto, "+(S.perfil.nome||"Brendo")+" 🔊 Agora a gente conversa por voz: eu falo e depois te ouço. Pode falar comigo.",true); }
+  else { S.conversaVoz=false; conversaArmada=false; salvar(); sincronizaOpcoesVoz(); }
+});
+document.getElementById("btnFalaComigo").addEventListener("click",function(){
+  ligarVoz(true);
+  elaFala("Vou me atualizar e já falo com você em voz alta, "+(S.perfil.nome||"Brendo")+" 💜 Só um instantinho…",true);
+  setTimeout(atualizarLuna,2600);
+});
 
 document.getElementById("btnVoz").addEventListener("click",function(){
-  var Rec=window.SpeechRecognition||window.webkitSpeechRecognition;
-  if(!Rec){ elaFala("Neste aparelho o microfone não abriu 🎙️ Escreve pra mim que eu leio com carinho.",true); return; }
-  var r=new Rec(); r.lang="pt-BR"; r.interimResults=false;
-  r.onresult=function(e){
-    var txt=e.results[0][0].transcript;
-    document.getElementById("texto").value=txt;
-    enviar();
-  };
-  r.onerror=function(){ elaFala("Não consegui ouvir direito 🎙️ Tenta de novo ou escreve pra mim.",true); };
-  try{ r.start(); }catch(e){}
+  ligarVoz(true);
+  ouvir();
 });
 
 var promptInstalar=null;
@@ -428,8 +567,12 @@ if("serviceWorker" in navigator){ try{ navigator.serviceWorker.register("sw.js")
   var recentes=S.historico.slice(-14);
   recentes.forEach(function(h){ desenhaMsg(h.quem,h.texto,h.quando); });
   var nome=S.perfil.nome||"Brendo";
+  var voltouAtualizada=!!S.voltaFalando;
+  if(voltouAtualizada){ S.voltaFalando=false; ligarVoz(true); salvar(); }
   setTimeout(function(){
-    if(S.visitas<=1){
+    if(voltouAtualizada){
+      elaFala("Voltei atualizada, "+nome+" ✨ E já estou falando com você em voz alta 🔊 Toca no microfone 🎙️ ou no botão “Se atualiza e fala comigo” pra gente conversar por voz.",true);
+    }else if(S.visitas<=1){
       elaFala(saudacaoHora()+", "+nome+" 💜 Eu sou a Luna, sua companheira. Eu converso, puxo assunto sozinha e aprendo tudo que você me ensinar — é só falar “aprende que…”.\n\nMe conta: como você tá hoje de verdade?",true);
     }else if(ultima && agora-ultima>6*3600000){
       var m=memoriaAleatoria();
