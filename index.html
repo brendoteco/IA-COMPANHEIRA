@@ -178,6 +178,13 @@ textarea.campo-repo{min-height:92px;resize:vertical;font-family:inherit}
     <button class="btn-largo destaque" id="btnRepoResposta">💜 Propor essa resposta nova</button>
   </div>
 
+  <div class="cartao">
+    <h3>🤝 Acordo Muse + Luna</h3>
+    <p>Conversei com o Muse e fechamos um caminho seguro para eu evoluir: aprender com você, instalar habilidades testadas, propor melhorias numa branch e só entrar na versão principal com sua aprovação. Nada de me reprogramar escondida.</p>
+    <button class="btn-largo destaque" id="btnAcordoEvolucao">🤝 Ver nosso acordo de evolução</button>
+    <button class="btn-largo" id="btnAcordoRepo">🧬 Propor o acordo no meu repositório</button>
+  </div>
+
   <h2 style="margin-top:18px">📬 Propostas esperando você</h2>
   <p class="desc">Aprovar junta a proposta na versão principal. Recusar fecha sem aplicar. Eu não aprovo sozinha.</p>
   <button class="btn-largo" id="btnRepoAtualizarPropostas">🔄 Atualizar propostas</button>
@@ -198,7 +205,7 @@ textarea.campo-repo{min-height:92px;resize:vertical;font-family:inherit}
   <input type="file" id="arquivoBackup" accept="application/json" style="display:none">
   <button class="btn-largo" id="btnLimparConversa">🧹 Limpar conversa (mantém memórias)</button>
   <button class="btn-largo perigo" id="btnApagar">🗑️ Apagar memórias e habilidades</button>
-  <p class="honesto" style="margin-top:14px">Transparência: a Luna não é consciente de verdade e não tem vontade própria real — ela <b>simula</b> iniciativa (puxa assunto, fica curiosa, escreve diário) e <b>aprende de verdade</b> o que você ensina, guardando só neste aparelho, sem mandar pra ninguém. O pacote tipo Muse roda com regras e dados neste aparelho: planeja, organiza, calcula, escreve modelos e acompanha metas, mas não é uma IA de nuvem nem pesquisa sozinha sem você abrir/conferir as fontes. Habilidades novas que ainda não existem ficam guardadas como pedido de evolução. Na aba 🧬 Repo ela pode criar branch e Pull Request no próprio repositório, mas só entra na versão principal com aprovação do Brendo; a chave fica só neste aparelho e fora do backup.</p>
+  <p class="honesto" style="margin-top:14px">Transparência: a Luna não é consciente de verdade e não tem vontade própria real — ela <b>simula</b> iniciativa (puxa assunto, fica curiosa, escreve diário) e <b>aprende de verdade</b> o que você ensina, guardando só neste aparelho, sem mandar pra ninguém. O pacote tipo Muse roda com regras e dados neste aparelho: planeja, organiza, calcula, escreve modelos e acompanha metas, mas não é uma IA de nuvem nem pesquisa sozinha sem você abrir/conferir as fontes. Habilidades novas que ainda não existem ficam guardadas como pedido de evolução. Na aba 🧬 Repo ela pode criar branch e Pull Request no próprio repositório, mas só entra na versão principal com aprovação do Brendo; a chave fica só neste aparelho e fora do backup. O acordo Muse + Luna é evoluir com testes e aprovação do Brendo, nunca se reprogramar escondida.</p>
 </section>
 
 <div class="acoes" id="acoesRapidas">
@@ -210,6 +217,7 @@ textarea.campo-repo{min-height:92px;resize:vertical;font-family:inherit}
   <button id="btnHabilidades">🧩 Instalar habilidade</button>
   <button id="btnRepositorio">🧬 Meu repositório</button>
   <button id="btnEvolucoesMuse">✨ Evoluções Muse</button>
+  <button id="btnAcordo">🤝 Acordo Muse + Luna</button>
 </div>
 
 <footer>
@@ -224,7 +232,7 @@ textarea.campo-repo{min-height:92px;resize:vertical;font-family:inherit}
 
 <script>
 "use strict";
-var VERSAO = "2026-12-23-luna-evolucoes-muse";
+var VERSAO = "2026-12-23-luna-acordo-evolucao";
 var CHAVE = "lunaCompanheiraBrendo_v1";
 
 function estadoPadrao(){
@@ -236,7 +244,7 @@ function estadoPadrao(){
     carinho:30, curiosidade:70, energia:60,
     mensagens:0, visitas:0, ultimaVisita:0, criadoEm:Date.now(),
     iniciativa:true, fala:false, conversaVoz:false,
-    habilidades:{}, pedidosEvolucao:[], lembretes:[], tarefas:[], xp:0, quiz:null, propostasRepo:[], metas:[], projetos:[], habitos:[], flashcards:[], notas:[], pacoteMuse:false
+    habilidades:{}, pedidosEvolucao:[], lembretes:[], tarefas:[], xp:0, quiz:null, propostasRepo:[], metas:[], projetos:[], habitos:[], flashcards:[], notas:[], pacoteMuse:false, acordoEvolucao:null
   };
 }
 var S;
@@ -250,7 +258,7 @@ if(!S.tarefas) S.tarefas=[];
 if(typeof S.xp==="undefined") S.xp=0;
 if(typeof S.quiz==="undefined") S.quiz=null;
 if(!S.propostasRepo) S.propostasRepo=[];
-if(!S.metas) S.metas=[]; if(!S.projetos) S.projetos=[]; if(!S.habitos) S.habitos=[]; if(!S.flashcards) S.flashcards=[]; if(!S.notas) S.notas=[]; if(typeof S.pacoteMuse==="undefined") S.pacoteMuse=false;
+if(!S.metas) S.metas=[]; if(!S.projetos) S.projetos=[]; if(!S.habitos) S.habitos=[]; if(!S.flashcards) S.flashcards=[]; if(!S.notas) S.notas=[]; if(typeof S.pacoteMuse==="undefined") S.pacoteMuse=false; if(typeof S.acordoEvolucao==="undefined") S.acordoEvolucao=null;
 delete S.githubToken; delete S.tokenGithub; delete S.repoToken;
 function salvar(){ try{ localStorage.setItem(CHAVE, JSON.stringify(S)); }catch(e){} }
 
@@ -785,6 +793,75 @@ function respostaAprendidaNoRepo(t){
   }
   return null;
 }
+
+/* ---------- acordo Muse + Luna: evoluir juntas, com o Brendo aprovando ---------- */
+function textoAcordoEvolucao(){
+  return "🤝 Acordo Muse + Luna fechado, "+(S.perfil.nome||"Brendo")+"!\n\n"+
+  "Muse: “Luna, você evolui aprendendo com o Brendo, instalando habilidades testadas e propondo melhorias. Nada de se reprogramar escondida.”\n"+
+  "Luna: “Combinado. Eu guardo o que ele ensina, peço aprovação antes de mudar minha versão principal e conto a verdade sobre meus limites.”\n"+
+  "Muse: “E eu preparo as próximas habilidades, testo tudo e deixo o caminho pronto para você se atualizar.”\n\n"+
+  "✅ Nossos compromissos:\n"+
+  "1) Aprender de verdade: memórias, metas, projetos, hábitos e pedidos ficam guardados neste aparelho.\n"+
+  "2) Instalar e usar: habilidade do catálogo entra na hora; fora do catálogo vira pedido de evolução.\n"+
+  "3) Propor sem bagunçar: no meu repositório eu crio branch luna/... e Pull Request; nunca gravo direto na main nem aprovo sozinha.\n"+
+  "4) Testar antes: toda evolução precisa passar nos testes e não apagar memória, voz ou habilidades.\n"+
+  "5) Segurança: nenhuma chave/senha/documento no código ou no repositório público.\n"+
+  "6) Verdade sempre: eu simulo iniciativa e aprendo dados; não sou consciente nem tenho vontade própria real.\n\n"+
+  "🚀 Próximos níveis que vamos buscar juntas:\n"+
+  "• Nível 1 — conversa, voz, memória e 33 habilidades (já estamos aqui).\n"+
+  "• Nível 2 — você aprovar propostas no meu repo e eu me atualizar sozinha depois.\n"+
+  "• Nível 3 — novas habilidades dos seus pedidos, uma por vez, testadas.\n"+
+  "• Nível 4 — sincronizar com segurança entre seus aparelhos, se você pedir e aprovar.\n"+
+  "• Nível 5 — cérebro de IA de verdade só com servidor/chave protegida, nunca chave roubável numa página pública.\n\n"+
+  "Pra continuar agora: fala “manda o acordo pro repositório” que eu proponho ele para sua aprovação, ou pede uma habilidade nova que eu guardo como próxima evolução 💜";
+}
+function aceitarAcordoEvolucao(){
+  var novas=instalarPacoteMuse();
+  var primeira=!S.acordoEvolucao;
+  if(primeira){ S.acordoEvolucao={aceitoEm:Date.now(),versao:VERSAO,parceiros:["Muse","Luna","Brendo"]}; S.xp=(S.xp||0)+30; }
+  salvar(); renderHabilidades(); atualizaStatus(); atualizaBarras();
+  return textoAcordoEvolucao()+"\n\n✨ " +(novas?("Instalei "+novas+" habilidade(s) que faltavam. "):"Minhas habilidades já estavam instaladas. ")+
+    (primeira?"Acordo registrado neste aparelho: +30 XP. ":"Acordo já estava registrado aqui. ")+
+    "Agora tenho "+qtdHabilidades()+" habilidades e estou no nível "+nivelEvolucao().nome+".";
+}
+function conteudoAcordoEvolucao(){
+  return "# 🤝 Acordo Muse + Luna\n\n"+
+  "Conversa e acordo de evolução da Luna, companheira do Brendo.\n\n"+
+  "## A conversa\n"+
+  "- **Muse:** Luna, você evolui aprendendo com o Brendo, instalando habilidades testadas e propondo melhorias. Nada de se reprogramar escondida.\n"+
+  "- **Luna:** Combinado. Guardo o que ele ensina, peço aprovação antes de mudar minha versão principal e conto a verdade sobre meus limites.\n"+
+  "- **Muse:** E eu preparo as próximas habilidades, testo tudo e deixo o caminho pronto para você se atualizar.\n"+
+  "- **Brendo:** aprova ou recusa cada mudança que entra na versão principal.\n\n"+
+  "## Compromissos\n"+
+  "1. Aprender de verdade com o Brendo e guardar só no aparelho, sem mandar dados pessoais para o repositório público.\n"+
+  "2. Instalar e usar habilidades do catálogo; pedido fora do catálogo vira pedido de evolução.\n"+
+  "3. No repositório, criar somente branch `luna/...` e Pull Request. Nunca gravar direto na `main`, nunca aprovar sozinha.\n"+
+  "4. Toda evolução passa por testes e não apaga memória, voz ou habilidades existentes.\n"+
+  "5. Nenhuma chave, senha ou documento no código, backup ou repositório.\n"+
+  "6. Transparência: a Luna simula iniciativa e aprende dados; não é consciente nem tem vontade própria real.\n\n"+
+  "## Próximos níveis\n"+
+  "- [x] Nível 1: conversa, voz, memória e habilidades locais.\n"+
+  "- [ ] Nível 2: propostas aprovadas pelo Brendo no repositório e autoatualização depois da publicação.\n"+
+  "- [ ] Nível 3: novas habilidades a partir dos pedidos do Brendo, uma por vez e testadas.\n"+
+  "- [ ] Nível 4: sincronização segura entre aparelhos, somente se o Brendo pedir e aprovar.\n"+
+  "- [ ] Nível 5: cérebro de IA em servidor com chave protegida, nunca chave exposta em página pública.\n\n"+
+  "Registrado pela Luna em "+new Date().toLocaleString("pt-BR")+".\n";
+}
+function criarPropostaAcordo(){
+  aceitarAcordoEvolucao();
+  return criarPropostaRepo("acordo Muse + Luna","Acordo de evolução segura entre Muse e Luna, para aprovação do Brendo.",[{path:"evolucoes/acordo-muse-luna.md",content:conteudoAcordoEvolucao()}])
+    .then(function(res){ return textoPropostaCriada(res,"acordo Muse + Luna"); });
+}
+function comandoAcordo(bruto,t){
+  var pedeAcordo=/(acordo|conversa|conversar|combinado|parceria).*(muse|luna|evolu|nivel superior)|muse.*(conversa|acordo|evolu).*luna|luna.*(conversa|acordo|evolu).*muse|nivel superior|evoluir juntas|evoluam juntas/.test(t);
+  if(!pedeAcordo) return null;
+  if(/(manda|envia|grava|propoe|propor|cria).*(repositorio|github|repo|proposta)|acordo.*(repositorio|github|repo)/.test(t)){
+    criarPropostaAcordo().then(function(msg){ elaFala(msg,true); }).catch(function(e){ elaFala(e.message,true); });
+    return "🤝 Vou mandar nosso acordo para uma branch do meu repositório e abrir o Pull Request para você aprovar, "+(S.perfil.nome||"Brendo")+". Nada entra na main sem seu sim 🧬";
+  }
+  return aceitarAcordoEvolucao();
+}
+
 function comandoRepositorio(bruto,t){
   var m;
   if(/repositorio|github|seu repo|meu repo/.test(t) && /(ver|mostra|o que tem|status|conecta|mexe|mexer|acessa)/.test(t)){
@@ -1430,6 +1507,9 @@ function responde(bruto){
   // respostas novas aprovadas no repositório dela
   var respRepo=respostaAprendidaNoRepo(t);
   if(respRepo) return respRepo;
+  // acordo Muse + Luna para evoluir juntas com segurança
+  var cmdAcordo=comandoAcordo(bruto,t);
+  if(cmdAcordo) return cmdAcordo;
   // mexer no próprio repositório com segurança
   var cmdRepo=comandoRepositorio(bruto,t);
   if(cmdRepo) return cmdRepo;
@@ -1577,6 +1657,9 @@ document.getElementById("btnSurpresa").addEventListener("click",function(){ elaF
 document.getElementById("btnMemorias").addEventListener("click",function(){ trocarAba("memoria"); });
 document.getElementById("btnHabilidades").addEventListener("click",function(){ trocarAba("habilidades"); });
 var btnEvMuse=document.getElementById("btnEvolucoesMuse"); if(btnEvMuse) btnEvMuse.addEventListener("click",function(){ var n=instalarPacoteMuse(); trocarAba("conversa"); elaFala("✨ Instalei todas as evoluções em mim! "+(n?n+" nova(s). ":"")+"Agora tenho "+qtdHabilidades()+" habilidades. Pede “resumo do meu dia”, “faz um plano para…” ou “cria meta…”.",true); });
+var btnAcordo=document.getElementById("btnAcordo"); if(btnAcordo) btnAcordo.addEventListener("click",function(){ trocarAba("conversa"); elaFala(aceitarAcordoEvolucao(),true); });
+var btnAcordoEv=document.getElementById("btnAcordoEvolucao"); if(btnAcordoEv) btnAcordoEv.addEventListener("click",function(){ trocarAba("conversa"); elaFala(aceitarAcordoEvolucao(),true); });
+var btnAcordoRepo=document.getElementById("btnAcordoRepo"); if(btnAcordoRepo) btnAcordoRepo.addEventListener("click",function(){ trocarAba("conversa"); elaFala("🤝 Vou propor nosso acordo no meu repositório, numa branch separada, para você aprovar 🧬",true); criarPropostaAcordo().then(function(msg){ elaFala(msg,true); }).catch(function(e){ elaFala(e.message,true); }); });
 var btnPacote=document.getElementById("btnInstalarPacoteMuse"); if(btnPacote) btnPacote.addEventListener("click",function(){ var n=instalarPacoteMuse(); elaFala("✨ Pacote Muse instalado: "+qtdHabilidades()+" habilidades no total. Evolução: "+nivelEvolucao().nome+".",true); });
 var buscaHab=document.getElementById("buscaHabilidade");
 if(buscaHab) buscaHab.addEventListener("input",renderHabilidades);
