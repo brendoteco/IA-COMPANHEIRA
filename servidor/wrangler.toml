@@ -1,0 +1,14 @@
+# Luna servidor — alternativa para quem usa computador com Wrangler.
+# Pelo celular, siga o README.md (colar worker.js no painel da Cloudflare).
+# NUNCA coloque segredo/chave neste arquivo: use `wrangler secret put NOME`.
+name = "luna-servidor"
+main = "worker.js"
+compatibility_date = "2025-01-01"
+
+[triggers]
+crons = ["*/5 * * * *"]
+
+# Descomente depois de criar o namespace KV e trocar o id:
+# [[kv_namespaces]]
+# binding = "LUNA_KV"
+# id = "COLE_O_ID_DO_KV_AQUI"
