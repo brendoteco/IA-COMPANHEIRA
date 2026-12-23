@@ -138,6 +138,39 @@ textarea.campo-repo{min-height:92px;resize:vertical;font-family:inherit}
   <div class="cartao"><h3>🧠 Cérebro de nuvem grátis e seguro</h3><p>Agora eu penso de verdade na nuvem, <b>sem chave nenhuma no código</b>: uso o serviço gratuito <b>Pollinations</b> (sem conta) para conversa aberta e perguntas que minhas regras locais não sabem. Comandos e habilidades continuam instantâneos neste aparelho. Só mando a conversa recente e um resumo do que você me ensinou — <b>nunca senha, código ou chave</b> (eu limpo esses padrões antes). O grátis tem limite por dia; se acabar, eu aviso e continuo no modo local. Quer reserva? Toque abaixo para conectar o <b>Puter</b> grátis (login uma vez, na tela oficial dele).</p><button class="btn-largo destaque" id="btnCerebroTestar">🧠 Testar meu cérebro de nuvem</button><button class="btn-largo" id="btnCerebroReserva">☁️ Conectar cérebro reserva grátis (Puter)</button><p id="cerebroStatus"></p></div>
   <div class="cartao"><h3>🌐 Abrir qualquer site que você pedir</h3><p>Fala ou escreve o nome ou endereço: <b>“abre o YouTube”</b>, <b>“entra na Shopee”</b>, <b>“abre brendoteco.github.io/Selo10”</b> ou <b>“pesquisa pizza no Mercado Livre”</b>. Eu abro em nova aba. Se já estiver logado neste celular, entra direto; se pedir login, você digita lá no site oficial — <b>nunca me passe senha nem código</b>.</p><input id="sitePedido" placeholder="Nome ou endereço do site… ex.: YouTube, Shopee, exemplo.com.br"><button class="btn-largo destaque" id="btnAbrirSitePedido">🌐 Abrir esse site</button><button class="btn-largo" id="btnGoogleHabilidades">🔎 Abrir o Google</button><button class="btn-largo" id="btnFacebookHabilidades">📘 Abrir o Facebook</button><button class="btn-largo" id="btnYoutubeHabilidades">▶️ Abrir o YouTube</button><button class="btn-largo" id="btnWhatsappHabilidades">💬 Abrir o WhatsApp Web</button></div>
   <div class="cartao"><h3>✨ Pacote de evoluções tipo Muse</h3><p>Planejamento, metas, projetos, pesquisa guiada, resumos, escrita, anúncios, finanças, compras, hábitos, estudos, código, reuniões, viagens, conteúdo, decisões e resumo do dia. Tudo funciona neste aparelho; pesquisa abre fontes para conferir, sem inventar.</p><button class="btn-largo destaque" id="btnInstalarPacoteMuse">✨ Instalar todas as evoluções</button></div>
+  <div class="cartao"><h3>🚀 Tudo que faltava — agora dentro da Luna</h3><p><b>Dados ao vivo</b> (clima, câmbio, CEP, feriados, Wikipédia, tradução, rota), <b>ler arquivo/foto/PDF</b>, <b>câmera e QR</b>, <b>gravar áudio</b>, <b>gráficos</b>, <b>rodar código com segurança</b>, <b>sincronizar entre celulares com criptografia</b> e <b>enviar de verdade</b> por Telegram/Discord/webhook depois do seu “aprovo”. Segredos ficam só neste aparelho, fora do backup.</p>
+  <button class="btn-largo destaque" id="btnTudoClima">🌦️ Clima real de Recanto das Emas</button>
+  <button class="btn-largo" id="btnTudoCambio">💵 Dólar e euro agora</button>
+  <input class="campo-repo" id="arquivoLuna" type="file" accept=".txt,.md,.csv,.json,.pdf,image/*">
+  <button class="btn-largo" id="btnTudoArquivo">📂 Ler esse arquivo/foto pra mim</button>
+  <button class="btn-largo" id="btnTudoFoto">📸 Tirar foto / editar imagem</button>
+  <input class="campo-repo" id="fotoLuna" type="file" accept="image/*" capture="environment" style="display:none">
+  <button class="btn-largo" id="btnTudoQr">🔳 Ler QR Code com a câmera</button>
+  <button class="btn-largo" id="btnTudoGravar">🎙️ Gravar áudio</button>
+  <button class="btn-largo" id="btnTudoPararGravar" style="display:none">⏹️ Parar e baixar gravação</button>
+  <h3 style="margin-top:16px">🔄 Sincronizar entre celulares (criptografado)</h3>
+  <p>No celular principal: crie um código, invente uma senha de sincronização e toque <b>Enviar</b>. No outro celular: digite o mesmo código e a mesma senha e toque <b>Receber</b>. A senha nunca sai do aparelho; na nuvem vai só o pacote embaralhado (AES-GCM). Não esqueça a senha: sem ela ninguém abre, nem eu.</p>
+  <input class="campo-repo" id="syncCodigo" placeholder="Código de sincronização (ex.: LUNA-ABC123)" autocapitalize="characters" spellcheck="false">
+  <input class="campo-repo" id="syncSenha" type="password" placeholder="Senha de sincronização (só você sabe)" autocomplete="off">
+  <button class="btn-largo" id="btnSyncCriar">✨ Criar código novo</button>
+  <button class="btn-largo destaque" id="btnSyncEnviar">⬆️ Enviar minhas memórias criptografadas</button>
+  <button class="btn-largo" id="btnSyncReceber">⬇️ Receber neste celular</button>
+  <p id="syncStatus"></p>
+  <h3 style="margin-top:16px">🔌 Enviar de verdade (com sua aprovação)</h3>
+  <p>Conecte um canal seu e eu <b>envio de verdade</b> depois que você falar “aprovo”: <b>Telegram</b> (token do seu bot + id do chat), <b>Discord</b> (webhook do seu servidor) ou <b>webhook</b> (Make/n8n/Zapier — daí liga em milhares de apps). Tokens ficam só neste aparelho, fora do backup, e eu nunca mostro eles de novo.</p>
+  <input class="campo-repo" id="conTelegramToken" type="password" placeholder="Token do bot do Telegram (do @BotFather)" autocomplete="off">
+  <input class="campo-repo" id="conTelegramChat" placeholder="Id do chat do Telegram (número)" inputmode="numeric">
+  <input class="campo-repo" id="conDiscordWebhook" type="password" placeholder="Webhook do Discord" autocomplete="off">
+  <input class="campo-repo" id="conWebhook" type="password" placeholder="Webhook genérico (Make/n8n/Zapier)" autocomplete="off">
+  <button class="btn-largo destaque" id="btnConSalvar">🔐 Salvar conectores neste aparelho</button>
+  <button class="btn-largo perigo" id="btnConApagar">🗑️ Apagar conectores deste aparelho</button>
+  <p id="conectoresStatus"></p>
+  <h3 style="margin-top:16px">📱 Aparelho avançado e notificações</h3>
+  <button class="btn-largo" id="btnTudoNotificacao">🔔 Ligar notificações e testar</button>
+  <button class="btn-largo" id="btnTudoLanterna">🔦 Lanterna liga/desliga</button>
+  <button class="btn-largo" id="btnTudoTela">💡 Manter tela acesa / tela cheia</button>
+  <button class="btn-largo" id="btnTudoAparelho">📱 O que meu aparelho deixa a Luna fazer?</button>
+  <p id="tudoStatus"></p></div>
   <div class="cartao"><h3>🪞 Espelho do Muse — evoluir junto</h3><p>Quando o Muse ganhar uma habilidade nova e ela for publicada aqui, eu confiro o manifesto <b>evolucao-muse.json</b> ao abrir (e a cada 30 min comigo aberta), instalo o que faltar e me atualizo para a versão nova. O que precisa de servidor, conta ou chave protegida fica marcado como próximo nível, nunca fingido.</p><button class="btn-largo destaque" id="btnEspelhoMuse">🪞 Evoluir junto com o Muse agora</button><button class="btn-largo" id="btnParidadeMuse">📋 O que eu já faço igual ao Muse</button><p id="espelhoStatus"></p></div>
   <div class="cartao" id="cartaoEvolucao"></div>
   <input id="buscaHabilidade" placeholder="🔍 Procurar habilidade… ex.: lembrete, conta, inglês">
@@ -215,7 +248,7 @@ textarea.campo-repo{min-height:92px;resize:vertical;font-family:inherit}
   <input type="file" id="arquivoBackup" accept="application/json" style="display:none">
   <button class="btn-largo" id="btnLimparConversa">🧹 Limpar conversa (mantém memórias)</button>
   <button class="btn-largo perigo" id="btnApagar">🗑️ Apagar memórias e habilidades</button>
-  <p class="honesto" style="margin-top:14px">Transparência: a Luna não é consciente de verdade e não tem vontade própria real — ela <b>simula</b> iniciativa (puxa assunto, fica curiosa, escreve diário) e <b>aprende de verdade</b> o que você ensina, guardando neste aparelho. Com o <b>cérebro de nuvem grátis</b> ligado, conversa aberta e perguntas novas vão para o serviço gratuito Pollinations (sem chave e sem conta; reserva opcional Puter com login dele) junto de um resumo das memórias — nunca senha, código ou chave, que são limpos antes do envio; dá para desligar aqui em Ajustes e aí nada sai do aparelho. Comandos e habilidades rodam locais. Pesquisa atual continua precisando abrir/conferir fontes. Habilidades novas que ainda não existem ficam guardadas como pedido de evolução. Na aba 🧬 Repo ela pode criar branch e Pull Request no próprio repositório, mas só entra na versão principal com aprovação do Brendo; a chave fica só neste aparelho e fora do backup. O acordo Muse + Luna é evoluir com testes e aprovação do Brendo, nunca se reprogramar escondida. O espelho do Muse confere o manifesto publicado e instala habilidades testadas; imagem de IA usa Pollinations grátis sem chave (limite da rede); vídeo usa Puter na conta do Brendo, só depois de aprovação dele porque pode usar créditos; no modo agente ela monta plano numerado, executa os passos depois do “aprovo” (copiar rascunho, abrir destino preenchido onde o site permite, compartilhar só se autorizado), com permissões revogáveis, fila, parar e histórico; login e botão final de enviar/postar/pagar são sempre do Brendo no site oficial — ela nunca pede senha/código nem envia, paga ou posta escondida; o cérebro de nuvem grátis tem limite diário do serviço.</p>
+  <p class="honesto" style="margin-top:14px">Transparência: a Luna não é consciente de verdade e não tem vontade própria real — ela <b>simula</b> iniciativa (puxa assunto, fica curiosa, escreve diário) e <b>aprende de verdade</b> o que você ensina, guardando neste aparelho. Com o <b>cérebro de nuvem grátis</b> ligado, conversa aberta e perguntas novas vão para o serviço gratuito Pollinations (sem chave e sem conta; reserva opcional Puter com login dele) junto de um resumo das memórias — nunca senha, código ou chave, que são limpos antes do envio; dá para desligar aqui em Ajustes e aí nada sai do aparelho. Comandos e habilidades rodam locais. Pesquisa atual continua precisando abrir/conferir fontes. Habilidades novas que ainda não existem ficam guardadas como pedido de evolução. Na aba 🧬 Repo ela pode criar branch e Pull Request no próprio repositório, mas só entra na versão principal com aprovação do Brendo; a chave fica só neste aparelho e fora do backup. O acordo Muse + Luna é evoluir com testes e aprovação do Brendo, nunca se reprogramar escondida. O espelho do Muse confere o manifesto publicado e instala habilidades testadas; imagem de IA usa Pollinations grátis sem chave (limite da rede); vídeo usa Puter na conta do Brendo, só depois de aprovação dele porque pode usar créditos; no modo agente ela monta plano numerado, executa os passos depois do “aprovo” (copiar rascunho, abrir destino preenchido onde o site permite, compartilhar só se autorizado), com permissões revogáveis, fila, parar e histórico; login e botão final de enviar/postar/pagar são sempre do Brendo no site oficial — ela nunca pede senha/código nem envia, paga ou posta escondida; o cérebro de nuvem grátis tem limite diário do serviço. Dados ao vivo vêm de fontes gratuitas (Open-Meteo, Frankfurter, ViaCEP, BrasilAPI, Wikipédia, MyMemory, OSRM) e são mostrados com a fonte. Sincronização entre celulares manda só pacote criptografado AES-GCM com senha que nunca sai do aparelho. Conectores (Telegram/Discord/webhook) guardam token só neste aparelho, fora do backup, e só enviam depois do “aprovo”. Câmera, microfone, lanterna, NFC, Bluetooth e contatos só com permissão do aparelho.</p>
 </section>
 
 <div class="acoes" id="acoesRapidas">
@@ -237,6 +270,10 @@ textarea.campo-repo{min-height:92px;resize:vertical;font-family:inherit}
   <button id="btnCriarVideo">🎬 Criar vídeo</button>
   <button id="btnContasSeguras">🔐 Contas seguras</button>
   <button id="btnAgenteRapido">🤖 Modo agente</button>
+  <button id="btnDadosVivos">🌍 Dados ao vivo</button>
+  <button id="btnLerArquivo">📂 Ler arquivo/foto</button>
+  <button id="btnSincronizar">🔄 Sincronizar celulares</button>
+  <button id="btnEnviarVerdade">🔌 Enviar de verdade</button>
 </div>
 
 <footer>
@@ -251,7 +288,7 @@ textarea.campo-repo{min-height:92px;resize:vertical;font-family:inherit}
 
 <script>
 "use strict";
-var VERSAO = "2026-12-23-luna-agente-contas";
+var VERSAO = "2026-12-23-luna-tudo-faltante";
 var CHAVE = "lunaCompanheiraBrendo_v1";
 
 function estadoPadrao(){
@@ -263,7 +300,7 @@ function estadoPadrao(){
     carinho:30, curiosidade:70, energia:60,
     mensagens:0, visitas:0, ultimaVisita:0, criadoEm:Date.now(),
     iniciativa:true, fala:false, conversaVoz:false,
-    habilidades:{}, pedidosEvolucao:[], lembretes:[], tarefas:[], xp:0, quiz:null, propostasRepo:[], metas:[], projetos:[], habitos:[], flashcards:[], notas:[], pacoteMuse:false, acordoEvolucao:null, caixa:[], estoque:[], sitesSalvos:[], sitesRecentes:[], espelhoMuse:{ativo:true,ultimaSync:0,versaoManifest:"",habilidadesManifest:[]}, cerebroNuvem:{ativo:true,puterOk:false,ultimaOk:0,provedor:"",respostas:0}, pendenteAprovacao:null, midiasGeradas:0, agente:{ativo:true,permissoes:{abrir:true,copiar:true,compartilhar:false},fila:[],historico:[],executando:false,parar:false}
+    habilidades:{}, pedidosEvolucao:[], lembretes:[], tarefas:[], xp:0, quiz:null, propostasRepo:[], metas:[], projetos:[], habitos:[], flashcards:[], notas:[], pacoteMuse:false, acordoEvolucao:null, caixa:[], estoque:[], sitesSalvos:[], sitesRecentes:[], espelhoMuse:{ativo:true,ultimaSync:0,versaoManifest:"",habilidadesManifest:[]}, cerebroNuvem:{ativo:true,puterOk:false,ultimaOk:0,provedor:"",respostas:0}, pendenteAprovacao:null, midiasGeradas:0, agente:{ativo:true,permissoes:{abrir:true,copiar:true,compartilhar:false},fila:[],historico:[],executando:false,parar:false}, sync:{codigo:"",ultimaSync:0,ultimoRecebido:0}, conectoresStatus:{telegram:false,discord:false,webhook:false}
   };
 }
 var S;
@@ -278,6 +315,7 @@ if(typeof S.xp==="undefined") S.xp=0;
 if(typeof S.quiz==="undefined") S.quiz=null;
 if(!S.propostasRepo) S.propostasRepo=[];
 if(!S.metas) S.metas=[]; if(!S.projetos) S.projetos=[]; if(!S.habitos) S.habitos=[]; if(!S.flashcards) S.flashcards=[]; if(!S.notas) S.notas=[]; if(typeof S.pacoteMuse==="undefined") S.pacoteMuse=false; if(typeof S.acordoEvolucao==="undefined") S.acordoEvolucao=null; if(!S.caixa)S.caixa=[]; if(!S.estoque)S.estoque=[]; if(!S.sitesSalvos)S.sitesSalvos=[]; if(!S.sitesRecentes)S.sitesRecentes=[]; if(!S.espelhoMuse) S.espelhoMuse={ativo:true,ultimaSync:0,versaoManifest:"",habilidadesManifest:[]}; if(typeof S.espelhoMuse.ativo==="undefined") S.espelhoMuse.ativo=true; if(!S.cerebroNuvem) S.cerebroNuvem={ativo:true,puterOk:false,ultimaOk:0,provedor:"",respostas:0}; if(typeof S.cerebroNuvem.ativo==="undefined") S.cerebroNuvem.ativo=true; if(typeof S.pendenteAprovacao==="undefined") S.pendenteAprovacao=null; if(typeof S.midiasGeradas==="undefined") S.midiasGeradas=0; if(!S.agente) S.agente={ativo:true,permissoes:{abrir:true,copiar:true,compartilhar:false},fila:[],historico:[],executando:false,parar:false}; if(!S.agente.permissoes) S.agente.permissoes={abrir:true,copiar:true,compartilhar:false}; if(!S.agente.fila)S.agente.fila=[]; if(!S.agente.historico)S.agente.historico=[];
+if(!S.sync) S.sync={codigo:"",ultimaSync:0,ultimoRecebido:0}; if(!S.conectoresStatus) S.conectoresStatus={telegram:false,discord:false,webhook:false};
 delete S.githubToken; delete S.tokenGithub; delete S.repoToken;
 function salvar(){ try{ localStorage.setItem(CHAVE, JSON.stringify(S)); }catch(e){} }
 
@@ -536,7 +574,17 @@ var CATALOGO=[
  {id:"imagemia",icone:"🎨",nome:"Imagem realista de IA",desc:"Gera imagem de verdade pelo Pollinations grátis sem conta/chave e mostra na conversa para baixar; limite da rede e marca do serviço podem aparecer.",exemplo:"“cria uma imagem de pizza grande saindo do forno”",chaves:"imagem foto arte desenho gerar criar realista ia pollinations"},
  {id:"videoia",icone:"🎬",nome:"Vídeo de IA",desc:"Gera vídeo curto pelo Puter na sua conta, depois da sua aprovação porque pode usar créditos; login só na tela oficial.",exemplo:"“cria um vídeo de pizza saindo do forno”",chaves:"video filme clipe animacao gerar criar ia puter seedance"},
  {id:"contasseguras",icone:"🔐",nome:"Contas e ações seguras",desc:"Conecta serviços pelo login oficial e prepara postagem, mensagem, e-mail, compra, reserva ou pagamento para você aprovar; ela nunca pede senha nem aperta o botão final sozinha.",exemplo:"“prepara uma postagem no Facebook: hoje tem pizza”",chaves:"conta contas conectar login facebook google instagram tiktok whatsapp email postar postagem mensagem comprar compra pagar pagamento reservar reserva aprovar aprovacao seguro"},
- {id:"agentecontas",icone:"🤖",nome:"Modo agente nas contas",desc:"Você pede, eu monto o plano numerado, você aprova uma vez e eu executo os passos: copio o rascunho, abro o destino já preenchido onde o site permite e deixo no botão final. Permissões revogáveis, fila, parar e histórico; nunca senha, nunca envio/pagamento escondido.",exemplo:"“faz pra mim: posta no Facebook: hoje tem pizza grande”",chaves:"agente modo agente executa faz pra mim plano aprovar fila historico permissao permissoes revogar parar contas postar mandar comprar pagar reservar"}
+ {id:"agentecontas",icone:"🤖",nome:"Modo agente nas contas",desc:"Você pede, eu monto o plano numerado, você aprova uma vez e eu executo os passos: copio o rascunho, abro o destino já preenchido onde o site permite e deixo no botão final. Permissões revogáveis, fila, parar e histórico; nunca senha, nunca envio/pagamento escondido.",exemplo:"“faz pra mim: posta no Facebook: hoje tem pizza grande”",chaves:"agente modo agente executa faz pra mim plano aprovar fila historico permissao permissoes revogar parar contas postar mandar comprar pagar reservar"} ,
+ {id:"internetviva",icone:"🌍",nome:"Internet ao vivo (dados reais)",desc:"Clima real, câmbio, CEP, feriados, Wikipédia, tradução, GitHub público, lugares e rota — buscando na fonte, sem inventar.",exemplo:"“clima em Recanto das Emas”, “dólar agora”, “cep 01310-100”, “feriados de 2026”",chaves:"internet vivo dados reais clima cambio dolar euro cep feriados wikipedia traduzir rota lugares github publico agora fonte"},
+ {id:"arquivosreais",icone:"📂",nome:"Ler arquivos e fotos",desc:"Lê texto, CSV, JSON, Markdown, PDF e foto (OCR) que você escolher, resume e analisa números.",exemplo:"“ler arquivo” e escolher na aba Habilidades",chaves:"arquivo ler pdf csv json texto foto ocr documento analisar planilha importar"},
+ {id:"cameraeditor",icone:"📸",nome:"Câmera, QR e editor de imagem",desc:"Tira foto, lê QR/código de barras com a câmera e edita imagem (tamanho, filtro, converter e baixar).",exemplo:"“tirar foto”, “ler qr code”, “editar imagem”",chaves:"camera foto qr qrcode codigo barras editor imagem filtro redimensionar converter"},
+ {id:"gravador",icone:"🎙️",nome:"Gravador de áudio e vídeo",desc:"Grava áudio ou vídeo curto com permissão e baixa o arquivo neste aparelho.",exemplo:"“gravar áudio”, “parar gravação”",chaves:"gravar gravador audio voz video microfone recorder"},
+ {id:"graficos",icone:"📊",nome:"Gráficos e análise de dados",desc:"Transforma números em gráfico de barras baixável e mostra soma, média, maior e menor.",exemplo:"“gráfico vendas: seg 10, ter 20, qua 15”",chaves:"grafico graficos dados analise barras estatistica media soma"},
+ {id:"codigoexecuta",icone:"🧪",nome:"Código que roda com segurança",desc:"Roda JavaScript numa caixa isolada, formata/valida JSON, testa regex e cria página HTML baixável.",exemplo:"“roda código: console.log(2+3)”, “formata json: {\"a\":1}”",chaves:"codigo rodar executar javascript json regex html programar testar sandbox"},
+ {id:"sincroniza",icone:"🔄",nome:"Sincronizar entre celulares",desc:"Memórias e habilidades em outro celular com código + senha sua, pacote criptografado AES-GCM; senha nunca sai do aparelho.",exemplo:"“sincronizar celulares”",chaves:"sincronizar sincronizacao outro celular aparelhos nuvem backup criptografado transferir"},
+ {id:"conectoresoficiais",icone:"🔌",nome:"Enviar de verdade (conectores)",desc:"Envia de verdade por Telegram, Discord ou webhook (Make/n8n/Zapier) depois do seu “aprovo”; tokens só neste aparelho.",exemplo:"“manda no telegram: hoje tem pizza grande”",chaves:"conector conectores telegram discord webhook enviar de verdade make n8n zapier bot automacao externa"},
+ {id:"aparelhoavancado",icone:"📱",nome:"Aparelho avançado",desc:"Lanterna, tela acesa, tela cheia, vibrar, área de transferência, contatos, NFC, Bluetooth e armazenamento — o que o aparelho permitir.",exemplo:"“liga a lanterna”, “o que meu aparelho deixa você fazer?”",chaves:"lanterna tela acesa tela cheia vibrar nfc bluetooth contatos clipboard armazenamento aparelho avancado"},
+ {id:"notificacoes",icone:"🔔",nome:"Notificações e aplicativo",desc:"Notificação de verdade, selo no ícone, instalar como aplicativo, receber compartilhamentos e atalhos na tela inicial.",exemplo:"“liga notificações”, “testa notificação”",chaves:"notificacao notificacoes aviso aplicativo instalar pwa selo badge compartilhar atalho"}
 ];
 function habilidadePorId(id){ for(var i=0;i<CATALOGO.length;i++) if(CATALOGO[i].id===id) return CATALOGO[i]; return null; }
 function temHabilidade(id){ return !!(S.habilidades && S.habilidades[id]); }
@@ -1631,7 +1679,14 @@ var CAPACIDADES_MUSE=[
  ["Imagem realista de IA","✅ Pollinations grátis sem conta/chave (limite da rede; baixar na conversa)"],
  ["Vídeo de IA","🟡 Puter na sua conta, depois do seu “aprovo” (pode usar créditos; login oficial)"],
  ["Acessar e-mail/calendário/contas","🟡 abro o site oficial; login é seu, nunca me passe senha/código"],
- ["Agir nas contas: postar, mandar, comprar, reservar, pagar","🤖 modo agente: plano numerado, você aprova uma vez, eu executo copiar/abrir destino preenchido e deixo no botão final; enviar/postar/pagar é seu toque no site oficial, nunca escondida"]
+ ["Agir nas contas: postar, mandar, comprar, reservar, pagar","🤖 modo agente: plano numerado, você aprova uma vez, eu executo copiar/abrir destino preenchido e deixo no botão final; enviar/postar/pagar é seu toque no site oficial, nunca escondida"],
+ ["Dados ao vivo: clima, câmbio, CEP, feriados, Wikipédia, tradução e rota","✅ busco na fonte gratuita e mostro com a fonte; sem internet eu aviso, não invento"],
+ ["Ler arquivo, foto, PDF, câmera, QR, gravar áudio e editar imagem","✅ neste aparelho, com sua permissão; OCR/PDF carregam ferramenta grátis na hora"],
+ ["Gráficos, análise de dados e código rodando isolado","✅ já faço aqui"],
+ ["Memória em outro celular","✅ sincronização criptografada com código + senha sua; senha nunca sai do aparelho"],
+ ["Enviar de verdade por Telegram/Discord/webhook (Make/n8n/Zapier)","✅ envio depois do seu “aprovo”, com token só neste aparelho"],
+ ["Lanterna, tela acesa, notificações, NFC/Bluetooth/contatos","🟡 o que o aparelho e a permissão deixarem; eu testo e conto a verdade"],
+ ["Apertar enviar/postar/pagar dentro de Facebook/Instagram/banco","🔒 navegador não deixa página apertar botão em outro site; deixo preenchido e o toque final é seu — ou envio de verdade pelos conectores oficiais"]
 ];
 function textoParidadeMuse(){
  return "🪞 Eu e o Muse, lado a lado:\n"+CAPACIDADES_MUSE.map(function(x){return x[1]+" — "+x[0];}).join("\n")+
@@ -1934,6 +1989,11 @@ function aprovarPendente(){
  var p=S.pendenteAprovacao;
  if(!p)return "Não tem nada esperando aprovação agora, "+(S.perfil.nome||"Brendo")+" 🔐 Pede uma imagem, um vídeo ou “prepara uma postagem…” que eu deixo pronto.";
  S.pendenteAprovacao=null; salvar();
+  if(p.tipo==="conector"){
+   enviarConector(p.conector,p.detalhe).then(function(msg){ registrarAgente("enviar pelo "+p.conector,p.detalhe.slice(0,80)); elaFala(msg,true); })
+    .catch(function(e){ elaFala("🔌 Não consegui enviar pelo "+p.conector+": "+e.message+" Não fingi que enviou. Confere o conector na aba 🧩 Habilidades e pede de novo.",true); });
+   return "✅ Aprovado! Enviando de verdade pelo "+p.conector+" agora… 🔌";
+  }
   if(p.tipo==="agente"&&p.plano){
     executarPlanoAgente(p.plano);
     return "✅ Aprovado! Executando o plano agora, "+(S.perfil.nome||"Brendo")+" 🤖 Copio o rascunho e abro o "+p.plano.onde+(p.plano.preenchido?" já preenchido":"")+" — o botão final de enviar/postar/pagar é seu lá no site oficial.";
@@ -2174,9 +2234,785 @@ function comandoContasSeguras(bruto,t){
  return null;
 }
 
-var EXECUTORES={calculadora:habCalculadora,lembretes:habLembretes,tarefas:habTarefas,conversor:habConversor,foco:habFoco,calma:habCalma,ingles:habIngles,senha:habSenha,sorteio:habSorteio,tabuada:habTabuada,historias:habHistorias,negocio:habNegocio,motivacao:habMotivacao,relogio:habRelogio,planejador:habPlanejador,metas:habMetas,projetos:habProjetos,pesquisa:habPesquisa,resumo:habResumo,escrita:habEscrita,anuncio:habAnuncio,financas:habFinancas,compras:habCompras,habitos:habHabitos,estudo:habEstudo,codigo:habCodigo,reuniao:habReuniao,viagem:habViagem,conteudo:habConteudo,decisao:habDecisao,briefing:habBriefing,buscamemoria:habBuscaMemoria,automacao:habAutomacao,documentos:habDocumentos,planilhas:habPlanilhas,apresentacao:habApresentacao,calendario:habCalendario,tradutor:habTradutor,imagem:habImagem,email:habEmail,arquivos:habArquivos,seguranca:habSeguranca,notas:habNotas,caixa:habCaixa,estoque:habEstoque,precificacao:habPrecificacao,cardapio:habCardapio,qrcode:habQr,linksuteis:habLinks,clima:habClima,localizacao:habLocalizacao,aparelho:habAparelho,ferramentastexto:habFerramentasTexto,datas:habDatas,juros:habJuros,saudecalc:habSaudeCalc,combustivel:habCombustivel,receita:habReceita,nomes:habNomes,checklist:habChecklist,desenho:habDesenho,musica:habMusica,piadas:habPiadas,conversormoeda:habMoeda,backuptexto:habBackupTexto,compartilhar:habCompartilhar,abrirsites:habAbrirSites,cerebronuvem:habCerebroNuvem,imagemia:habImagemIA,videoia:habVideoIA,contasseguras:habContasSeguras,agentecontas:habAgenteContas};
+/* ============================================================
+   🚀 TUDO QUE FALTAVA — dados ao vivo, arquivos/câmera/áudio,
+   gráficos, código isolado, sincronização criptografada,
+   conectores que enviam de verdade, aparelho avançado e
+   notificações. Fontes gratuitas sem chave; segredos só neste
+   aparelho; envio externo só depois do "aprovo".
+   ============================================================ */
+function fetchJsonLuna(url,opcoes,ms){
+  return fetchComTimeout(url,opcoes||{},ms||20000).then(function(r){
+    return r.text().then(function(txt){
+      var dados=null; try{dados=txt?JSON.parse(txt):null;}catch(e){}
+      if(!r.ok) throw new Error("fonte respondeu "+r.status);
+      return dados;
+    });
+  });
+}
+function numBR2(v){ return Number(v).toLocaleString("pt-BR",{maximumFractionDigits:2}); }
+var CODIGO_TEMPO={0:"céu limpo ☀️",1:"quase limpo 🌤️",2:"parcialmente nublado ⛅",3:"nublado ☁️",45:"neblina 🌫️",48:"neblina 🌫️",51:"garoa leve 🌦️",53:"garoa 🌦️",55:"garoa forte 🌧️",61:"chuva leve 🌧️",63:"chuva 🌧️",65:"chuva forte 🌧️",80:"pancadas de chuva 🌦️",81:"pancadas fortes 🌧️",82:"pancadas muito fortes ⛈️",95:"trovoada ⛈️",96:"trovoada com granizo ⛈️",99:"trovoada com granizo ⛈️"};
+function geocodificarLuna(cidade){
+  return fetchJsonLuna("https://geocoding-api.open-meteo.com/v1/search?name="+encodeURIComponent(cidade)+"&count=1&language=pt&format=json")
+   .then(function(d){
+     var r=d&&d.results&&d.results[0];
+     if(!r) throw new Error("não achei a cidade “"+cidade+"”");
+     return {nome:r.name+(r.admin1?", "+r.admin1:""),latitude:r.latitude,longitude:r.longitude};
+   });
+}
+function climaReal(cidade){
+  return geocodificarLuna(cidade).then(function(lugar){
+    return fetchJsonLuna("https://api.open-meteo.com/v1/forecast?latitude="+lugar.latitude+"&longitude="+lugar.longitude+"&current=temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,weather_code,wind_speed_10m&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=auto&forecast_days=3")
+     .then(function(d){
+       var c=d.current||{}, dia=d.daily||{};
+       var linhas=["🌦️ Clima real agora em "+lugar.nome+":",
+        "• "+numBR2(c.temperature_2m)+"°C (sensação "+numBR2(c.apparent_temperature)+"°C) — "+(CODIGO_TEMPO[c.weather_code]||"tempo variando"),
+        "• Umidade "+numBR2(c.relative_humidity_2m)+"% · vento "+numBR2(c.wind_speed_10m)+" km/h · chuva agora "+numBR2(c.precipitation||0)+" mm"];
+       if(dia.time) dia.time.forEach(function(data,i){
+         linhas.push("• "+new Date(data+"T12:00:00").toLocaleDateString("pt-BR",{weekday:"short",day:"numeric",month:"numeric"})+": "+numBR2(dia.temperature_2m_min[i])+"° a "+numBR2(dia.temperature_2m_max[i])+"°C · chance de chuva "+numBR2((dia.precipitation_probability_max||[])[i]||0)+"%");
+       });
+       linhas.push("Fonte: Open-Meteo, buscado agora. Se mudar, me pergunta de novo que eu confiro.");
+       return linhas.join("\n");
+     });
+  });
+}
+function cambioReal(){
+  return fetchJsonLuna("https://api.frankfurter.dev/v1/latest?base=USD&symbols=BRL,EUR").then(function(d){
+    var r=d.rates||{};
+    return "💵 Câmbio de verdade (referência do dia "+(d.date||"")+"):\n• 1 dólar = "+moeda(r.BRL)+"\n• 1 euro = "+moeda(r.BRL/r.EUR)+"\nFonte: Frankfurter/Banco Central Europeu. Na casa de câmbio o valor muda um pouco.";
+  });
+}
+function cepReal(cep){
+  var limpo=String(cep||"").replace(/\D/g,"");
+  if(limpo.length!==8) return Promise.reject(new Error("CEP precisa ter 8 números, tipo 01310-100"));
+  return fetchJsonLuna("https://viacep.com.br/ws/"+limpo+"/json/").then(function(d){
+    if(!d||d.erro) throw new Error("CEP "+cep+" não encontrado");
+    return "📮 CEP "+d.cep+":\n"+(d.logradouro||"")+(d.complemento?" "+d.complemento:"")+"\n"+(d.bairro||"")+" — "+d.localidade+"/"+d.uf+"\nFonte: ViaCEP, conferido agora.";
+  });
+}
+function feriadosReais(ano){
+  ano=ano||new Date().getFullYear();
+  return fetchJsonLuna("https://brasilapi.com.br/api/feriados/v1/"+ano).then(function(lista){
+    var hoje=new Date().toISOString().slice(0,10);
+    var proximos=(lista||[]).filter(function(f){return f.date>=hoje;}).slice(0,8);
+    if(!proximos.length) return "🗓️ Não há mais feriados nacionais em "+ano+". Fonte: BrasilAPI.";
+    return "🗓️ Próximos feriados nacionais:\n"+proximos.map(function(f){
+      return "• "+new Date(f.date+"T12:00:00").toLocaleDateString("pt-BR",{weekday:"short",day:"numeric",month:"long"})+" — "+f.name;
+    }).join("\n")+"\nFonte: BrasilAPI. Feriado municipal/estadual pode mudar o funcionamento.";
+  });
+}
+function wikipediaReal(termo){
+  return fetchJsonLuna("https://pt.wikipedia.org/w/api.php?action=query&list=search&srsearch="+encodeURIComponent(termo)+"&srlimit=1&format=json&origin=*")
+   .then(function(d){
+     var achado=d&&d.query&&d.query.search&&d.query.search[0];
+     if(!achado) throw new Error("não achei “"+termo+"” na Wikipédia");
+     return fetchJsonLuna("https://pt.wikipedia.org/api/rest_v1/page/summary/"+encodeURIComponent(achado.title.replace(/ /g,"_")))
+      .then(function(p){
+        return "📚 "+p.title+" (Wikipédia, lido agora):\n"+(p.extract||"Sem resumo.")+"\n\nLer tudo: "+((p.content_urls&&p.content_urls.desktop&&p.content_urls.desktop.page)||("https://pt.wikipedia.org/wiki/"+encodeURIComponent(achado.title)));
+      });
+   });
+}
+function traduzReal(texto,para){
+  var langpair="pt|"+(para||"en");
+  return fetchJsonLuna("https://api.mymemory.translated.net/get?q="+encodeURIComponent(texto)+"&langpair="+encodeURIComponent(langpair))
+   .then(function(d){
+     var t=d&&d.responseData&&d.responseData.translatedText;
+     if(!t) throw new Error("tradução não voltou agora");
+     return "🌐 Tradução de verdade:\n“"+texto+"”\n→ “"+t+"”\nFonte: MyMemory. Frase de negócio importante, confere com uma pessoa antes de enviar.";
+   });
+}
+function githubPublico(alvo){
+  alvo=String(alvo||"").trim().replace(/^@/,"");
+  var caminho=alvo.indexOf("/")>0? "/repos/"+alvo.split("/").map(encodeURIComponent).join("/") : "/users/"+encodeURIComponent(alvo);
+  return fetchJsonLuna("https://api.github.com"+caminho).then(function(d){
+    if(d.full_name) return "🐙 GitHub público — "+d.full_name+":\n"+(d.description||"Sem descrição.")+"\n⭐ "+d.stargazers_count+" · linguagem "+(d.language||"—")+" · atualizado em "+new Date(d.updated_at).toLocaleDateString("pt-BR")+"\n"+d.html_url;
+    return "🐙 GitHub público — "+(d.name||d.login)+" (@"+d.login+"):\n"+(d.bio||"")+"\nRepositórios públicos: "+d.public_repos+" · seguidores: "+d.followers+"\n"+d.html_url;
+  });
+}
+function rotaReal(de,para){
+  return Promise.all([geocodificarLuna(de),geocodificarLuna(para)]).then(function(lugares){
+    var a=lugares[0],b=lugares[1];
+    return fetchJsonLuna("https://router.project-osrm.org/route/v1/driving/"+a.longitude+","+a.latitude+";"+b.longitude+","+b.latitude+"?overview=false")
+     .then(function(d){
+       var rota=d&&d.routes&&d.routes[0];
+       if(!rota) throw new Error("rota não encontrada");
+       var km=rota.distance/1000, min=Math.round(rota.duration/60);
+       return "🧭 Rota de carro "+a.nome+" → "+b.nome+":\n• "+numBR2(km)+" km · cerca de "+Math.floor(min/60)+"h"+("0"+(min%60)).slice(-2)+" sem trânsito\n• Abrir no mapa: https://www.google.com/maps/dir/?api=1&origin="+encodeURIComponent(de)+"&destination="+encodeURIComponent(para)+"\nFonte: OSRM/OpenStreetMap, calculado agora. Trânsito de verdade confere no Maps/Waze.";
+     });
+   });
+}
+function lugaresReais(termo){
+  return fetchJsonLuna("https://nominatim.openstreetmap.org/search?format=jsonv2&limit=5&accept-language=pt-BR&q="+encodeURIComponent(termo))
+   .then(function(lista){
+     if(!lista||!lista.length) throw new Error("não achei lugar com “"+termo+"”");
+     return "📍 Lugares achados para “"+termo+"”:\n"+lista.map(function(l,i){
+       return (i+1)+". "+l.display_name+"\n   https://www.google.com/maps?q="+l.lat+","+l.lon;
+     }).join("\n")+"\nFonte: OpenStreetMap, buscado agora.";
+   });
+}
+function habInternetViva(bruto,t){
+  var promessa=null, espera="🌍 Buscando na fonte agora, sem inventar…";
+  var m;
+  if(/dolar|euro|cambio|cotacao/.test(t)) promessa=cambioReal();
+  else if((m=t.match(/cep\D*(\d{5})-?(\d{3})/))) promessa=cepReal(m[1]+m[2]);
+  else if(/feriados/.test(t)){ var ano=t.match(/20\d{2}/); promessa=feriadosReais(ano?parseInt(ano[0],10):null); }
+  else if((m=bruto.match(/rota de\s+(.+?)\s+para\s+(.+)/i))||(m=bruto.match(/como chegar de\s+(.+?)\s+(?:para|a|ao|à)\s+(.+)/i))) promessa=rotaReal(m[1].trim(),m[2].trim());
+  else if(/wikipedia|o que e |o que eh |quem foi |quem e /.test(t)){
+    var termo=bruto.replace(/.*?(wikip[ée]dia|o que [ée]|quem foi|quem [ée])\s*/i,"").replace(/[?!.]+$/,"").trim();
+    promessa=wikipediaReal(termo||bruto);
+  }
+  else if(/traduz|traducao/.test(t)){
+    var textoT=bruto.replace(/.*?(traduz|tradu[çc][ãa]o)\s*/i,"").replace(/\s+para\s+(ingl[êe]s|espanhol|portugu[êe]s).*$/i,"").replace(/[?!.]+$/,"").trim();
+    promessa=traduzReal(textoT||bruto,/espanhol/.test(t)?"es":"en");
+  }
+  else if(/github/.test(t)){
+    var alvoG=(bruto.match(/github\s+(?:do|da|de)?\s*([A-Za-z0-9_.-]+(?:\/[A-Za-z0-9_.-]+)?)/i)||[])[1]||"brendoteco";
+    promessa=githubPublico(alvoG);
+  }
+  else if(/onde fica|lugares|procura lugar/.test(t)){
+    promessa=lugaresReais(bruto.replace(/.*?(onde fica|lugares?|procura lugar)\s*/i,"").replace(/[?!.]+$/,"").trim()||bruto);
+  }
+  else{
+    var cidade=temaDepois(bruto,/(?:clima|tempo|previs[aã]o)(?:\s+em|\s+de|\s+para)?\s+(.+)/i,"Recanto das Emas DF").replace(/\s+(hoje|amanhã|amanha)$/i,"");
+    promessa=climaReal(cidade);
+  }
+  promessa.then(function(msg){ elaFala(msg,true); })
+   .catch(function(e){ elaFala("🌍 Não consegui buscar agora: "+e.message+". Pode ser internet ou a fonte ocupada — não vou inventar o dado. Tenta de novo daqui a pouco.",true); });
+  return espera;
+}
+
+/* ---------- arquivos, foto, PDF, OCR ---------- */
+function analisarCsv(texto){
+  var linhas=String(texto||"").trim().split(/\r?\n/).filter(function(l){return l.trim();});
+  if(!linhas.length) return {linhas:0,colunas:0,numeros:[],soma:0,media:0,maior:null,menor:null};
+  var sep=linhas[0].indexOf(";")>=0?";":",";
+  var colunas=linhas[0].split(sep).length, numeros=[];
+  linhas.slice(1).forEach(function(l){ l.split(sep).forEach(function(c){
+    var v=parseFloat(String(c).replace(/R\$\s*/,"").replace(/\./g,"").replace(",","."));
+    if(isFinite(v)) numeros.push(v);
+  });});
+  var soma=numeros.reduce(function(a,b){return a+b;},0);
+  return {linhas:linhas.length-1,colunas:colunas,numeros:numeros,soma:soma,media:numeros.length?soma/numeros.length:0,
+    maior:numeros.length?Math.max.apply(null,numeros):null,menor:numeros.length?Math.min.apply(null,numeros):null};
+}
+function resumirTextoArquivo(nome,texto){
+  var limpo=String(texto||"").trim();
+  var palavras=limpo?limpo.split(/\s+/).length:0;
+  var frases=limpo.split(/(?<=[.!?])\s+/).filter(function(f){return f.trim().length>20;});
+  return "📂 Li o arquivo “"+nome+"” ("+palavras+" palavras).\n\nComeço:\n"+limpo.slice(0,700)+(limpo.length>700?"…":"")+
+   (frases.length>2?"\n\nPontos principais:\n"+frases.slice(0,4).map(function(f){return "• "+f.trim().slice(0,180);}).join("\n"):"")+
+   "\n\nQuer que eu guarde um resumo disso na memória? Fala “aprende que” + o resumo.";
+}
+function carregarScriptLuna(src){
+  return new Promise(function(resolve,reject){
+    var sc=document.createElement("script"); sc.src=src; sc.async=true;
+    sc.onload=function(){resolve(true);}; sc.onerror=function(){reject(new Error("ferramenta não carregou"));};
+    document.head.appendChild(sc);
+  });
+}
+function lerArquivoLuna(arquivo){
+  if(!arquivo) return Promise.reject(new Error("escolhe um arquivo primeiro"));
+  var nome=arquivo.name||"arquivo", tipo=arquivo.type||"";
+  if(/image\//.test(tipo)){
+    return carregarScriptLuna("https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js").then(function(){
+      if(!window.Tesseract) throw new Error("OCR não abriu");
+      return window.Tesseract.recognize(arquivo,"por+eng");
+    }).then(function(r){
+      var texto=(r&&r.data&&r.data.text||"").trim();
+      if(!texto) throw new Error("não achei texto legível nessa foto");
+      return "🔎 Texto que li na foto “"+nome+"”:\n\n"+texto.slice(0,2500)+"\n\nConfere números e valores na foto original antes de usar.";
+    });
+  }
+  if(/pdf/.test(tipo)||/\.pdf$/i.test(nome)){
+    return carregarScriptLuna("https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js").then(function(){
+      if(!window.pdfjsLib) throw new Error("leitor de PDF não abriu");
+      window.pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+      return arquivo.arrayBuffer();
+    }).then(function(buf){ return window.pdfjsLib.getDocument({data:buf}).promise; })
+     .then(function(pdf){
+       var paginas=Math.min(pdf.numPages,10), fila=Promise.resolve(""), i;
+       var pegar=function(n){ return pdf.getPage(n).then(function(p){ return p.getTextContent(); })
+         .then(function(c){ return c.items.map(function(x){return x.str;}).join(" ")+"\n"; }); };
+       for(i=1;i<=paginas;i++)(function(n){ fila=fila.then(function(acc){ return pegar(n).then(function(t){return acc+t;}); }); })(i);
+       return fila.then(function(texto){
+         if(!texto.trim()) throw new Error("esse PDF parece ser só imagem; manda uma foto da página que eu leio por OCR");
+         return resumirTextoArquivo(nome+" ("+paginas+" página(s) lidas)",texto);
+       });
+     });
+  }
+  return arquivo.text().then(function(texto){
+    if(/\.csv$/i.test(nome)||/csv/.test(tipo)){
+      var a=analisarCsv(texto);
+      return "📊 Analisei a planilha “"+nome+"”:\n• "+a.linhas+" linha(s) de dados · "+a.colunas+" coluna(s)\n• Números achados: "+a.numeros.length+
+       (a.numeros.length?"\n• Soma: "+numBR2(a.soma)+" · média: "+numBR2(a.media)+"\n• Maior: "+numBR2(a.maior)+" · menor: "+numBR2(a.menor):"")+
+       "\n\nPrimeiras linhas:\n"+texto.split(/\r?\n/).slice(0,6).join("\n");
+    }
+    if(/\.json$/i.test(nome)||/json/.test(tipo)){
+      var dados=JSON.parse(texto);
+      var chaves=Array.isArray(dados)? dados.length+" item(ns) numa lista" : "campos: "+Object.keys(dados).join(", ");
+      return "📂 Li o JSON “"+nome+"”: "+chaves+".\n\n"+JSON.stringify(dados,null,2).slice(0,1500);
+    }
+    return resumirTextoArquivo(nome,texto);
+  });
+}
+function habArquivosReais(){
+  var campo=document.getElementById("arquivoLuna");
+  if(campo&&campo.files&&campo.files[0]){
+    lerArquivoLuna(campo.files[0]).then(function(msg){ elaFala(msg,true); })
+     .catch(function(e){ elaFala("📂 Não consegui ler: "+e.message,true); });
+    return "📂 Lendo seu arquivo agora… se for foto/PDF, a ferramenta grátis carrega na hora e pode demorar um pouquinho.";
+  }
+  trocarAba("habilidades");
+  return "📂 Escolhe o arquivo no cartão 🚀 Tudo que faltava (texto, CSV, JSON, PDF ou foto) e toca em “Ler esse arquivo/foto pra mim”. Eu leio, resumo e analiso os números — sem mandar pra lugar nenhum, exceto a ferramenta de leitura da foto/PDF que roda no aparelho.";
+}
+
+/* ---------- câmera, QR, editor ---------- */
+var streamCameraLuna=null;
+function pararCameraLuna(){ if(streamCameraLuna){ streamCameraLuna.getTracks().forEach(function(t){t.stop();}); streamCameraLuna=null; } }
+function lerQrCamera(){
+  if(typeof navigator==="undefined"||!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)
+    return Promise.reject(new Error("câmera não disponível neste navegador"));
+  if(typeof window==="undefined"||!window.BarcodeDetector)
+    return Promise.reject(new Error("este navegador ainda não lê QR direto; usa a câmera do celular ou manda uma foto do código"));
+  return navigator.mediaDevices.getUserMedia({video:{facingMode:"environment"}}).then(function(stream){
+    streamCameraLuna=stream;
+    abreModal("<h2>🔳 Aponte para o QR Code</h2><video id='videoQrLuna' autoplay playsinline style='width:100%;border-radius:14px'></video><button class='btn-ok' onclick='fechaModal()'>Cancelar</button>");
+    var video=document.getElementById("videoQrLuna"); video.srcObject=stream;
+    var detector=new window.BarcodeDetector({formats:["qr_code","ean_13","ean_8","code_128"]});
+    var inicio=Date.now();
+    return new Promise(function(resolve,reject){
+      (function tentar(){
+        if(Date.now()-inicio>45000){ pararCameraLuna(); fechaModal(); reject(new Error("não achei código em 45 segundos")); return; }
+        detector.detect(video).then(function(codigos){
+          if(codigos&&codigos.length){ pararCameraLuna(); fechaModal(); resolve(codigos[0].rawValue); }
+          else setTimeout(tentar,350);
+        }).catch(function(){ setTimeout(tentar,500); });
+      })();
+    });
+  });
+}
+function editarImagemLuna(arquivo,filtro){
+  return new Promise(function(resolve,reject){
+    var img=new Image(), url=URL.createObjectURL(arquivo);
+    img.onload=function(){
+      var escala=Math.min(1,1280/Math.max(img.width,img.height));
+      var canvas=document.createElement("canvas");
+      canvas.width=Math.round(img.width*escala); canvas.height=Math.round(img.height*escala);
+      var ctx=canvas.getContext("2d");
+      ctx.filter=filtro||"contrast(1.08) saturate(1.15)";
+      ctx.drawImage(img,0,0,canvas.width,canvas.height);
+      canvas.toBlob(function(blob){
+        if(!blob){ reject(new Error("não consegui editar")); return; }
+        var a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download="foto-luna-editada.jpg";
+        document.body.appendChild(a); a.click(); if(a.remove)a.remove();
+        resolve("📸 Foto editada e baixada: "+canvas.width+"×"+canvas.height+"px, mais leve pra enviar/postar. Original continua no seu celular.");
+      },"image/jpeg",0.88);
+    };
+    img.onerror=function(){ reject(new Error("essa imagem não abriu")); };
+    img.src=url;
+  });
+}
+function habCameraEditor(bruto,t){
+  if(/qr|codigo de barras|escanear/.test(t)){
+    lerQrCamera().then(function(valor){
+      var seguro=/^https?:\/\//i.test(valor)? "\nAbrir (confere o endereço antes): "+valor : "";
+      elaFala("🔳 Li o código: "+valor+seguro+"\nSe for Pix/pagamento, confere nome e valor no seu banco antes de confirmar — nunca pago por você escondida.",true);
+    }).catch(function(e){ elaFala("🔳 "+e.message,true); });
+    return "🔳 Abrindo a câmera… aponta para o QR Code e segura firme.";
+  }
+  var campo=document.getElementById("fotoLuna");
+  if(campo&&campo.click)campo.click();
+  return "📸 Abri a câmera/galeria: escolhe ou tira a foto que eu mostro aqui, deixo mais leve e baixo a versão editada. Se quiser só ler o texto da foto, usa “ler arquivo” e escolhe a imagem.";
+}
+
+/* ---------- gravador ---------- */
+var gravadorLuna=null, pedacosGravacao=[];
+function iniciarGravacao(video){
+  if(typeof navigator==="undefined"||!navigator.mediaDevices||typeof MediaRecorder==="undefined")
+    return Promise.reject(new Error("gravação não disponível neste navegador"));
+  return navigator.mediaDevices.getUserMedia(video?{audio:true,video:{facingMode:"user"}}:{audio:true}).then(function(stream){
+    streamCameraLuna=stream; pedacosGravacao=[];
+    gravadorLuna=new MediaRecorder(stream);
+    gravadorLuna.ondataavailable=function(e){ if(e.data&&e.data.size)pedacosGravacao.push(e.data); };
+    gravadorLuna.onstop=function(){
+      var tipo=gravadorLuna.mimeType||(video?"video/webm":"audio/webm");
+      var blob=new Blob(pedacosGravacao,{type:tipo});
+      var nome=video?"video-luna.webm":"audio-luna.webm";
+      var a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=nome;
+      document.body.appendChild(a); a.click(); if(a.remove)a.remove();
+      pararCameraLuna();
+      var btn=document.getElementById("btnTudoPararGravar"); if(btn)btn.style.display="none";
+      elaFala("🎙️ Gravação pronta e baixada como "+nome+" ("+Math.max(1,Math.round(blob.size/1024))+" KB). Ficou só neste aparelho.",true);
+    };
+    gravadorLuna.start();
+    var btn=document.getElementById("btnTudoPararGravar"); if(btn)btn.style.display="";
+    return video?"🎬 Gravando vídeo… fala “parar gravação” ou toca em parar.":"🎙️ Gravando áudio… fala “parar gravação” ou toca em parar.";
+  });
+}
+function habGravador(bruto,t){
+  if(/parar|para a gravacao/.test(t)){
+    if(gravadorLuna&&gravadorLuna.state!=="inactive"){ gravadorLuna.stop(); return "⏹️ Parando e baixando sua gravação…"; }
+    return "🎙️ Não estou gravando agora. Fala “gravar áudio” que eu começo.";
+  }
+  iniciarGravacao(/video/.test(t)).then(function(msg){ elaFala(msg,true); })
+   .catch(function(e){ elaFala("🎙️ Não gravei: "+e.message+". Libera microfone/câmera no cadeado do navegador e pede de novo.",true); });
+  return "🎙️ Pedindo permissão pra gravar…";
+}
+
+/* ---------- gráficos e dados ---------- */
+function dadosGrafico(bruto){
+  var texto=String(bruto||"").replace(/^.*?(gr[aá]fico|dados)\s*(de)?\s*/i,"");
+  var itens=[], m, re=/([A-Za-zÀ-ÿ]{2,})\s*[:=]?\s*(-?\d+(?:[.,]\d+)?)/g;
+  while((m=re.exec(texto))!==null) itens.push({rotulo:m[1],valor:numeroBR(m[2])});
+  if(itens.length<2){
+    var nums=texto.match(/-?\d+(?:[.,]\d+)?/g)||[];
+    itens=nums.map(function(n,i){ return {rotulo:String(i+1),valor:numeroBR(n)}; });
+  }
+  return itens.slice(0,24);
+}
+function habGraficos(bruto){
+  var itens=dadosGrafico(bruto);
+  if(itens.length<2) return "📊 Me passa os dados assim: “gráfico vendas: seg 10, ter 20, qua 15, qui 12”. Eu desenho, baixo em PNG e te conto soma/média/maior/menor.";
+  var valores=itens.map(function(x){return x.valor;});
+  var soma=valores.reduce(function(a,b){return a+b;},0);
+  var maior=itens.reduce(function(a,b){return b.valor>a.valor?b:a;});
+  var menor=itens.reduce(function(a,b){return b.valor<a.valor?b:a;});
+  var baixou=false;
+  try{
+    var canvas=document.createElement("canvas"); canvas.width=1080; canvas.height=720;
+    var ctx=canvas.getContext("2d");
+    ctx.fillStyle="#24103f"; ctx.fillRect(0,0,1080,720);
+    ctx.fillStyle="#ffffff"; ctx.font="bold 44px Arial"; ctx.textAlign="center";
+    ctx.fillText("Gráfico da Luna 🌙",540,70);
+    var max=Math.max.apply(null,valores.concat([1])), largura=900/itens.length;
+    itens.forEach(function(x,i){
+      var altura=Math.max(4,(x.valor/max)*460), px=90+i*largura;
+      ctx.fillStyle=i%2?"#ff8ad8":"#ffcf5c";
+      ctx.fillRect(px+8,600-altura,largura-16,altura);
+      ctx.fillStyle="#ffffff"; ctx.font="bold 30px Arial";
+      ctx.fillText(String(x.valor).replace(".",","),px+largura/2,585-altura);
+      ctx.font="28px Arial"; ctx.fillText(x.rotulo,px+largura/2,645);
+    });
+    if(canvas.toBlob)canvas.toBlob(function(blob){
+      if(!blob)return;
+      var a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download="grafico-luna.png";
+      document.body.appendChild(a); a.click(); if(a.remove)a.remove();
+    },"image/png");
+    baixou=true;
+  }catch(e){}
+  return "📊 Gráfico pronto"+(baixou?" e baixado como grafico-luna.png":"")+":\n"+
+    itens.map(function(x){return "• "+x.rotulo+": "+numBR2(x.valor);}).join("\n")+
+    "\nSoma "+numBR2(soma)+" · média "+numBR2(soma/itens.length)+" · maior "+maior.rotulo+" ("+numBR2(maior.valor)+") · menor "+menor.rotulo+" ("+numBR2(menor.valor)+").";
+}
+
+/* ---------- código isolado, JSON, regex, HTML ---------- */
+function rodarJsSandbox(codigo){
+  return new Promise(function(resolve,reject){
+    if(typeof Worker==="undefined"||typeof Blob==="undefined") { reject(new Error("caixa isolada não disponível neste navegador")); return; }
+    var fonte="var saida=[];console.log=function(){saida.push([].map.call(arguments,String).join(' '));};"+
+      "onmessage=function(){try{var r=(function(){\n"+codigo+"\n})();postMessage({ok:true,saida:saida,retorno:typeof r==='undefined'?'':String(r)});}catch(e){postMessage({ok:false,erro:String(e&&e.message||e),saida:saida});}};";
+    var worker=new Worker(URL.createObjectURL(new Blob([fonte],{type:"text/javascript"})));
+    var timer=setTimeout(function(){ worker.terminate(); reject(new Error("código demorou mais de 3 segundos e eu parei a caixa isolada")); },3000);
+    worker.onmessage=function(e){ clearTimeout(timer); worker.terminate(); resolve(e.data); };
+    worker.onerror=function(e){ clearTimeout(timer); worker.terminate(); reject(new Error(e.message||"erro no código")); };
+    worker.postMessage("rodar");
+  });
+}
+function habCodigoExecuta(bruto,t){
+  var m;
+  if((m=bruto.match(/json\s*:\s*([\s\S]+)/i))){
+    try{ var dados=JSON.parse(m[1].trim());
+      return "🧪 JSON válido ✅ Formatado:\n"+JSON.stringify(dados,null,2).slice(0,1800);
+    }catch(e){ return "🧪 JSON inválido ❌ "+e.message+"\nConfere vírgulas, aspas duplas e chaves."; }
+  }
+  if((m=bruto.match(/regex\s*:\s*(.+?)\s+em\s+(.+)/i))){
+    try{ var re=new RegExp(m[1].trim(),"g"), achados=m[2].match(re);
+      return "🧪 Regex /"+m[1].trim()+"/g em “"+m[2].trim()+"”:\n"+(achados? achados.length+" achado(s): "+achados.join(" · ") : "nenhum achado.");
+    }catch(e){ return "🧪 Regex inválida: "+e.message; }
+  }
+  if(/pagina html|site html/.test(t)){
+    var tema=temaDepois(bruto,/(?:p[aá]gina|site)\s+html\s*(?:de|para|sobre)?\s*(.+)/i,"Minha página");
+    var pagina="<!DOCTYPE html>\n<html lang=\"pt-BR\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>"+esc(tema)+"</title><style>body{font-family:system-ui;margin:0;background:#160a2b;color:#fff;text-align:center;padding:40px 18px}h1{font-size:40px}.btn{display:inline-block;background:#ffcf5c;color:#24103f;padding:14px 22px;border-radius:14px;font-weight:800;text-decoration:none}</style></head><body><h1>"+esc(tema)+"</h1><p>Página criada pela Luna 🌙 Edita este texto e publica onde quiser.</p><a class=\"btn\" href=\"#\">Pedir agora</a></body></html>";
+    baixarTexto("pagina-luna.html",pagina,"text/html;charset=utf-8");
+    return "🧪 Criei e baixei pagina-luna.html (“"+tema+"”), com visual de celular. Abre o arquivo pra ver; pra publicar de verdade, eu proponho no meu repositório ou você sobe no seu GitHub.";
+  }
+  var codigo=(bruto.match(/(?:roda|executar|executa)\s+c[oó]digo\s*:\s*([\s\S]+)/i)||[])[1];
+  if(!codigo) return "🧪 Me manda assim:\n• “roda código: console.log(2+3)”\n• “formata json: {\"a\":1}”\n• “testa regex: \\d+ em pizza 79 reais”\n• “cria página html da pizzaria”\nCódigo roda numa caixa isolada, sem acesso às suas contas nem memórias.";
+  rodarJsSandbox(codigo.trim()).then(function(r){
+    elaFala(r.ok? "🧪 Rodei na caixa isolada ✅\n"+(r.saida.length?r.saida.join("\n"):"(sem console.log)")+(r.retorno?"\nRetorno: "+r.retorno:"")
+                 : "🧪 Deu erro no código: "+r.erro+(r.saida.length?"\nAntes do erro: "+r.saida.join("\n"):""),true);
+  }).catch(function(e){ elaFala("🧪 "+e.message,true); });
+  return "🧪 Rodando seu código na caixa isolada…";
+}
+
+/* ---------- sincronização criptografada entre celulares ---------- */
+var SYNC_BASE="https://pizza-perfect-de5ba-default-rtdb.firebaseio.com/lunaSync/";
+function gerarCodigoSync(){
+  var letras="ABCDEFGHJKMNPQRSTUVWXYZ23456789", codigo="LUNA-";
+  for(var i=0;i<6;i++) codigo+=letras[Math.floor(Math.random()*letras.length)];
+  return codigo;
+}
+function bytesB64(bytes){ var bin=""; bytes.forEach(function(b){bin+=String.fromCharCode(b);}); return btoa(bin); }
+function b64Bytes(b64){ var bin=atob(b64), bytes=new Uint8Array(bin.length); for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i); return bytes; }
+function chaveSync(senha,salt){
+  var enc=new TextEncoder();
+  return crypto.subtle.importKey("raw",enc.encode(senha),"PBKDF2",false,["deriveKey"]).then(function(base){
+    return crypto.subtle.deriveKey({name:"PBKDF2",salt:salt,iterations:120000,hash:"SHA-256"},base,{name:"AES-GCM",length:256},false,["encrypt","decrypt"]);
+  });
+}
+function criptografarSync(texto,senha){
+  var salt=crypto.getRandomValues(new Uint8Array(16)), iv=crypto.getRandomValues(new Uint8Array(12));
+  return chaveSync(senha,salt).then(function(chave){
+    return crypto.subtle.encrypt({name:"AES-GCM",iv:iv},chave,new TextEncoder().encode(texto));
+  }).then(function(buf){
+    return {v:1,salt:bytesB64(salt),iv:bytesB64(iv),dados:bytesB64(new Uint8Array(buf))};
+  });
+}
+function descriptografarSync(pacote,senha){
+  return chaveSync(senha,b64Bytes(pacote.salt)).then(function(chave){
+    return crypto.subtle.decrypt({name:"AES-GCM",iv:b64Bytes(pacote.iv)},chave,b64Bytes(pacote.dados));
+  }).then(function(buf){ return new TextDecoder().decode(buf); })
+   .catch(function(){ throw new Error("senha de sincronização errada ou pacote danificado — nada foi alterado neste celular"); });
+}
+function estadoParaSync(){
+  var copia=JSON.parse(JSON.stringify(S));
+  delete copia.pendenteAprovacao; delete copia.githubToken; delete copia.conectores;
+  if(copia.agente) copia.agente.fila=[];
+  return copia;
+}
+function enviarSync(codigo,senha){
+  codigo=String(codigo||"").trim().toUpperCase(); senha=String(senha||"");
+  if(!/^LUNA-[A-Z0-9]{6}$/.test(codigo)) return Promise.reject(new Error("código precisa ser tipo LUNA-ABC123"));
+  if(senha.length<6) return Promise.reject(new Error("senha de sincronização precisa de pelo menos 6 caracteres"));
+  return criptografarSync(JSON.stringify(estadoParaSync()),senha).then(function(pacote){
+    return fetchJsonLuna(SYNC_BASE+encodeURIComponent(codigo)+".json",{
+      method:"PUT",headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({atualizadoEm:Date.now(),pacote:pacote})
+    },30000);
+  }).then(function(){
+    S.sync.codigo=codigo; S.sync.ultimaSync=Date.now(); salvar(); statusSyncHtml();
+    return "⬆️ Sincronização enviada, "+(S.perfil.nome||"Brendo")+" 🔄\nCódigo: "+codigo+"\nNo outro celular, abre a Luna → aba 🧩 → cartão 🚀 → digita esse código + a mesma senha → “Receber neste celular”.\nNa nuvem foi só o pacote criptografado; sua senha nunca saiu daqui.";
+  });
+}
+var syncRecebidoTemp=null;
+function receberSync(codigo,senha){
+  codigo=String(codigo||"").trim().toUpperCase(); senha=String(senha||"");
+  if(!/^LUNA-[A-Z0-9]{6}$/.test(codigo)) return Promise.reject(new Error("código precisa ser tipo LUNA-ABC123"));
+  if(senha.length<6) return Promise.reject(new Error("digita a senha de sincronização"));
+  return fetchJsonLuna(SYNC_BASE+encodeURIComponent(codigo)+".json",{},30000).then(function(d){
+    if(!d||!d.pacote) throw new Error("não achei sincronização com esse código — confere se o outro celular já enviou");
+    return descriptografarSync(d.pacote,senha).then(function(texto){
+      var estado=JSON.parse(texto);
+      if(!estado||!estado.perfil) throw new Error("pacote não parece ser da Luna");
+      syncRecebidoTemp={estado:estado,codigo:codigo,quando:d.atualizadoEm||0};
+      return estado;
+    });
+  });
+}
+function aplicarSyncRecebido(){
+  if(!syncRecebidoTemp) return "Nada recebido pra aplicar.";
+  var novo=syncRecebidoTemp.estado, codigo=syncRecebidoTemp.codigo;
+  var habilidadesLocais=S.habilidades||{};
+  S=novo;
+  S.habilidades=Object.assign({},habilidadesLocais,S.habilidades||{});
+  if(!S.sync)S.sync={codigo:codigo,ultimaSync:0,ultimoRecebido:0};
+  S.sync.codigo=codigo; S.sync.ultimoRecebido=Date.now();
+  delete S.pendenteAprovacao;
+  syncRecebidoTemp=null;
+  salvar(); atualizaBarras(); renderHabilidades(); renderMemorias(); atualizaStatus(); statusSyncHtml();
+  return "⬇️ Pronto, "+(S.perfil.nome||"Brendo")+" 🔄💜 Recebi suas "+S.memorias.length+" memória(s) e "+qtdHabilidades()+" habilidade(s) neste celular. Agora sou a mesma Luna nos dois aparelhos.";
+}
+function statusSyncHtml(){
+  var el=document.getElementById("syncStatus"); if(!el)return;
+  el.textContent=S.sync.codigo? "🔄 Código deste aparelho: "+S.sync.codigo+(S.sync.ultimaSync?" · último envio "+new Date(S.sync.ultimaSync).toLocaleString("pt-BR"):"")+(S.sync.ultimoRecebido?" · último recebimento "+new Date(S.sync.ultimoRecebido).toLocaleString("pt-BR"):"") : "🔄 Ainda sem sincronização neste aparelho.";
+  var campo=document.getElementById("syncCodigo"); if(campo&&S.sync.codigo&&!campo.value)campo.value=S.sync.codigo;
+}
+function habSincroniza(){
+  trocarAba("habilidades");
+  return "🔄 Sincronizar entre celulares, com criptografia de verdade:\n1) Neste celular: aba 🧩 → cartão 🚀 → “Criar código novo”\n2) Inventa uma senha de sincronização (6+ caracteres) e toca “Enviar”\n3) No outro celular: mesmo código + mesma senha → “Receber neste celular”\n\nA senha nunca sai do aparelho e na nuvem vai só o pacote embaralhado. Sem a senha, nem eu abro. Não manda a senha no chat, tá?";
+}
+
+/* ---------- conectores que enviam de verdade ---------- */
+var CHAVE_CONECTORES="lunaConectores_v1";
+function conectoresGuardados(){ try{ return JSON.parse(localStorage.getItem(CHAVE_CONECTORES))||{}; }catch(e){ return {}; } }
+function salvarConectores(dados){
+  try{ localStorage.setItem(CHAVE_CONECTORES,JSON.stringify(dados||{})); }catch(e){}
+  var c=conectoresGuardados();
+  S.conectoresStatus={telegram:!!(c.telegramToken&&c.telegramChat),discord:!!c.discordWebhook,webhook:!!c.webhook};
+  salvar(); statusConectoresHtml();
+}
+function apagarConectores(){ try{ localStorage.removeItem(CHAVE_CONECTORES); }catch(e){} salvarConectores({}); }
+function statusConectoresHtml(){
+  var el=document.getElementById("conectoresStatus"); if(!el)return;
+  var s=S.conectoresStatus||{};
+  el.textContent="🔌 Telegram "+(s.telegram?"✅ conectado":"—")+" · Discord "+(s.discord?"✅ conectado":"—")+" · Webhook "+(s.webhook?"✅ conectado":"—")+". Tokens só neste aparelho, fora do backup.";
+}
+function enviarConector(tipo,texto){
+  texto=limparSegredos(String(texto||"")).slice(0,3500);
+  if(!texto) return Promise.reject(new Error("texto vazio"));
+  var c=conectoresGuardados();
+  if(tipo==="telegram"){
+    if(!c.telegramToken||!c.telegramChat) return Promise.reject(new Error("Telegram ainda não conectado na aba 🧩"));
+    return fetchJsonLuna("https://api.telegram.org/bot"+c.telegramToken+"/sendMessage",{
+      method:"POST",headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({chat_id:c.telegramChat,text:texto})
+    }).then(function(d){
+      if(!d||!d.ok) throw new Error("Telegram recusou — confere token e id do chat");
+      return "🔌 Enviei de verdade no Telegram ✅\n“"+texto+"”";
+    });
+  }
+  if(tipo==="discord"){
+    if(!c.discordWebhook) return Promise.reject(new Error("Discord ainda não conectado na aba 🧩"));
+    return fetchComTimeout(c.discordWebhook,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({content:texto})},20000)
+     .then(function(r){ if(!r.ok)throw new Error("Discord respondeu "+r.status);
+       return "🔌 Enviei de verdade no Discord ✅\n“"+texto+"”"; });
+  }
+  if(tipo==="webhook"){
+    if(!c.webhook) return Promise.reject(new Error("webhook ainda não conectado na aba 🧩"));
+    return fetchComTimeout(c.webhook,{method:"POST",headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({texto:texto,origem:"Luna",quando:new Date().toISOString()})},20000)
+     .then(function(r){ if(!r.ok)throw new Error("webhook respondeu "+r.status);
+       return "🔌 Enviei de verdade pelo webhook ✅ (Make/n8n/Zapier recebe e faz o resto)\n“"+texto+"”"; });
+  }
+  return Promise.reject(new Error("conector desconhecido"));
+}
+function habConectores(bruto,t){
+  var s=S.conectoresStatus||{};
+  if(/telegram|discord|webhook/.test(t)&&/conecta|conectar|configura|liga/.test(t)) trocarAba("habilidades");
+  return "🔌 Enviar de verdade, "+(S.perfil.nome||"Brendo")+":\n"+
+   "• Telegram: "+(s.telegram?"✅ conectado":"não conectado")+" · Discord: "+(s.discord?"✅ conectado":"não conectado")+" · Webhook: "+(s.webhook?"✅ conectado":"não conectado")+"\n"+
+   "• Conecta na aba 🧩 → cartão 🚀 → 🔌 (token do bot do @BotFather + id do chat, webhook do Discord, ou webhook do Make/n8n/Zapier — que liga em milhares de apps)\n"+
+   "• Depois pede: “manda no telegram: hoje tem pizza grande” → eu mostro, você fala “aprovo” e eu envio de verdade, sem botão final seu.\n"+
+   "Tokens ficam só neste aparelho, fora do backup, e eu nunca mostro eles de novo.";
+}
+function comandoTudoFaltante(bruto,t){
+  var m=bruto.match(/(?:manda|envia|postar|posta)\s+(?:no|na|pelo|pela)\s+(telegram|discord|webhook)\s*:\s*(.+)/i);
+  if(m){
+    var tipo=norm(m[1]), texto=limparSegredos(m[2].trim());
+    if(!temHabilidade("conectoresoficiais"))instalarHabilidade("conectoresoficiais");
+    var conectado=(S.conectoresStatus||{})[tipo];
+    if(!conectado){ trocarAba("habilidades"); return "🔌 O "+tipo+" ainda não está conectado neste aparelho. Conecta na aba 🧩 → cartão 🚀 → 🔌 Enviar de verdade, e pede de novo. Token fica só aqui, fora do backup."; }
+    criarPendenteAprovacao("conector","Enviar de verdade pelo "+tipo,texto,"","");
+    S.pendenteAprovacao.conector=tipo; salvar();
+    return "🔌 Pronto pra enviar de verdade pelo "+tipo+":\n“"+texto+"”\n\nFala “aprovo” que eu envio agora, sem você apertar mais nada. “recusa” cancela sem enviar.";
+  }
+  return null;
+}
+
+/* ---------- aparelho avançado e notificações ---------- */
+var wakeLockLuna=null, lanternaStream=null;
+function capacidadesAparelho(){
+  var n=typeof navigator!=="undefined"?navigator:{};
+  var linhas=[
+   ["📸 Câmera/foto",!!(n.mediaDevices&&n.mediaDevices.getUserMedia)],
+   ["🔳 Ler QR direto",typeof window!=="undefined"&&!!window.BarcodeDetector],
+   ["🎙️ Gravar áudio/vídeo",typeof MediaRecorder!=="undefined"],
+   ["🔔 Notificações",typeof window!=="undefined"&&"Notification" in window],
+   ["📲 Instalar como aplicativo",typeof window!=="undefined"&&("serviceWorker" in n)],
+   ["🔦 Lanterna",!!(n.mediaDevices&&n.mediaDevices.getUserMedia)],
+   ["💡 Manter tela acesa","wakeLock" in n],
+   ["👥 Escolher contato",!!(n.contacts&&n.contacts.select)],
+   ["📶 NFC (aproximar)",typeof window!=="undefined"&&"NDEFReader" in window],
+   ["🔵 Bluetooth",!!n.bluetooth],
+   ["📍 Localização",!!n.geolocation],
+   ["📋 Ler área de transferência",!!(n.clipboard&&n.clipboard.readText)],
+   ["💾 Guardar dados sem apagar","storage" in n]
+  ];
+  return "📱 O que este aparelho deixa a Luna fazer:\n"+linhas.map(function(x){return (x[1]?"✅ ":"🚫 ")+x[0];}).join("\n")+
+   "\n\nO que está 🚫 é limite do navegador/aparelho, não preguiça minha 😄 O resto eu uso com sua permissão.";
+}
+function habAparelhoAvancado(bruto,t){
+  if(/lanterna/.test(t)){
+    if(lanternaStream){ lanternaStream.getTracks().forEach(function(x){x.stop();}); lanternaStream=null; return "🔦 Lanterna desligada."; }
+    if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia) return "🔦 Este navegador não deixa usar a lanterna.";
+    navigator.mediaDevices.getUserMedia({video:{facingMode:"environment"}}).then(function(stream){
+      var track=stream.getVideoTracks()[0];
+      var caps=track.getCapabilities?track.getCapabilities():{};
+      if(!caps.torch){ stream.getTracks().forEach(function(x){x.stop();}); elaFala("🔦 Este aparelho não liberou a lanterna pelo navegador. Usa a lanterna do próprio celular.",true); return; }
+      return track.applyConstraints({advanced:[{torch:true}]}).then(function(){ lanternaStream=stream; elaFala("🔦 Lanterna ligada! Fala “lanterna” de novo pra desligar.",true); });
+    }).catch(function(){ elaFala("🔦 Não consegui ligar a lanterna — permissão da câmera negada ou aparelho sem suporte.",true); });
+    return "🔦 Ligando a lanterna…";
+  }
+  if(/tela acesa|nao apaga|não apaga/.test(t)){
+    if(wakeLockLuna){ wakeLockLuna.release(); wakeLockLuna=null; return "💡 Tela volta ao normal."; }
+    if(!navigator.wakeLock) return "💡 Este navegador não deixa segurar a tela acesa.";
+    navigator.wakeLock.request("screen").then(function(lock){ wakeLockLuna=lock; elaFala("💡 Tela acesa enquanto a Luna estiver aberta. Fala “tela acesa” de novo pra soltar.",true); })
+     .catch(function(){ elaFala("💡 Não consegui segurar a tela agora.",true); });
+    return "💡 Segurando a tela acesa…";
+  }
+  if(/tela cheia/.test(t)){
+    try{ if(document.fullscreenElement)document.exitFullscreen(); else document.documentElement.requestFullscreen(); return "🖥️ Tela cheia liga/desliga."; }
+    catch(e){ return "🖥️ Tela cheia não disponível aqui."; }
+  }
+  if(/vibra/.test(t)){ try{navigator.vibrate([120,60,120]);}catch(e){} return "📳 Vibre!"; }
+  if(/contatos/.test(t)){
+    if(!navigator.contacts||!navigator.contacts.select) return "👥 Este navegador não deixa escolher contato. No Chrome Android costuma funcionar.";
+    navigator.contacts.select(["name","tel"],{multiple:false}).then(function(lista){
+      if(lista&&lista.length)elaFala("👥 Contato escolhido: "+(lista[0].name||"")+" "+((lista[0].tel||[]).join(", ")),true);
+    }).catch(function(){});
+    return "👥 Abrindo seus contatos pra você escolher… eu só vejo quem você tocar.";
+  }
+  if(/nfc/.test(t)){
+    if(typeof window==="undefined"||!("NDEFReader" in window)) return "📶 NFC pelo navegador não funciona neste aparelho (precisa Chrome Android com NFC ligado).";
+    try{
+      var leitor=new window.NDEFReader();
+      leitor.scan().then(function(){ elaFala("📶 NFC ligado: aproxima a etiqueta/cartão do celular.",true); });
+      leitor.onreading=function(e){ elaFala("📶 Li NFC: "+(e.serialNumber||"etiqueta sem número"),true); };
+      return "📶 Ligando NFC…";
+    }catch(e){ return "📶 NFC não abriu: "+e.message; }
+  }
+  if(/bluetooth/.test(t)){
+    if(!navigator.bluetooth) return "🔵 Bluetooth pelo navegador não funciona aqui.";
+    navigator.bluetooth.requestDevice({acceptAllDevices:true}).then(function(d){
+      elaFala("🔵 Achei o aparelho Bluetooth: "+(d.name||"sem nome")+". Conectar de verdade depende do tipo dele (impressora, sensor, fone…).",true);
+    }).catch(function(){ elaFala("🔵 Nenhum Bluetooth escolhido.",true); });
+    return "🔵 Procurando Bluetooth perto… escolhe na tela do celular.";
+  }
+  if(/armazenamento|espaco|espaço/.test(t)){
+    if(navigator.storage&&navigator.storage.estimate){
+      navigator.storage.estimate().then(function(e){
+        elaFala("💾 Espaço da Luna neste aparelho: usando "+Math.round((e.usage||0)/1024)+" KB de "+Math.round((e.quota||0)/1048576)+" MB liberados.",true);
+      });
+      if(navigator.storage.persist)navigator.storage.persist();
+      return "💾 Conferindo espaço e pedindo pra não apagar meus dados…";
+    }
+    return "💾 Este navegador não mostra o espaço.";
+  }
+  return capacidadesAparelho();
+}
+function mostrarNotificacaoLuna(titulo,texto){
+  if(typeof window==="undefined"||!("Notification" in window)) return Promise.reject(new Error("notificação não disponível neste navegador"));
+  var mostrar=function(){
+    if(navigator.serviceWorker&&navigator.serviceWorker.getRegistration){
+      return navigator.serviceWorker.getRegistration().then(function(reg){
+        if(reg&&reg.showNotification) return reg.showNotification(titulo,{body:texto,icon:"icon-192.png",badge:"icon-192.png"});
+        new Notification(titulo,{body:texto,icon:"icon-192.png"});
+      });
+    }
+    new Notification(titulo,{body:texto,icon:"icon-192.png"});
+    return Promise.resolve();
+  };
+  if(Notification.permission==="granted") return mostrar();
+  return Notification.requestPermission().then(function(p){
+    if(p!=="granted") throw new Error("permissão de notificação negada — libera nas configurações do site");
+    return mostrar();
+  });
+}
+function habNotificacoes(bruto,t){
+  mostrarNotificacaoLuna("🌙 Luna","Notificação funcionando, "+(S.perfil.nome||"Brendo")+"! Lembretes e foco te avisam assim.")
+   .then(function(){
+     try{ if(navigator.setAppBadge)navigator.setAppBadge((S.lembretes||[]).length||1); }catch(e){}
+     elaFala("🔔 Notificação enviada! Se a Luna estiver instalada, o selo aparece no ícone. Lembretes e modo foco avisam assim mesmo com outra aba aberta.",true);
+   })
+   .catch(function(e){ elaFala("🔔 "+e.message,true); });
+  return "🔔 Ligando notificações… se o celular perguntar, toca em Permitir.";
+}
+
+/* ---------- fiação do cartão 🚀 e botões rápidos ---------- */
+function ligarTudoFaltante(){
+  var porId=function(id){ return document.getElementById(id); };
+  var acao=function(id,fn){ var b=porId(id); if(b)b.addEventListener("click",fn); };
+  acao("btnDadosVivos",function(){ trocarAba("conversa"); elaFala(usarHabilidade("internetviva","clima em Recanto das Emas",norm("clima em Recanto das Emas")),true); });
+  acao("btnLerArquivo",function(){ trocarAba("habilidades"); elaFala("📂 Escolhe o arquivo/foto no cartão 🚀 e toca em “Ler esse arquivo/foto pra mim”.",true); });
+  acao("btnSincronizar",function(){ trocarAba("habilidades"); elaFala(usarHabilidade("sincroniza","sincronizar celulares",norm("sincronizar celulares")),true); });
+  acao("btnEnviarVerdade",function(){ trocarAba("habilidades"); elaFala(usarHabilidade("conectoresoficiais","conectores",norm("conectores")),true); });
+  acao("btnTudoClima",function(){ trocarAba("conversa"); elaFala(usarHabilidade("internetviva","clima em Recanto das Emas",norm("clima em Recanto das Emas")),true); });
+  acao("btnTudoCambio",function(){ trocarAba("conversa"); elaFala(usarHabilidade("internetviva","dólar agora",norm("dólar agora")),true); });
+  acao("btnTudoArquivo",function(){
+    var campo=porId("arquivoLuna");
+    if(!campo||!campo.files||!campo.files[0]){ elaFala("📂 Escolhe o arquivo primeiro no campo acima do botão.",true); return; }
+    trocarAba("conversa");
+    elaFala("📂 Lendo “"+campo.files[0].name+"”…",true);
+    lerArquivoLuna(campo.files[0]).then(function(msg){ elaFala(msg,true); })
+     .catch(function(e){ elaFala("📂 Não consegui ler: "+e.message,true); });
+  });
+  acao("btnTudoFoto",function(){ var c=porId("fotoLuna"); if(c)c.click(); });
+  var foto=porId("fotoLuna");
+  if(foto)foto.addEventListener("change",function(){
+    if(!foto.files||!foto.files[0])return;
+    var arquivo=foto.files[0];
+    trocarAba("conversa");
+    try{ desenhaMidia("imagem",URL.createObjectURL(arquivo),"📸 Sua foto aqui na conversa. Vou baixar uma versão editada e mais leve pra enviar/postar."); }catch(e){}
+    editarImagemLuna(arquivo).then(function(msg){ elaFala(msg,true); })
+     .catch(function(e){ elaFala("📸 "+e.message,true); });
+  });
+  acao("btnTudoQr",function(){ trocarAba("conversa"); elaFala(usarHabilidade("cameraeditor","ler qr code",norm("ler qr code")),true); });
+  acao("btnTudoGravar",function(){ trocarAba("conversa"); elaFala(usarHabilidade("gravador","gravar áudio",norm("gravar áudio")),true); });
+  acao("btnTudoPararGravar",function(){ if(gravadorLuna&&gravadorLuna.state!=="inactive")gravadorLuna.stop(); });
+  acao("btnSyncCriar",function(){
+    var codigo=gerarCodigoSync();
+    S.sync.codigo=codigo; salvar(); statusSyncHtml();
+    var campo=porId("syncCodigo"); if(campo)campo.value=codigo;
+    elaFala("✨ Código criado: "+codigo+"\nAgora inventa a senha de sincronização no campo abaixo e toca “Enviar”. No outro celular usa o mesmo código + mesma senha.",true);
+  });
+  acao("btnSyncEnviar",function(){
+    var codigo=(porId("syncCodigo")||{}).value, senha=(porId("syncSenha")||{}).value;
+    trocarAba("conversa"); elaFala("⬆️ Criptografando e enviando…",true);
+    enviarSync(codigo,senha).then(function(msg){ elaFala(msg,true); })
+     .catch(function(e){ elaFala("🔄 Não enviei: "+e.message,true); });
+  });
+  acao("btnSyncReceber",function(){
+    var codigo=(porId("syncCodigo")||{}).value, senha=(porId("syncSenha")||{}).value;
+    trocarAba("conversa"); elaFala("⬇️ Buscando e abrindo o pacote com sua senha…",true);
+    receberSync(codigo,senha).then(function(estado){
+      abreModal("<h2>⬇️ Receber sincronização?</h2><p>Veio do outro celular: <b>"+estado.memorias.length+" memória(s)</b> e <b>"+Object.keys(estado.habilidades||{}).length+" habilidade(s)</b>. Isso substitui as memórias deste aparelho (habilidades dos dois lados são mantidas).</p><button class='btn-perigo' id='confirmaSync'>Sim, receber</button><button class='btn-ok' onclick='fechaModal()'>Não</button>");
+      var b=document.getElementById("confirmaSync");
+      if(b)b.addEventListener("click",function(){ fechaModal(); elaFala(aplicarSyncRecebido(),true); });
+    }).catch(function(e){ elaFala("🔄 Não recebi: "+e.message,true); });
+  });
+  acao("btnConSalvar",function(){
+    var atual=conectoresGuardados();
+    var dados={
+      telegramToken:((porId("conTelegramToken")||{}).value||"").trim()||atual.telegramToken||"",
+      telegramChat:((porId("conTelegramChat")||{}).value||"").trim()||atual.telegramChat||"",
+      discordWebhook:((porId("conDiscordWebhook")||{}).value||"").trim()||atual.discordWebhook||"",
+      webhook:((porId("conWebhook")||{}).value||"").trim()||atual.webhook||""
+    };
+    salvarConectores(dados);
+    ["conTelegramToken","conTelegramChat","conDiscordWebhook","conWebhook"].forEach(function(id){ var c=porId(id); if(c)c.value=""; });
+    trocarAba("conversa");
+    elaFala(habConectores("conectores","conectores")+"\n\nSalvei neste aparelho e apaguei os campos da tela. Testa: “manda no telegram: oi, sou a Luna” e depois “aprovo”.",true);
+  });
+  acao("btnConApagar",function(){
+    abreModal("<h2>🗑️ Apagar conectores?</h2><p>Telegram, Discord e webhook param de enviar neste aparelho. Nada muda nas suas contas.</p><button class='btn-perigo' id='confirmaApagarCon'>Sim, apagar</button><button class='btn-ok' onclick='fechaModal()'>Não</button>");
+    var b=document.getElementById("confirmaApagarCon");
+    if(b)b.addEventListener("click",function(){ apagarConectores(); fechaModal(); elaFala("🗑️ Conectores apagados deste aparelho.",true); });
+  });
+  acao("btnTudoNotificacao",function(){ trocarAba("conversa"); elaFala(usarHabilidade("notificacoes","liga notificações",norm("liga notificações")),true); });
+  acao("btnTudoLanterna",function(){ trocarAba("conversa"); elaFala(usarHabilidade("aparelhoavancado","lanterna",norm("lanterna")),true); });
+  acao("btnTudoTela",function(){ trocarAba("conversa"); elaFala(usarHabilidade("aparelhoavancado","tela acesa",norm("tela acesa")),true); });
+  acao("btnTudoAparelho",function(){ trocarAba("conversa"); elaFala(usarHabilidade("aparelhoavancado","o que meu aparelho deixa você fazer?",norm("o que meu aparelho deixa você fazer?")),true); });
+  statusSyncHtml(); statusConectoresHtml();
+  /* compartilhamento recebido de outro aplicativo (share target) */
+  try{
+    if(typeof location!=="undefined"&&location.search){
+      var params=new URLSearchParams(location.search);
+      var compartilhado=[params.get("title"),params.get("text"),params.get("url")].filter(Boolean).join(" ").trim();
+      if(compartilhado){
+        setTimeout(function(){
+          elaFala("📤 Recebi isso que você compartilhou comigo:\n“"+compartilhado.slice(0,500)+"”\n\nQuer que eu guarde? Fala “aprende que” + o resumo, ou pede pra eu pesquisar/resumir.",true);
+        },1600);
+        if(window.history&&window.history.replaceState)window.history.replaceState(null,"",location.pathname);
+      }
+    }
+  }catch(e){}
+}
+ligarTudoFaltante();
+
+
+var EXECUTORES={calculadora:habCalculadora,lembretes:habLembretes,tarefas:habTarefas,conversor:habConversor,foco:habFoco,calma:habCalma,ingles:habIngles,senha:habSenha,sorteio:habSorteio,tabuada:habTabuada,historias:habHistorias,negocio:habNegocio,motivacao:habMotivacao,relogio:habRelogio,planejador:habPlanejador,metas:habMetas,projetos:habProjetos,pesquisa:habPesquisa,resumo:habResumo,escrita:habEscrita,anuncio:habAnuncio,financas:habFinancas,compras:habCompras,habitos:habHabitos,estudo:habEstudo,codigo:habCodigo,reuniao:habReuniao,viagem:habViagem,conteudo:habConteudo,decisao:habDecisao,briefing:habBriefing,buscamemoria:habBuscaMemoria,automacao:habAutomacao,documentos:habDocumentos,planilhas:habPlanilhas,apresentacao:habApresentacao,calendario:habCalendario,tradutor:habTradutor,imagem:habImagem,email:habEmail,arquivos:habArquivos,seguranca:habSeguranca,notas:habNotas,caixa:habCaixa,estoque:habEstoque,precificacao:habPrecificacao,cardapio:habCardapio,qrcode:habQr,linksuteis:habLinks,clima:habClima,localizacao:habLocalizacao,aparelho:habAparelho,ferramentastexto:habFerramentasTexto,datas:habDatas,juros:habJuros,saudecalc:habSaudeCalc,combustivel:habCombustivel,receita:habReceita,nomes:habNomes,checklist:habChecklist,desenho:habDesenho,musica:habMusica,piadas:habPiadas,conversormoeda:habMoeda,backuptexto:habBackupTexto,compartilhar:habCompartilhar,abrirsites:habAbrirSites,cerebronuvem:habCerebroNuvem,imagemia:habImagemIA,videoia:habVideoIA,contasseguras:habContasSeguras,agentecontas:habAgenteContas,internetviva:habInternetViva,arquivosreais:habArquivosReais,cameraeditor:habCameraEditor,gravador:habGravador,graficos:habGraficos,codigoexecuta:habCodigoExecuta,sincroniza:habSincroniza,conectoresoficiais:habConectores,aparelhoavancado:habAparelhoAvancado,notificacoes:habNotificacoes};
 /* Ela percebe o que ele quer, procura a habilidade, instala se faltar e já usa. */
 function detectarHabilidade(bruto,t){
+  if(/manda no telegram|manda no discord|manda no webhook|envia no telegram|envia no discord|conectores|enviar de verdade/.test(t)) return "conectoresoficiais";
+  if(/sincroniz|outro celular|passa.*memorias.*celular/.test(t)) return "sincroniza";
+  if(/clima em|tempo em|previsao.*(hoje|amanha)|dolar agora|euro agora|cambio|cep \d|feriados|wikipedia|o que e .+ na wikipedia|rota de .+ para|como chegar/.test(t)) return "internetviva";
+  if(/ler arquivo|le esse arquivo|analisa.*csv|ler pdf|ler foto|ocr/.test(t)) return "arquivosreais";
+  if(/tirar foto|ler qr|escanear qr|editar imagem|editar foto/.test(t)) return "cameraeditor";
+  if(/gravar audio|gravar video|parar gravacao|gravador/.test(t)) return "gravador";
+  if(/grafico|analisa.*dados/.test(t)) return "graficos";
+  if(/roda codigo|executar codigo|formata json|valida json|testa regex|cria pagina html/.test(t)) return "codigoexecuta";
+  if(/lanterna|tela acesa|tela cheia|vibra|nfc|bluetooth|meus contatos|o que meu aparelho/.test(t)) return "aparelhoavancado";
+  if(/notificacao|notificacoes/.test(t)) return "notificacoes";
   if(/(cria|criar|gera|gerar|faz|fazer|quero|aprovo gerar).*(video|clipe|animacao)/.test(t)) return "videoia";
   if(/(cria|criar|gera|gerar|faz|fazer|quero).*(imagem|foto|arte)/.test(t)&&!/prompt/.test(t)) return "imagemia";
   if(/modo agente|agente nas contas|faz pra mim|executa pra mim/.test(t)) return "agentecontas";
@@ -2381,7 +3217,7 @@ function desinstalarPelaLoja(id){
   if(hab) elaFala("Desinstalei "+hab.icone+" "+hab.nome+". Se quiser de volta, é só pedir 🧩",true);
 }
 function usarExemplo(id){
-  var exemplos={calculadora:"quanto é 15% de 80?",lembretes:"meus lembretes",tarefas:"minha lista",conversor:"10 km em milhas",foco:"modo foco 25 minutos",calma:"me ajuda a respirar",ingles:"me ensina inglês",senha:"gera uma senha forte",sorteio:"cara ou coroa",tabuada:"treina tabuada comigo",historias:"conta uma história",negocio:"me dá uma ideia pra vender mais",motivacao:"me motiva",relogio:"que horas são em Londres?",imagemia:"cria uma imagem de pizza grande saindo do forno",videoia:"cria um vídeo de pizza saindo do forno",contasseguras:"minhas contas seguras",agentecontas:"modo agente"};
+  var exemplos={calculadora:"quanto é 15% de 80?",lembretes:"meus lembretes",tarefas:"minha lista",conversor:"10 km em milhas",foco:"modo foco 25 minutos",calma:"me ajuda a respirar",ingles:"me ensina inglês",senha:"gera uma senha forte",sorteio:"cara ou coroa",tabuada:"treina tabuada comigo",historias:"conta uma história",negocio:"me dá uma ideia pra vender mais",motivacao:"me motiva",relogio:"que horas são em Londres?",imagemia:"cria uma imagem de pizza grande saindo do forno",videoia:"cria um vídeo de pizza saindo do forno",contasseguras:"minhas contas seguras",agentecontas:"modo agente",internetviva:"clima em Recanto das Emas",arquivosreais:"ler arquivo",cameraeditor:"tirar foto",gravador:"gravar áudio",graficos:"gráfico vendas: seg 10, ter 20, qua 15",codigoexecuta:"roda código: console.log(2+3)",sincroniza:"sincronizar celulares",conectoresoficiais:"conectores",aparelhoavancado:"o que meu aparelho deixa você fazer?",notificacoes:"liga notificações"};
   trocarAba("conversa");
   document.getElementById("texto").value=exemplos[id]||"";
   enviar();
@@ -2487,6 +3323,8 @@ function responde(bruto){
   var cmdRepo=comandoRepositorio(bruto,t);
   if(cmdRepo) return cmdRepo;
   // contas seguras: aprovar/recusar pendente, conectar e preparar ação
+  var cmdTudo=comandoTudoFaltante(bruto,t);
+  if(cmdTudo) return cmdTudo;
   var cmdContas=comandoContasSeguras(bruto,t);
   if(cmdContas) return cmdContas;
   // evoluir / instalar habilidade pedida
@@ -2711,7 +3549,7 @@ document.getElementById("btnApagar").addEventListener("click",function(){
   abreModal("<h2>🗑️ Apagar tudo?</h2><p>A Luna vai esquecer as memórias, desinstalar as habilidades, apagar os pedidos de evolução e remover a chave do repositório neste aparelho. Isso não tem volta.</p><button class='btn-perigo' id='confirmaApagar'>Sim, apagar tudo</button><button class='btn-ok' onclick='fechaModal()'>Não, manter</button>");
   document.getElementById("confirmaApagar").addEventListener("click",function(){
     var ini=S.iniciativa, fala=S.fala;
-    S=estadoPadrao(); S.iniciativa=ini; S.fala=fala; S.visitas=1; S.ultimaVisita=Date.now(); removerTokenRepo();
+    S=estadoPadrao(); S.iniciativa=ini; S.fala=fala; S.visitas=1; S.ultimaVisita=Date.now(); removerTokenRepo(); apagarConectores();
     salvar(); fechaModal(); chat.innerHTML=""; atualizaBarras(); renderHabilidades(); renderMemorias(); atualizaStatus(); trocarAba("conversa");
     elaFala("Apaguei tudo, como você pediu 🍃 Sou uma Luna novinha agora. Me ensina de novo quem você é?",true);
   });
@@ -2742,7 +3580,7 @@ document.getElementById("btnAtualizarAgora").addEventListener("click",function()
 });
 document.getElementById("btnExportar").addEventListener("click",function(){
   try{
-    var estadoBackup=JSON.parse(JSON.stringify(S)); delete estadoBackup.githubToken; delete estadoBackup.tokenGithub; delete estadoBackup.repoToken; var blob=new Blob([JSON.stringify({lunaBackup:1,exportadoEm:new Date().toISOString(),estado:estadoBackup},null,2)],{type:"application/json"});
+    var estadoBackup=JSON.parse(JSON.stringify(S)); delete estadoBackup.githubToken; delete estadoBackup.conectores; delete estadoBackup.syncSenha; delete estadoBackup.tokenGithub; delete estadoBackup.repoToken; var blob=new Blob([JSON.stringify({lunaBackup:1,exportadoEm:new Date().toISOString(),estado:estadoBackup},null,2)],{type:"application/json"});
     var a=document.createElement("a");
     a.href=URL.createObjectURL(blob); a.download="luna-backup.json"; a.click();
     elaFala("📤 Backup exportado: memórias, habilidades, lembretes e lista. Guarda esse arquivo que eu volto igualzinha se trocar de celular.",true);

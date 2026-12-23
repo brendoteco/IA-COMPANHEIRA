@@ -20,7 +20,7 @@ Conversa e acordo de evolução da Luna, companheira do Brendo.
 - [x] Nível 1: conversa, voz, memória e 33 habilidades locais.
 - [ ] Nível 2: propostas aprovadas pelo Brendo e autoatualização após publicação.
 - [ ] Nível 3: novas habilidades dos pedidos do Brendo, uma por vez, testadas.
-- [ ] Nível 4: sincronização segura entre aparelhos, só com pedido e aprovação dele.
+- [x] Nível 4: sincronização segura entre aparelhos (código + senha do Brendo, pacote criptografado AES-GCM; senha nunca sai do aparelho).
 - [x] Nível 5: cérebro de IA de nuvem grátis e sem chave exposta (Pollinations sem conta; reserva Puter opcional com login do Brendo).
 - [x] Nível 6: imagem de IA grátis sem chave; vídeo pelo Puter com aprovação; contas/ações preparadas e aprovadas pelo Brendo, sem senha na Luna.
 - [x] Nível 7: modo agente nas contas — plano numerado, aprovação por ação, Luna executa copiar/abrir destino preenchido, permissões revogáveis, fila, parar e histórico; enviar/postar/pagar é botão final do Brendo no site oficial.
@@ -28,3 +28,4 @@ Conversa e acordo de evolução da Luna, companheira do Brendo.
 ## Espelho do Muse (23/12)
 - Luna confere `evolucao-muse.json` ao abrir e a cada 30 min aberta, instala habilidades testadas que faltarem e se atualiza para a versão publicada.
 - Toda evolução nova do Muse publicada na Luna entra no manifesto junto. Servidor/conta/chave protegida nunca fingidos.
+- [x] Nível 8: tudo que faltava — dados ao vivo com fonte, ler arquivo/foto/PDF, câmera/QR/gravador/editor, gráficos, código isolado, sincronização criptografada, enviar de verdade por Telegram/Discord/webhook com aprovação, aparelho avançado e notificações. Botão final dentro de Facebook/Instagram/banco continua do Brendo: navegador não deixa página apertar botão em outro site.

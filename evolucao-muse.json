@@ -1,6 +1,6 @@
 {
-  "versao": "2026-12-23-agente-contas-1",
-  "versaoApp": "2026-12-23-luna-agente-contas",
+  "versao": "2026-12-23-tudo-faltante-1",
+  "versaoApp": "2026-12-23-luna-tudo-faltante",
   "habilidades": [
     "calculadora",
     "lembretes",
@@ -73,7 +73,17 @@
     "imagemia",
     "videoia",
     "contasseguras",
-    "agentecontas"
+    "agentecontas",
+    "internetviva",
+    "arquivosreais",
+    "cameraeditor",
+    "gravador",
+    "graficos",
+    "codigoexecuta",
+    "sincroniza",
+    "conectoresoficiais",
+    "aparelhoavancado",
+    "notificacoes"
   ],
   "regra": "Muse publica habilidade testada aqui; Luna confere ao abrir e a cada 30 min aberta, instala e se atualiza. Servidor/conta/chave protegida nunca fingidos.",
   "capacidades": [
@@ -108,6 +118,30 @@
     {
       "nome": "modo agente nas contas: plano numerado, aprovacao do Brendo, executa copiar/abrir destino preenchido, permissoes revogaveis fila parar historico",
       "estado": "aprovacao-por-acao-botao-final-do-brendo-sem-senha"
+    },
+    {
+      "nome": "dados ao vivo clima cambio cep feriados wikipedia traducao rota",
+      "estado": "fontes-gratuitas-sem-chave-com-fonte"
+    },
+    {
+      "nome": "ler arquivo foto pdf ocr camera qr gravador editor imagem",
+      "estado": "aparelho-com-permissao"
+    },
+    {
+      "nome": "graficos analise dados codigo isolado json regex html",
+      "estado": "local"
+    },
+    {
+      "nome": "sincronizar entre celulares",
+      "estado": "criptografado-aes-gcm-senha-so-no-aparelho"
+    },
+    {
+      "nome": "enviar de verdade telegram discord webhook",
+      "estado": "aprovacao-por-envio-token-so-no-aparelho"
+    },
+    {
+      "nome": "lanterna tela acesa notificacoes nfc bluetooth contatos",
+      "estado": "permissao-do-aparelho"
     }
   ]
 }
