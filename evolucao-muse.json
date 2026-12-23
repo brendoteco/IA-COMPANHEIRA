@@ -1,6 +1,6 @@
 {
-  "versao": "2026-12-23-destrava-cerebro-facebook-1",
-  "versaoApp": "2026-12-23-luna-destrava-cerebro-facebook",
+  "versao": "2026-12-23-acesso-maximo-1",
+  "versaoApp": "2026-12-23-luna-acesso-maximo",
   "habilidades": [
     "calculadora",
     "lembretes",
@@ -70,6 +70,7 @@
     "compartilhar",
     "abrirsites",
     "cerebronuvem",
+    "acessomaximo",
     "imagemia",
     "videoia",
     "contasseguras",
@@ -105,8 +106,8 @@
       "estado": "branch-pr-aprovacao"
     },
     {
-      "nome": "cerebro nuvem gratis sem chave: IA do Chrome se tiver, Pollinations esperando vaga 45s, Puter automatico, Wikipedia reserva; comando de site nunca vai pra nuvem",
-      "estado": "nuvem-gratis-com-reservas"
+      "nome": "acesso maximo aos cerebros: local WebLLM opcional sem cota de nuvem, IA do Chrome, chaves gratuitas proprias so no aparelho fora de backup/sync, LLM7/Pollinations sem conta, Puter, Wikipedia; fila cache cooldown e espera de vaga; comando de site nunca vai pra nuvem",
+      "estado": "multiplas-rotas-gratuitas-cota-propria-por-provedor"
     },
     {
       "nome": "imagem realista de IA",

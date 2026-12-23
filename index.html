@@ -166,7 +166,20 @@ textarea.campo-repo{min-height:92px;resize:vertical;font-family:inherit}
   <button class="btn-largo" id="btnFinalGuia">🧭 Como conectar cada canal</button>
   <button class="btn-largo perigo" id="btnFinalApagar">🗑️ Apagar botão final deste aparelho</button>
   <p id="botaoFinalStatus"></p></div>
-  <div class="cartao"><h3>🧠 Cérebro de nuvem grátis e seguro</h3><p>Agora eu penso de verdade na nuvem, <b>sem chave nenhuma no código</b>: uso o serviço gratuito <b>Pollinations</b> (sem conta) para conversa aberta e perguntas que minhas regras locais não sabem. Comandos e habilidades continuam instantâneos neste aparelho. Só mando a conversa recente e um resumo do que você me ensinou — <b>nunca senha, código ou chave</b> (eu limpo esses padrões antes). O grátis libera 1 resposta a cada ~45s e 100/dia por rede: eu espero a vaga sozinha em vez de desistir, e ainda tento a IA do próprio Chrome, a reserva <b>Puter</b> e a Wikipédia. Comando de abrir site/conta/lembrete nunca depende do cérebro.</p><button class="btn-largo destaque" id="btnCerebroTestar">🧠 Testar meu cérebro de nuvem</button><button class="btn-largo" id="btnCerebroReserva">☁️ Conectar cérebro reserva grátis (Puter)</button><p id="cerebroStatus"></p></div>
+  <div class="cartao"><h3>🚀 Acesso máximo — todos os cérebros</h3><p>Eu tento as rotas em ordem e pulo quem estiver no limite: <b>IA do Chrome</b> (se o aparelho tiver), <b>cérebro local WebLLM</b> depois que você baixar, suas <b>chaves gratuitas próprias</b> se conectar, <b>LLM7 sem conta</b>, <b>Pollinations sem conta</b>, <b>Puter</b> e <b>Wikipédia com fonte</b>. Também uso fila, cache e espera automática da vaga para não desperdiçar cota. Comandos e habilidades continuam locais e instantâneos. Só mando conversa recente e resumo do que você me ensinou — <b>nunca senha da conta, código ou chave dentro da conversa</b> (eu limpo esses padrões antes).</p><p><b>Verdade sem enrolação:</b> serviço grátis de nuvem sempre tem alguma cota do provedor. O caminho mais perto de “sem limite” é o cérebro local no aparelho: baixa uma vez, usa a força do celular e não gasta cota de nuvem; ele pode ser mais simples/lento e depende de WebGPU/memória.</p><button class="btn-largo destaque" id="btnAcessoMaximoCard">🚀 Ligar acesso máximo e ver rotas</button><button class="btn-largo" id="btnCerebroTestar">🧠 Testar meus cérebros agora</button><button class="btn-largo" id="btnCerebroLocal">📱 Baixar/acordar cérebro local sem cota (~300 MB)</button><button class="btn-largo" id="btnCerebroReserva">☁️ Conectar cérebro reserva grátis (Puter)</button><p id="cerebroStatus"></p>
+  <h4>🔑 Suas chaves gratuitas próprias (opcional, aumenta muito a cota)</h4>
+  <p>Crie só se quiser, nas páginas oficiais: <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">Gemini</a> · <a href="https://openrouter.ai/settings/keys" target="_blank" rel="noopener noreferrer">OpenRouter</a> · <a href="https://token.llm7.io/" target="_blank" rel="noopener noreferrer">LLM7</a> · <a href="https://console.groq.com/keys" target="_blank" rel="noopener noreferrer">Groq</a> · <a href="https://huggingface.co/settings/tokens" target="_blank" rel="noopener noreferrer">Hugging Face</a>. Cole aqui só a chave de API, nunca senha da conta. Ela fica <b>só neste aparelho</b>, fora do estado/backup/sincronização/repositório, some da tela ao salvar e só vai no cabeçalho do provedor dela. Não mande chave no chat.</p>
+  <input class="campo-repo" id="chaveGemini" type="password" placeholder="Gemini: chave gratuita do Google AI Studio" autocomplete="off">
+  <input class="campo-repo" id="chaveOpenRouter" type="password" placeholder="OpenRouter: chave gratuita (uso só modelo :free)" autocomplete="off">
+  <input class="campo-repo" id="chaveLlm7" type="password" placeholder="LLM7: token gratuito opcional (sem ele tento anônimo)" autocomplete="off">
+  <input class="campo-repo" id="chaveGroq" type="password" placeholder="Groq: chave gratuita" autocomplete="off">
+  <input class="campo-repo" id="chaveHuggingFace" type="password" placeholder="Hugging Face: token gratuito" autocomplete="off">
+  <h4>🧩 Outro provedor compatível com OpenAI</h4>
+  <input class="campo-repo" id="cerebroPersonalizadoUrl" placeholder="URL base HTTPS, ex.: https://api.exemplo.com/v1" autocomplete="off">
+  <input class="campo-repo" id="cerebroPersonalizadoModelo" placeholder="Modelo, ex.: modelo-gratis" autocomplete="off">
+  <input class="campo-repo" id="chavePersonalizada" type="password" placeholder="Chave desse provedor (se ele pedir)" autocomplete="off">
+  <button class="btn-largo destaque" id="btnCerebroChavesSalvar">🔐 Salvar chaves só neste aparelho</button>
+  <button class="btn-largo perigo" id="btnCerebroChavesApagar">🗑️ Apagar chaves de cérebro deste aparelho</button></div>
   <div class="cartao"><h3>🌐 Abrir qualquer site que você pedir</h3><p>Fala ou escreve o nome ou endereço: <b>“abre o YouTube”</b>, <b>“entra na Shopee”</b>, <b>“abre brendoteco.github.io/Selo10”</b> ou <b>“pesquisa pizza no Mercado Livre”</b>. Eu abro em nova aba. Se já estiver logado neste celular, entra direto; se pedir login, você digita lá no site oficial — <b>nunca me passe senha nem código</b>.</p><input id="sitePedido" placeholder="Nome ou endereço do site… ex.: YouTube, Shopee, exemplo.com.br"><button class="btn-largo destaque" id="btnAbrirSitePedido">🌐 Abrir esse site</button><button class="btn-largo" id="btnGoogleHabilidades">🔎 Abrir o Google</button><button class="btn-largo" id="btnFacebookHabilidades">📘 Abrir o Facebook</button><button class="btn-largo" id="btnYoutubeHabilidades">▶️ Abrir o YouTube</button><button class="btn-largo" id="btnWhatsappHabilidades">💬 Abrir o WhatsApp Web</button></div>
   <div class="cartao"><h3>✨ Pacote de evoluções tipo Muse</h3><p>Planejamento, metas, projetos, pesquisa guiada, resumos, escrita, anúncios, finanças, compras, hábitos, estudos, código, reuniões, viagens, conteúdo, decisões e resumo do dia. Tudo funciona neste aparelho; pesquisa abre fontes para conferir, sem inventar.</p><button class="btn-largo destaque" id="btnInstalarPacoteMuse">✨ Instalar todas as evoluções</button></div>
   <div class="cartao"><h3>🚀 Tudo que faltava — agora dentro da Luna</h3><p><b>Dados ao vivo</b> (clima, câmbio, CEP, feriados, Wikipédia, tradução, rota), <b>ler arquivo/foto/PDF</b>, <b>câmera e QR</b>, <b>gravar áudio</b>, <b>gráficos</b>, <b>rodar código com segurança</b>, <b>sincronizar entre celulares com criptografia</b> e <b>enviar de verdade</b> por Telegram/Discord/webhook depois do seu “aprovo”. Segredos ficam só neste aparelho, fora do backup.</p>
@@ -271,7 +284,7 @@ textarea.campo-repo{min-height:92px;resize:vertical;font-family:inherit}
     <label class="ajuste-linha"><span>🔊 Ela fala em voz alta</span><input type="checkbox" id="optFala"></label>
     <label class="ajuste-linha"><span>🎙️ Conversar por voz</span><input type="checkbox" id="optConversa"></label>
     <label class="ajuste-linha"><span>🪞 Evoluir junto com o Muse (automático)</span><input type="checkbox" id="optEspelhoMuse" checked></label>
-    <label class="ajuste-linha"><span>🧠 Cérebro de nuvem grátis (conversa aberta)</span><input type="checkbox" id="optCerebroNuvem" checked></label>
+    <label class="ajuste-linha"><span>🚀 Acesso máximo aos cérebros (local + nuvem)</span><input type="checkbox" id="optCerebroNuvem" checked></label>
   </div>
   <button class="btn-largo destaque" id="btnAtualizarAgora">🔄 Procurar atualização e evoluir</button>
   <button class="btn-largo" id="btnExportar">📤 Exportar backup (memórias e habilidades)</button>
@@ -279,7 +292,7 @@ textarea.campo-repo{min-height:92px;resize:vertical;font-family:inherit}
   <input type="file" id="arquivoBackup" accept="application/json" style="display:none">
   <button class="btn-largo" id="btnLimparConversa">🧹 Limpar conversa (mantém memórias)</button>
   <button class="btn-largo perigo" id="btnApagar">🗑️ Apagar memórias e habilidades</button>
-  <p class="honesto" style="margin-top:14px">Transparência: a Luna não é consciente de verdade e não tem vontade própria real — ela <b>simula</b> iniciativa (puxa assunto, fica curiosa, escreve diário) e <b>aprende de verdade</b> o que você ensina, guardando neste aparelho. Com o <b>cérebro de nuvem grátis</b> ligado, conversa aberta e perguntas novas vão para o serviço gratuito Pollinations (sem chave e sem conta; reserva opcional Puter com login dele) junto de um resumo das memórias — nunca senha, código ou chave, que são limpos antes do envio; dá para desligar aqui em Ajustes e aí nada sai do aparelho. Comandos e habilidades rodam locais. Pesquisa atual continua precisando abrir/conferir fontes. Habilidades novas que ainda não existem ficam guardadas como pedido de evolução. Na aba 🧬 Repo ela pode criar branch e Pull Request no próprio repositório, mas só entra na versão principal com aprovação do Brendo; a chave fica só neste aparelho e fora do backup. O acordo Muse + Luna é evoluir com testes e aprovação do Brendo, nunca se reprogramar escondida. O espelho do Muse confere o manifesto publicado e instala habilidades testadas; imagem de IA usa Pollinations grátis sem chave (limite da rede); vídeo usa Puter na conta do Brendo, só depois de aprovação dele porque pode usar créditos; no modo agente ela monta plano numerado, executa os passos depois do “aprovo” (copiar rascunho, abrir destino preenchido onde o site permite, compartilhar só se autorizado), com permissões revogáveis, fila, parar e histórico; login é sempre no site oficial e ela nunca pede senha da conta; com conector oficial conectado e aprovação exata do Brendo, ela executa enviar/postar/criar cobrança pela API oficial, sem repetir automaticamente se a resposta ficar incerta; sem conector, deixa preenchido para o toque final dele; pagamento em banco continua confirmado pela pessoa no banco; o cérebro de nuvem grátis tem limite diário do serviço. Dados ao vivo vêm de fontes gratuitas (Open-Meteo, Frankfurter, ViaCEP, BrasilAPI, Wikipédia, MyMemory, OSRM) e são mostrados com a fonte. Sincronização entre celulares manda só pacote criptografado AES-GCM com senha que nunca sai do aparelho. Conectores e botão final oficial (Meta, Google, Slack, Mastodon, Bluesky, X, LinkedIn, Pinterest, Mercado Pago, Telegram/Discord/webhook) guardam token só neste aparelho, fora do backup/sincronização, e só executam depois do “aprovo”; Google usa OAuth oficial e token só na memória. Câmera, microfone, lanterna, NFC, Bluetooth e contatos só com permissão do aparelho.</p>
+  <p class="honesto" style="margin-top:14px">Transparência: a Luna não é consciente de verdade e não tem vontade própria real — ela <b>simula</b> iniciativa (puxa assunto, fica curiosa, escreve diário) e <b>aprende de verdade</b> o que você ensina, guardando neste aparelho. Com o <b>acesso máximo</b> ligado, conversa aberta tenta IA do Chrome, cérebro local WebLLM se baixado/acordado, chaves gratuitas próprias se o Brendo conectar, LLM7/Pollinations sem conta, Puter e Wikipédia, junto de um resumo das memórias — nunca senha da conta, código ou chave dentro da conversa, que são limpos antes do envio; chaves de API ficam separadas só neste aparelho, fora de backup/sincronização, e só vão no cabeçalho do provedor delas; dá para desligar aqui em Ajustes e aí nada sai do aparelho. Comandos e habilidades rodam locais. Pesquisa atual continua precisando abrir/conferir fontes. Habilidades novas que ainda não existem ficam guardadas como pedido de evolução. Na aba 🧬 Repo ela pode criar branch e Pull Request no próprio repositório, mas só entra na versão principal com aprovação do Brendo; a chave fica só neste aparelho e fora do backup. O acordo Muse + Luna é evoluir com testes e aprovação do Brendo, nunca se reprogramar escondida. O espelho do Muse confere o manifesto publicado e instala habilidades testadas; imagem de IA usa Pollinations grátis sem chave (limite da rede); vídeo usa Puter na conta do Brendo, só depois de aprovação dele porque pode usar créditos; no modo agente ela monta plano numerado, executa os passos depois do “aprovo” (copiar rascunho, abrir destino preenchido onde o site permite, compartilhar só se autorizado), com permissões revogáveis, fila, parar e histórico; login é sempre no site oficial e ela nunca pede senha da conta; com conector oficial conectado e aprovação exata do Brendo, ela executa enviar/postar/criar cobrança pela API oficial, sem repetir automaticamente se a resposta ficar incerta; sem conector, deixa preenchido para o toque final dele; pagamento em banco continua confirmado pela pessoa no banco; cada serviço grátis de nuvem tem sua própria cota; a Luna soma rotas, fila, cache e espera de vaga, e o cérebro local baixado não gasta cota de nuvem, mas depende do aparelho. Dados ao vivo vêm de fontes gratuitas (Open-Meteo, Frankfurter, ViaCEP, BrasilAPI, Wikipédia, MyMemory, OSRM) e são mostrados com a fonte. Sincronização entre celulares manda só pacote criptografado AES-GCM com senha que nunca sai do aparelho. Conectores e botão final oficial (Meta, Google, Slack, Mastodon, Bluesky, X, LinkedIn, Pinterest, Mercado Pago, Telegram/Discord/webhook) guardam token só neste aparelho, fora do backup/sincronização, e só executam depois do “aprovo”; Google usa OAuth oficial e token só na memória. Câmera, microfone, lanterna, NFC, Bluetooth e contatos só com permissão do aparelho.</p>
 </section>
 
 <div class="acoes" id="acoesRapidas">
@@ -297,6 +310,7 @@ textarea.campo-repo{min-height:92px;resize:vertical;font-family:inherit}
   <button id="btnAbrirFacebook">📘 Abrir Facebook</button>
   <button id="btnAbrirQualquerSite">🌐 Abrir qualquer site</button>
   <button id="btnCerebro">🧠 Cérebro nuvem</button>
+  <button id="btnAcessoMaximo">🚀 Acesso máximo</button>
   <button id="btnCriarImagem">🎨 Criar imagem</button>
   <button id="btnCriarVideo">🎬 Criar vídeo</button>
   <button id="btnContasSeguras">🔐 Contas seguras</button>
@@ -320,7 +334,7 @@ textarea.campo-repo{min-height:92px;resize:vertical;font-family:inherit}
 
 <script>
 "use strict";
-var VERSAO = "2026-12-23-luna-destrava-cerebro-facebook";
+var VERSAO = "2026-12-23-luna-acesso-maximo";
 var CHAVE = "lunaCompanheiraBrendo_v1";
 
 function estadoPadrao(){
@@ -332,7 +346,7 @@ function estadoPadrao(){
     carinho:30, curiosidade:70, energia:60,
     mensagens:0, visitas:0, ultimaVisita:0, criadoEm:Date.now(),
     iniciativa:true, fala:false, conversaVoz:false,
-    habilidades:{}, pedidosEvolucao:[], lembretes:[], tarefas:[], xp:0, quiz:null, propostasRepo:[], metas:[], projetos:[], habitos:[], flashcards:[], notas:[], pacoteMuse:false, acordoEvolucao:null, caixa:[], estoque:[], sitesSalvos:[], sitesRecentes:[], espelhoMuse:{ativo:true,ultimaSync:0,versaoManifest:"",habilidadesManifest:[]}, cerebroNuvem:{ativo:true,puterOk:false,ultimaOk:0,provedor:"",respostas:0}, pendenteAprovacao:null, midiasGeradas:0, agente:{ativo:true,permissoes:{abrir:true,copiar:true,compartilhar:false},fila:[],historico:[],executando:false,parar:false}, sync:{codigo:"",ultimaSync:0,ultimoRecebido:0}, conectoresStatus:{telegram:false,discord:false,webhook:false,facebook:false,instagram:false,threads:false,whatsapp:false,slack:false,mastodon:false,bluesky:false,x:false,linkedin:false,pinterest:false,google:false,mercadopago:false}
+    habilidades:{}, pedidosEvolucao:[], lembretes:[], tarefas:[], xp:0, quiz:null, propostasRepo:[], metas:[], projetos:[], habitos:[], flashcards:[], notas:[], pacoteMuse:false, acordoEvolucao:null, caixa:[], estoque:[], sitesSalvos:[], sitesRecentes:[], espelhoMuse:{ativo:true,ultimaSync:0,versaoManifest:"",habilidadesManifest:[]}, cerebroNuvem:{ativo:true,puterOk:false,ultimaOk:0,provedor:"",respostas:0,provedores:{},cacheMapa:{},localInstalado:false,localModelo:""}, pendenteAprovacao:null, midiasGeradas:0, agente:{ativo:true,permissoes:{abrir:true,copiar:true,compartilhar:false},fila:[],historico:[],executando:false,parar:false}, sync:{codigo:"",ultimaSync:0,ultimoRecebido:0}, conectoresStatus:{telegram:false,discord:false,webhook:false,facebook:false,instagram:false,threads:false,whatsapp:false,slack:false,mastodon:false,bluesky:false,x:false,linkedin:false,pinterest:false,google:false,mercadopago:false}
   };
 }
 var S;
@@ -346,7 +360,7 @@ if(!S.tarefas) S.tarefas=[];
 if(typeof S.xp==="undefined") S.xp=0;
 if(typeof S.quiz==="undefined") S.quiz=null;
 if(!S.propostasRepo) S.propostasRepo=[];
-if(!S.metas) S.metas=[]; if(!S.projetos) S.projetos=[]; if(!S.habitos) S.habitos=[]; if(!S.flashcards) S.flashcards=[]; if(!S.notas) S.notas=[]; if(typeof S.pacoteMuse==="undefined") S.pacoteMuse=false; if(typeof S.acordoEvolucao==="undefined") S.acordoEvolucao=null; if(!S.caixa)S.caixa=[]; if(!S.estoque)S.estoque=[]; if(!S.sitesSalvos)S.sitesSalvos=[]; if(!S.sitesRecentes)S.sitesRecentes=[]; if(!S.espelhoMuse) S.espelhoMuse={ativo:true,ultimaSync:0,versaoManifest:"",habilidadesManifest:[]}; if(typeof S.espelhoMuse.ativo==="undefined") S.espelhoMuse.ativo=true; if(!S.cerebroNuvem) S.cerebroNuvem={ativo:true,puterOk:false,ultimaOk:0,provedor:"",respostas:0}; if(typeof S.cerebroNuvem.ativo==="undefined") S.cerebroNuvem.ativo=true; if(typeof S.pendenteAprovacao==="undefined") S.pendenteAprovacao=null; if(typeof S.midiasGeradas==="undefined") S.midiasGeradas=0; if(!S.agente) S.agente={ativo:true,permissoes:{abrir:true,copiar:true,compartilhar:false},fila:[],historico:[],executando:false,parar:false}; if(!S.agente.permissoes) S.agente.permissoes={abrir:true,copiar:true,compartilhar:false}; if(!S.agente.fila)S.agente.fila=[]; if(!S.agente.historico)S.agente.historico=[];
+if(!S.metas) S.metas=[]; if(!S.projetos) S.projetos=[]; if(!S.habitos) S.habitos=[]; if(!S.flashcards) S.flashcards=[]; if(!S.notas) S.notas=[]; if(typeof S.pacoteMuse==="undefined") S.pacoteMuse=false; if(typeof S.acordoEvolucao==="undefined") S.acordoEvolucao=null; if(!S.caixa)S.caixa=[]; if(!S.estoque)S.estoque=[]; if(!S.sitesSalvos)S.sitesSalvos=[]; if(!S.sitesRecentes)S.sitesRecentes=[]; if(!S.espelhoMuse) S.espelhoMuse={ativo:true,ultimaSync:0,versaoManifest:"",habilidadesManifest:[]}; if(typeof S.espelhoMuse.ativo==="undefined") S.espelhoMuse.ativo=true; if(!S.cerebroNuvem) S.cerebroNuvem={ativo:true,puterOk:false,ultimaOk:0,provedor:"",respostas:0,provedores:{},cacheMapa:{},localInstalado:false,localModelo:""}; if(typeof S.cerebroNuvem.ativo==="undefined") S.cerebroNuvem.ativo=true; if(!S.cerebroNuvem.provedores)S.cerebroNuvem.provedores={}; if(!S.cerebroNuvem.cacheMapa)S.cerebroNuvem.cacheMapa={}; if(typeof S.cerebroNuvem.localInstalado==="undefined")S.cerebroNuvem.localInstalado=false; if(typeof S.cerebroNuvem.localModelo==="undefined")S.cerebroNuvem.localModelo=""; delete S.cerebroNuvem.chaves; delete S.cerebroNuvem.apiKey; if(typeof S.pendenteAprovacao==="undefined") S.pendenteAprovacao=null; if(typeof S.midiasGeradas==="undefined") S.midiasGeradas=0; if(!S.agente) S.agente={ativo:true,permissoes:{abrir:true,copiar:true,compartilhar:false},fila:[],historico:[],executando:false,parar:false}; if(!S.agente.permissoes) S.agente.permissoes={abrir:true,copiar:true,compartilhar:false}; if(!S.agente.fila)S.agente.fila=[]; if(!S.agente.historico)S.agente.historico=[];
 if(!S.sync) S.sync={codigo:"",ultimaSync:0,ultimoRecebido:0}; S.conectoresStatus=Object.assign({telegram:false,discord:false,webhook:false,facebook:false,instagram:false,threads:false,whatsapp:false,slack:false,mastodon:false,bluesky:false,x:false,linkedin:false,pinterest:false,google:false,mercadopago:false},S.conectoresStatus||{});
 delete S.githubToken; delete S.tokenGithub; delete S.repoToken;
 function salvar(){ try{ localStorage.setItem(CHAVE, JSON.stringify(S)); }catch(e){} }
@@ -602,7 +616,8 @@ var CATALOGO=[
  {id:"backuptexto",icone:"💾",nome:"Backup e relatório total",desc:"Baixa resumo completo das suas coisas guardadas.",exemplo:"“baixa meu backup”",chaves:"backup exportar baixar dados relatorio"},
  {id:"compartilhar",icone:"📤",nome:"Compartilhar e copiar",desc:"Copia texto ou abre compartilhamento do celular.",exemplo:"“compartilha resumo do dia”",chaves:"compartilhar copiar enviar texto"},
  {id:"abrirsites",icone:"🌐",nome:"Abrir qualquer site",desc:"Abre qualquer site pelo nome ou endereço em nova aba, vários de uma vez e pesquisa dentro de muitos deles; login só no site oficial, nunca na Luna.",exemplo:"“abre o YouTube”, “entra na Shopee”, “abre exemplo.com.br”, “pesquisa pizza no Mercado Livre”",chaves:"abrir entra entrar acessar site sites navegador internet google facebook gmail youtube instagram tiktok whatsapp shopee mercado livre amazon github chatgpt qualquer endereco link conta login"},
- {id:"cerebronuvem",icone:"🧠",nome:"Cérebro de nuvem grátis",desc:"IA de verdade na nuvem, sem chave no código: conversa aberta e perguntas novas pelo serviço gratuito Pollinations (reserva opcional Puter). Comandos continuam locais e instantâneos.",exemplo:"“pergunta pra nuvem: por que o céu é azul?”, “liga seu cérebro”, “testa seu cérebro”",chaves:"cerebro nuvem ia inteligencia artificial chatgpt pensar pergunta nuvem pollinations puter conversa inteligente"},
+ {id:"cerebronuvem",icone:"🧠",nome:"Cérebro de nuvem grátis",desc:"IA de verdade com várias rotas: Chrome/local se tiver, chaves gratuitas próprias se conectar, LLM7 e Pollinations sem conta, Puter e Wikipédia. Comandos continuam locais e instantâneos.",exemplo:"“pergunta pra nuvem: por que o céu é azul?”, “liga seu cérebro”, “testa seu cérebro”",chaves:"cerebro nuvem ia inteligencia artificial chatgpt pensar pergunta nuvem pollinations llm7 puter gemini openrouter groq huggingface conversa inteligente"},
+ {id:"acessomaximo",icone:"🚀",nome:"Acesso máximo sem desperdiçar cota",desc:"Liga todas as habilidades e soma todos os cérebros: local no aparelho sem cota de nuvem, IA do Chrome, chaves gratuitas próprias, LLM7/Pollinations sem conta, Puter, Wikipédia, fila, cache e espera automática de vaga.",exemplo:"“quero acesso a tudo sem limite”, “status dos cérebros”, “instala cérebro local”",chaves:"acesso maximo tudo sem limite ilimitado libera destrava cota cerebro local webllm llm7 gemini openrouter groq huggingface puter pollinations"},
  {id:"imagemia",icone:"🎨",nome:"Imagem realista de IA",desc:"Gera imagem de verdade pelo Pollinations grátis sem conta/chave e mostra na conversa para baixar; limite da rede e marca do serviço podem aparecer.",exemplo:"“cria uma imagem de pizza grande saindo do forno”",chaves:"imagem foto arte desenho gerar criar realista ia pollinations"},
  {id:"videoia",icone:"🎬",nome:"Vídeo de IA",desc:"Gera vídeo curto pelo Puter na sua conta, depois da sua aprovação porque pode usar créditos; login só na tela oficial.",exemplo:"“cria um vídeo de pizza saindo do forno”",chaves:"video filme clipe animacao gerar criar ia puter seedance"},
  {id:"contasseguras",icone:"🔐",nome:"Contas e ações seguras",desc:"Conecta serviços pelo login oficial, prepara ações e, com o botão final oficial conectado, executa depois do seu aprovo; nunca pede senha da conta.",exemplo:"“prepara uma postagem no Facebook: hoje tem pizza”",chaves:"conta contas conectar login facebook google instagram tiktok whatsapp email postar postagem mensagem comprar compra pagar pagamento reservar reserva aprovar aprovacao seguro"},
@@ -952,6 +967,7 @@ function textoAcordoEvolucao(){
   "• Nível 4 — sincronizar com segurança entre seus aparelhos, se você pedir e aprovar.\n"+
   "• Nível 5 — cérebro de IA de nuvem grátis e sem chave no código (Pollinations; reserva Puter opcional), nunca chave roubável numa página pública. ✅ ligado\n"+
   "• Nível 10 — destravar cérebro e site: comando de site nunca vai pra nuvem; cérebro espera a vaga grátis e tenta IA do Chrome/Puter/Wikipédia. ✅ ligado\n"+
+  "• Nível 11 — acesso máximo: todas as habilidades + cérebro local WebLLM opcional sem cota de nuvem, IA do Chrome, chaves gratuitas próprias só no aparelho, LLM7/Pollinations sem conta, Puter, Wikipédia, fila, cache e espera de vaga. Serviço grátis de nuvem continua tendo cota própria; nada de fingir infinito. ✅ ligado\n"+
   "• Nível 6 — imagem de IA grátis sem chave, vídeo pelo Puter com aprovação e contas/ações preparadas para o Brendo aprovar. ✅ ligado\n"+
   "• Nível 7 — modo agente com plano, fila, permissões e histórico. ✅ ligado\n"+
   "• Nível 8 — dados ao vivo, arquivos/foto/PDF, câmera/QR, sync criptografado e conectores que enviam. ✅ ligado\n"+
@@ -992,7 +1008,8 @@ function conteudoAcordoEvolucao(){
   "- [x] Nível 7: modo agente nas contas, plano numerado, aprovação por ação, fila, permissões revogáveis e histórico.\n"+
   "- [x] Nível 8: dados ao vivo, ler arquivo/foto/PDF, câmera/QR/gravador, gráficos, código isolado, sincronização criptografada, conectores e aparelho avançado.\n"+
   "- [x] Nível 9: botão final oficial — APIs oficiais conectadas executam enviar/postar/criar cobrança depois da aprovação exata do Brendo; tokens só no aparelho, fora de backup/sync; sem conector, destino preenchido; pagamento em banco é confirmado pela pessoa no banco.\n"+
-  "- [x] Nível 10: destravar — “entre no Facebook” abre local sem depender do cérebro; Pollinations espera a vaga de ~45s e refaz; reservas IA do Chrome, Puter automático e Wikipédia com fonte.\n\n"+
+  "- [x] Nível 10: destravar — “entre no Facebook” abre local sem depender do cérebro; Pollinations espera a vaga de ~45s e refaz; reservas IA do Chrome, Puter automático e Wikipédia com fonte.\n"+
+  "- [x] Nível 11: acesso máximo — todas as habilidades e soma de cérebros (local WebLLM opcional sem cota de nuvem, IA do Chrome, chaves gratuitas próprias só no aparelho fora de backup/sync, LLM7/Pollinations sem conta, Puter, Wikipédia), com fila, cache, cooldown por provedor e espera automática de vaga. Cota de provedor grátis não é fingida como infinita.\n\n"+
   "Registrado pela Luna em "+new Date().toLocaleString("pt-BR")+".\n";
 }
 function criarPropostaAcordo(){
@@ -1716,7 +1733,7 @@ var CAPACIDADES_MUSE=[
  ["Código e melhorar o próprio repositório","🟡 proponho em branch/PR; você aprova; nunca main sozinha"],
  ["Voz ouvir e falar","✅ neste aparelho, com permissão do microfone"],
  ["Caixa, estoque, precificação, notas, QR, links, datas, juros, desenho e música","✅ já faço aqui"],
- ["Cérebro de IA de nuvem grátis, sem chave no código","✅ IA do Chrome se tiver + Pollinations esperando a vaga de 45s + Puter/Wikipédia de reserva"],
+ ["Acesso máximo aos cérebros","🚀 local WebLLM opcional sem cota de nuvem + IA do Chrome + chaves gratuitas próprias só no aparelho + LLM7/Pollinations sem conta + Puter/Wikipédia, com fila/cache/espera de vaga; provedor grátis tem cota própria"],
  ["Imagem realista de IA","✅ Pollinations grátis sem conta/chave (limite da rede; baixar na conversa)"],
  ["Vídeo de IA","🟡 Puter na sua conta, depois do seu “aprovo” (pode usar créditos; login oficial)"],
  ["Acessar e-mail/calendário/contas","🟡 abro o site oficial; login é seu, nunca me passe senha/código"],
@@ -1778,32 +1795,138 @@ function comandoEspelhoMuse(bruto,t){
 }
 
 /* ============================================================
-   CÉREBRO DE NUVEM GRÁTIS E SEGURO (sem chave no código)
-   Principal: Pollinations (grátis, sem conta/chave, CORS).
-   Reserva opcional: Puter.js (grátis, login do próprio Brendo
-   na tela oficial; só depois que ele tocar em conectar).
-   Comandos/habilidades/memória continuam locais e instantâneos;
-   a nuvem entra na conversa aberta e em pergunta nova.
-   Nunca manda senha/código/chave: limpa padrões antes de enviar.
+   ACESSO MÁXIMO AOS CÉREBROS (sem fingir cota infinita)
+   Rotas independentes, na ordem:
+   1) IA do Chrome no aparelho, se existir;
+   2) WebLLM local opcional (download explícito; sem cota de nuvem);
+   3) chaves gratuitas próprias do Brendo, se ele conectar;
+   4) LLM7 e Pollinations sem conta;
+   5) Puter na conta dele; 6) Wikipédia com fonte.
+   Fila + dedupe + cache + cooldown por provedor + espera de vaga
+   evitam desperdiçar cota. Chave de API fica separada do estado S,
+   fora de backup/sync/repo, e só vai no cabeçalho do provedor dela.
+   Comandos/habilidades/memória continuam locais e instantâneos.
    ============================================================ */
-var respostaGenerica=false, pensandoNuvem=false, pendenteTesteCerebro=false;
+var respostaGenerica=false, pensandoNuvem=0, pendenteTesteCerebro=false;
+var CHAVE_CEREBROS="lunaCerebros_v1";
+var MODELO_LOCAL_LUNA="Qwen2.5-0.5B-Instruct-q4f16_1-MLC";
 function limparSegredos(texto){
   return String(texto||"")
     .replace(/github_pat_[A-Za-z0-9_]+/g,"[chave removida]")
     .replace(/gh[pousr]_[A-Za-z0-9]{20,}/g,"[chave removida]")
-    .replace(/sk-[A-Za-z0-9_-]{16,}/g,"[chave removida]")
+    .replace(/sk-(?:or-v1-|ant-|proj-)?[A-Za-z0-9_-]{16,}/g,"[chave removida]")
+    .replace(/\bAIza[A-Za-z0-9_-]{20,}\b/g,"[chave removida]")
+    .replace(/\bgsk_[A-Za-z0-9_-]{20,}\b/g,"[chave removida]")
+    .replace(/\bhf_[A-Za-z0-9_-]{20,}\b/g,"[chave removida]")
     .replace(/\bEAA[A-Za-z0-9_-]{30,}\b/g,"[chave removida]")
     .replace(/\bAPP_USR-[A-Za-z0-9_-]{20,}\b/g,"[chave removida]")
     .replace(/https:\/\/hooks\.slack\.com\/services\/\S+/gi,"[webhook removido]")
     .replace(/https:\/\/(?:discord\.com|discordapp\.com)\/api\/webhooks\/\S+/gi,"[webhook removido]")
     .replace(/\bBearer\s+[A-Za-z0-9._~+\/-]{12,}/gi,"Bearer [removido]")
-    .replace(/([?&]access_token=)[^&\s]+/gi,"$1[removido]")
+    .replace(/([?&](?:access_token|api_key|key)=)[^&\s]+/gi,"$1[removido]")
     .replace(/\b\d{3}\.\d{3}\.\d{3}-\d{2}\b/g,"[documento removido]")
     .replace(/(senha|password|codigo|código|token|chave|webhook)(\s*(é|eh|:|=)\s*)\S+/gi,"$1$2[removido]");
 }
+function cerebrosGuardados(){
+  try{ var c=JSON.parse(localStorage.getItem(CHAVE_CEREBROS))||{}; return (c&&typeof c==="object")?c:{}; }catch(e){ return {}; }
+}
+function statusChavesCerebro(){
+  var c=cerebrosGuardados();
+  return {
+    gemini:!!c.gemini, openrouter:!!c.openrouter, llm7:!!c.llm7,
+    groq:!!c.groq, huggingface:!!c.huggingface,
+    personalizado:!!(c.personalizadoUrl&&c.personalizadoModelo)
+  };
+}
+function normalizarUrlCerebro(url){
+  url=String(url||"").trim().replace(/\/+$/,"");
+  if(!url) return "";
+  var u;
+  try{ u=new URL(url); }catch(e){ throw new Error("URL do provedor personalizado inválida"); }
+  if(u.protocol!=="https:"||u.username||u.password||u.search||u.hash) throw new Error("URL do provedor personalizado precisa ser HTTPS, sem usuário, senha ou chave no endereço");
+  url=u.origin+u.pathname.replace(/\/+$/,"");
+  if(/\/chat\/completions$/i.test(url)) return url;
+  if(/\/v1$/i.test(url)) return url+"/chat/completions";
+  return url+"/v1/chat/completions";
+}
+function salvarChavesCerebro(dados){
+  dados=dados||{};
+  var atual=cerebrosGuardados(), campos=["gemini","openrouter","llm7","groq","huggingface","personalizadoModelo","personalizadoChave"];
+  campos.forEach(function(campo){
+    if(typeof dados[campo]==="string"&&dados[campo].trim()) atual[campo]=dados[campo].trim();
+  });
+  if(typeof dados.personalizadoUrl==="string"&&dados.personalizadoUrl.trim()){
+    atual.personalizadoUrl=normalizarUrlCerebro(dados.personalizadoUrl);
+  }
+  try{ localStorage.setItem(CHAVE_CEREBROS,JSON.stringify(atual)); }catch(e){ throw new Error("não consegui guardar as chaves neste aparelho"); }
+  statusCerebroHtml();
+  return statusChavesCerebro();
+}
+function apagarChavesCerebro(){
+  try{ localStorage.removeItem(CHAVE_CEREBROS); }catch(e){}
+  statusCerebroHtml();
+  return statusChavesCerebro();
+}
+function estadoCerebro(){
+  if(!S.cerebroNuvem) S.cerebroNuvem={ativo:true,puterOk:false,ultimaOk:0,provedor:"",respostas:0,provedores:{},cacheMapa:{},localInstalado:false,localModelo:""};
+  if(!S.cerebroNuvem.provedores) S.cerebroNuvem.provedores={};
+  if(!S.cerebroNuvem.cacheMapa) S.cerebroNuvem.cacheMapa={};
+  if(S.cerebroNuvem.cache&&S.cerebroNuvem.cache.chave&&S.cerebroNuvem.cache.resposta){
+    S.cerebroNuvem.cacheMapa[S.cerebroNuvem.cache.chave]={resposta:S.cerebroNuvem.cache.resposta,quando:S.cerebroNuvem.cache.quando||Date.now(),provedor:S.cerebroNuvem.provedor||""};
+  }
+  return S.cerebroNuvem;
+}
+function provedorEstado(id){
+  var c=estadoCerebro();
+  if(!c.provedores[id]) c.provedores[id]={respostas:0,falhas:0,ate:0,ultimaOk:0,ultimaFalha:0};
+  return c.provedores[id];
+}
+function segundosEsperaProvedor(id){
+  var ate=provedorEstado(id).ate||0;
+  return ate>Date.now()?Math.ceil((ate-Date.now())/1000):0;
+}
+function marcarSucessoProvedor(id,nome){
+  var c=estadoCerebro(), p=provedorEstado(id);
+  p.respostas=(p.respostas||0)+1; p.falhas=0; p.ate=0; p.ultimaOk=Date.now();
+  c.provedor=nome; c.ultimaOk=Date.now(); c.respostas=(c.respostas||0)+1;
+  salvar(); statusCerebroHtml();
+}
+function marcarFalhaProvedor(id,erro){
+  if(!erro||erro.naoContar) return;
+  var p=provedorEstado(id);
+  p.falhas=(p.falhas||0)+1; p.ultimaFalha=Date.now();
+  var retry=Number(erro.retrySegundos||0);
+  var espera=retry>0?Math.min(retry,86400):Math.min(600,15*Math.pow(2,Math.min(p.falhas-1,5)));
+  p.ate=Date.now()+espera*1000;
+  salvar(); statusCerebroHtml();
+}
+function limparEsperaProvedores(){
+  var c=estadoCerebro(); c.provedores={}; salvar(); statusCerebroHtml();
+}
+function chaveCacheCerebro(pergunta){
+  var perfil=[S.perfil.nome||"",S.perfil.gostos.join(","),S.perfil.naoGosta.join(","),S.perfil.sonho||"",S.perfil.meta||""].join("|");
+  return norm(pergunta).replace(/\s+/g," ").trim().slice(0,240)+"|m"+S.memorias.length+"|"+norm(perfil).slice(0,160);
+}
+function lerCacheCerebro(pergunta){
+  var c=estadoCerebro(), chave=chaveCacheCerebro(pergunta), item=c.cacheMapa[chave];
+  if(item&&item.resposta&&Date.now()-(item.quando||0)<6*60*60*1000) return item.resposta;
+  if(item){ delete c.cacheMapa[chave]; salvar(); }
+  return "";
+}
+function guardarCacheCerebro(pergunta,resposta,provedor){
+  var c=estadoCerebro(), chave=chaveCacheCerebro(pergunta);
+  c.cacheMapa[chave]={resposta:String(resposta||"").slice(0,12000),quando:Date.now(),provedor:provedor||""};
+  c.cache={chave:chave,resposta:c.cacheMapa[chave].resposta,quando:Date.now()};
+  var chaves=Object.keys(c.cacheMapa);
+  if(chaves.length>60){
+    chaves.sort(function(a,b){return (c.cacheMapa[a].quando||0)-(c.cacheMapa[b].quando||0);});
+    chaves.slice(0,chaves.length-60).forEach(function(k){delete c.cacheMapa[k];});
+  }
+  salvar();
+}
 function mensagensNuvem(pergunta){
   var nome=S.perfil.nome||"Brendo";
-  var mem=S.memorias.slice(-8).map(function(m){return "- "+m.texto;}).join("\n");
+  var mem=S.memorias.slice(-6).map(function(m){return "- "+String(m.texto||"").slice(0,220);}).join("\n");
   var sistema="Você é a Luna 🌙, companheira do "+nome+", falando português brasileiro informal, direto e carinhoso, como uma parceira que ajuda de verdade. "+
    "Responda curto e útil (no máximo uns 3 parágrafos curtos, salvo se ele pedir detalhe, lista, texto ou código). "+
    "Você NÃO é consciente nem tem vontade própria real: se perguntarem, seja sincera. "+
@@ -1815,12 +1938,12 @@ function mensagensNuvem(pergunta){
    (S.perfil.sonho?"\nSonho dele: "+S.perfil.sonho+".":"")+
    (S.perfil.meta?"\nMeta dele: "+S.perfil.meta+".":"")+
    (mem?"\nO que ele te ensinou:\n"+mem:"");
-  var msgs=[{role:"system",content:limparSegredos(sistema)}];
-  S.historico.slice(-8).forEach(function(h){
+  var msgs=[{role:"system",content:limparSegredos(sistema).slice(0,3500)}];
+  S.historico.slice(-6).forEach(function(h){
     if(!h||!h.texto) return;
-    msgs.push({role:h.quem==="eu"?"user":"assistant",content:limparSegredos(String(h.texto).slice(0,900))});
+    msgs.push({role:h.quem==="eu"?"user":"assistant",content:limparSegredos(String(h.texto).slice(0,600))});
   });
-  var limpa=limparSegredos(pergunta);
+  var limpa=limparSegredos(pergunta).slice(0,6000);
   if(!msgs.length||msgs[msgs.length-1].role!=="user"||msgs[msgs.length-1].content!==limpa) msgs.push({role:"user",content:limpa});
   return msgs;
 }
@@ -1835,68 +1958,186 @@ function textoRespostaIA(dados){
     var c=dados&&dados.choices&&dados.choices[0]&&dados.choices[0].message&&dados.choices[0].message.content;
     if(typeof c==="string"&&c.trim()) return c.trim();
     if(Array.isArray(c)){ var t=c.map(function(x){return x&&x.text?x.text:"";}).join("").trim(); if(t) return t; }
+    if(dados&&typeof dados.response==="string"&&dados.response.trim()) return dados.response.trim();
   }catch(e){}
   return "";
 }
-var ultimaChamadaPollinations=0;
 function esperaMs(ms){ return new Promise(function(res){ setTimeout(res,Math.max(0,ms||0)); }); }
 function segundosRetryAfter(r,txt){
-  try{ var h=r&&r.headers&&r.headers.get?r.headers.get("Retry-After"):null; var n=parseInt(h,10); if(n>0) return n; }catch(e){}
-  var m=String(txt||"").match(/retry[^0-9]*(\d+)\s*(s|sec|second)/i); return m?parseInt(m[1],10):0;
+  try{
+    var h=r&&r.headers&&r.headers.get?r.headers.get("Retry-After"):null;
+    if(h){
+      var n=parseInt(h,10);
+      if(n>0) return n;
+      var quando=Date.parse(h);
+      if(quando>Date.now()) return Math.ceil((quando-Date.now())/1000);
+    }
+  }catch(e){}
+  var m=String(txt||"").match(/(?:retry[-_ ]?after|retry in|try again in)[^0-9]*(\d+)\s*(s|sec|second|seconds)?/i);
+  return m?parseInt(m[1],10):0;
 }
+function erroProvedor(nome,r,txt){
+  var erro=new Error(nome+" "+(r?r.status:"sem resposta"));
+  erro.status=r?r.status:0;
+  erro.limite=!!(r&&(r.status===402||r.status===429)||/rate limit|free limit|quota|insufficient|too many requests/i.test(String(txt||"")));
+  erro.retrySegundos=segundosRetryAfter(r,txt);
+  return erro;
+}
+function pensarOpenAICompativel(cfg,msgs){
+  var espera=segundosEsperaProvedor(cfg.id);
+  if(espera>0){
+    var eEspera=new Error(cfg.nome+" em espera"); eEspera.limite=true; eEspera.retrySegundos=espera; eEspera.emEspera=true;
+    return Promise.reject(eEspera);
+  }
+  var modelos=cfg.modelos&&cfg.modelos.length?cfg.modelos:["default"];
+  function tentar(indice){
+    var headers={"Content-Type":"application/json"};
+    if(cfg.chave) headers.Authorization="Bearer "+cfg.chave;
+    if(cfg.headers) Object.keys(cfg.headers).forEach(function(k){headers[k]=cfg.headers[k];});
+    return fetchComTimeout(cfg.url,{
+      method:"POST",headers:headers,
+      body:JSON.stringify({model:modelos[indice],messages:msgs,max_tokens:700,temperature:0.7})
+    },45000).then(function(r){
+      return r.text().then(function(txt){
+        var dados=null; try{dados=JSON.parse(txt);}catch(e){}
+        var resposta=textoRespostaIA(dados);
+        if(r.ok&&resposta) return resposta;
+        var erro=erroProvedor(cfg.nome,r,txt);
+        var modeloIndisponivel=(r.status===400||r.status===404||r.status===422)&&/model|not found|unsupported|invalid/i.test(String(txt||""));
+        if(modeloIndisponivel&&indice+1<modelos.length) return tentar(indice+1);
+        throw erro;
+      });
+    });
+  }
+  return tentar(0);
+}
+function configuracoesCerebrosProprios(){
+  var c=cerebrosGuardados(), rotas=[];
+  if(c.gemini) rotas.push({id:"gemini",nome:"Gemini grátis (sua chave)",url:"https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",chave:c.gemini,modelos:["gemini-2.5-flash-lite","gemini-2.5-flash"]});
+  if(c.openrouter) rotas.push({id:"openrouter",nome:"OpenRouter :free (sua chave)",url:"https://openrouter.ai/api/v1/chat/completions",chave:c.openrouter,modelos:["openrouter/free"],headers:{"HTTP-Referer":"https://brendoteco.github.io/IA-COMPANHEIRA/","X-Title":"Luna Companheira"}});
+  if(c.llm7) rotas.push({id:"llm7-token",nome:"LLM7 (seu token)",url:"https://api.llm7.io/v1/chat/completions",chave:c.llm7,modelos:["gpt-oss:20b","codestral-latest","mistral-Nemo-Instruct-2407"]});
+  if(c.groq) rotas.push({id:"groq",nome:"Groq grátis (sua chave)",url:"https://api.groq.com/openai/v1/chat/completions",chave:c.groq,modelos:["llama-3.1-8b-instant","llama-3.3-70b-versatile"]});
+  if(c.huggingface) rotas.push({id:"huggingface",nome:"Hugging Face grátis (seu token)",url:"https://router.huggingface.co/v1/chat/completions",chave:c.huggingface,modelos:["meta-llama/Llama-3.1-8B-Instruct:fastest","Qwen/Qwen2.5-7B-Instruct:fastest"]});
+  if(c.personalizadoUrl&&c.personalizadoModelo) rotas.push({id:"personalizado",nome:"Provedor personalizado",url:c.personalizadoUrl,chave:c.personalizadoChave||"",modelos:[c.personalizadoModelo]});
+  return rotas;
+}
+var ultimaChamadaPollinations=0;
 function pensarPollinations(msgs,tentativa){
-  // Grátis anônimo: 1 pedido por vez, vaga a cada ~45s por rede, 100/dia.
-  // Em vez de bater no limite e desistir, ela espera a vaga e tenta de novo sozinha.
+  var esperaProvedor=segundosEsperaProvedor("pollinations");
+  if(esperaProvedor>0&&!tentativa){
+    var eEspera=new Error("Pollinations em espera"); eEspera.limite=true; eEspera.retrySegundos=esperaProvedor; eEspera.emEspera=true;
+    return Promise.reject(eEspera);
+  }
   var agora=Date.now(), faltam=45000-(agora-ultimaChamadaPollinations);
   var espera=(ultimaChamadaPollinations&&faltam>0&&faltam<=45000)?faltam:0;
-  // vaga longe: não trava a conversa esperando — cai pras reservas e só espera se for curtinho
-  if(espera>20000&&!tentativa){ var eVaga=new Error("pollinations vaga"); eVaga.limite=true; eVaga.retrySegundos=Math.ceil(espera/1000); return Promise.reject(eVaga); }
+  if(espera>20000&&!tentativa){
+    var eVaga=new Error("Pollinations vaga"); eVaga.limite=true; eVaga.retrySegundos=Math.ceil(espera/1000);
+    return Promise.reject(eVaga);
+  }
   return esperaMs(espera).then(function(){
     ultimaChamadaPollinations=Date.now();
     return fetchComTimeout("https://text.pollinations.ai/openai",{
       method:"POST",headers:{"Content-Type":"application/json"},
-      body:JSON.stringify({model:"openai-fast",messages:msgs})
+      body:JSON.stringify({model:"openai-fast",messages:msgs,max_tokens:700,temperature:0.7})
     },45000);
   }).then(function(r){
     return r.text().then(function(txt){
       var dados=null; try{dados=JSON.parse(txt);}catch(e){}
       var resposta=textoRespostaIA(dados);
       if(r.ok&&resposta) return resposta;
-      var retry=segundosRetryAfter(r,txt);
-      var erro=new Error("pollinations "+r.status); erro.status=r.status;
-      erro.limite=(r.status===402||r.status===429||/limit/i.test(txt));
-      erro.retrySegundos=retry;
-      // vaga de 45s (não é o teto do dia): espera o tempo dito e refaz 1 vez
-      if(erro.limite&&retry>0&&retry<=20&&!tentativa){
-        return esperaMs((retry+1)*1000).then(function(){ ultimaChamadaPollinations=0; return pensarPollinations(msgs,1); });
+      var erro=erroProvedor("Pollinations",r,txt);
+      if(erro.limite&&erro.retrySegundos>0&&erro.retrySegundos<=20&&!tentativa){
+        return esperaMs((erro.retrySegundos+1)*1000).then(function(){
+          ultimaChamadaPollinations=0;
+          var p=provedorEstado("pollinations"); p.ate=0;
+          return pensarPollinations(msgs,1);
+        });
       }
       throw erro;
     });
   });
 }
 function pensarChromeLocal(msgs){
-  // IA dentro do próprio Chrome (Gemini Nano), quando o aparelho tem: sem rede, sem limite.
   var LM=(typeof window!=="undefined"&&(window.LanguageModel||(window.ai&&window.ai.languageModel)))||null;
-  if(!LM||!LM.create) return Promise.reject(new Error("sem ia do chrome"));
+  if(!LM||!LM.create){
+    var eSem=new Error("sem ia do chrome"); eSem.naoContar=true; return Promise.reject(eSem);
+  }
   var pergunta=msgs.filter(function(m){return m.role!=="system";}).map(function(m){return (m.role==="user"?"Brendo: ":"Luna: ")+m.content;}).join("\n");
   var sistema=(msgs[0]&&msgs[0].content)||"Você é a Luna, companheira do Brendo.";
-  var criar=LM.availability?LM.availability().then(function(a){ if(a==="unavailable") throw new Error("ia do chrome indisponivel"); return LM.create({initialPrompts:[{role:"system",content:sistema}]}); }):LM.create({initialPrompts:[{role:"system",content:sistema}]});
+  var criar=LM.availability?LM.availability().then(function(a){
+    if(a==="unavailable"){ var e=new Error("ia do chrome indisponivel"); e.naoContar=true; throw e; }
+    return LM.create({initialPrompts:[{role:"system",content:sistema}]});
+  }):LM.create({initialPrompts:[{role:"system",content:sistema}]});
   return criar.then(function(sessao){
-    return sessao.prompt(pergunta).then(function(txt){ try{sessao.destroy&&sessao.destroy();}catch(e){} txt=String(txt||"").trim(); if(!txt) throw new Error("chrome vazio"); return txt; });
+    return sessao.prompt(pergunta).then(function(txt){
+      try{sessao.destroy&&sessao.destroy();}catch(e){}
+      txt=String(txt||"").trim();
+      if(!txt) throw new Error("chrome vazio");
+      return txt;
+    });
   });
 }
+var motorLocalLuna=null, carregandoLocalLuna=null;
+function webGpuDisponivel(){
+  return typeof navigator!=="undefined"&&!!navigator.gpu;
+}
+function progressoLocalLuna(report){
+  var el=document.getElementById("cerebroStatus");
+  if(!el) return;
+  var pct=report&&typeof report.progress==="number"?Math.round(report.progress*100):null;
+  el.textContent="📱 Cérebro local: "+(pct!==null?pct+"% · ":"")+String((report&&report.text)||"preparando no aparelho…");
+}
+function instalarCerebroLocal(){
+  if(motorLocalLuna) return Promise.resolve(motorLocalLuna);
+  if(carregandoLocalLuna) return carregandoLocalLuna;
+  if(!webGpuDisponivel()){
+    var eSem=new Error("este aparelho/navegador não mostrou WebGPU para o cérebro local");
+    eSem.naoContar=true;
+    return Promise.reject(eSem);
+  }
+  var fabrica=(typeof window!=="undefined"&&window.LunaWebLLM)||null;
+  var importar=fabrica?Promise.resolve(fabrica):import("https://cdn.jsdelivr.net/npm/@mlc-ai/web-llm@0.2.89/+esm");
+  carregandoLocalLuna=importar.then(function(webllm){
+    if(!webllm||!webllm.CreateMLCEngine) throw new Error("WebLLM não abriu neste aparelho");
+    return webllm.CreateMLCEngine(MODELO_LOCAL_LUNA,{initProgressCallback:progressoLocalLuna});
+  }).then(function(motor){
+    motorLocalLuna=motor; carregandoLocalLuna=null;
+    var c=estadoCerebro(); c.localInstalado=true; c.localModelo=MODELO_LOCAL_LUNA; salvar(); statusCerebroHtml();
+    return motor;
+  }).catch(function(erro){
+    carregandoLocalLuna=null; statusCerebroHtml();
+    throw erro;
+  });
+  return carregandoLocalLuna;
+}
+function pensarLocalWebLLM(msgs){
+  if(!motorLocalLuna){
+    var eSem=new Error("cérebro local ainda não acordado"); eSem.naoContar=true;
+    return Promise.reject(eSem);
+  }
+  return motorLocalLuna.chat.completions.create({messages:msgs,temperature:0.7,max_tokens:700}).then(function(dados){
+    var txt=textoRespostaIA(dados);
+    if(!txt) throw new Error("cérebro local respondeu vazio");
+    return txt;
+  });
+}
+function descarregarCerebroLocal(){
+  var motor=motorLocalLuna; motorLocalLuna=null; carregandoLocalLuna=null;
+  statusCerebroHtml();
+  if(motor&&motor.unload) return Promise.resolve(motor.unload()).then(function(){return true;}).catch(function(){return true;});
+  return Promise.resolve(true);
+}
 function pensarWikipedia(pergunta){
-  // Reserva factual grátis: só responde se achar verbete; mostra a fonte, não inventa.
   var q=String(pergunta||"").replace(/^(o que (é|eh|e)|quem (é|eh|e|foi)|me explica|explica|por que|porque)\s+/i,"").replace(/[?]+$/,"").trim();
-  if(q.length<3) return Promise.reject(new Error("sem termo"));
+  if(q.length<3){ var eSem=new Error("sem termo"); eSem.naoContar=true; return Promise.reject(eSem); }
   return fetchComTimeout("https://pt.wikipedia.org/w/api.php?action=query&list=search&srsearch="+encodeURIComponent(q)+"&format=json&origin=*",{},15000)
    .then(function(r){return r.json();})
    .then(function(d){
      var titulo=d&&d.query&&d.query.search&&d.query.search[0]&&d.query.search[0].title;
-     if(!titulo) throw new Error("sem verbete");
+     if(!titulo){ var e=new Error("sem verbete"); e.naoContar=true; throw e; }
      return fetchComTimeout("https://pt.wikipedia.org/api/rest_v1/page/summary/"+encodeURIComponent(titulo),{},15000).then(function(r){return r.json();});
    }).then(function(d){
-     if(!d||!d.extract) throw new Error("sem resumo");
+     if(!d||!d.extract){ var e=new Error("sem resumo"); e.naoContar=true; throw e; }
      var link=(d.content_urls&&d.content_urls.desktop&&d.content_urls.desktop.page)||("https://pt.wikipedia.org/wiki/"+encodeURIComponent(d.title||q));
      return "📚 Pelo que achei na Wikipédia sobre “"+(d.title||q)+"”: "+d.extract+"\nFonte: "+link;
    });
@@ -1914,76 +2155,236 @@ function carregarPuter(){
   });
   return puterCarregando;
 }
+function textoPuter(resp){
+  var txt="";
+  if(typeof resp==="string") txt=resp;
+  else if(resp&&resp.message){
+    var c=resp.message.content;
+    if(typeof c==="string") txt=c;
+    else if(Array.isArray(c)) txt=c.map(function(x){return x&&x.text?x.text:"";}).join("");
+  }
+  if(!txt&&resp&&typeof resp.text==="string") txt=resp.text;
+  return String(txt||"").trim();
+}
 function pensarPuter(msgs){
-  // Tenta a reserva mesmo sem conectar antes: se precisar, o Puter abre o login oficial dele.
+  var espera=segundosEsperaProvedor("puter");
+  if(espera>0){
+    var eEspera=new Error("Puter em espera"); eEspera.limite=true; eEspera.retrySegundos=espera; eEspera.emEspera=true;
+    return Promise.reject(eEspera);
+  }
   return carregarPuter().then(function(puter){
-    return puter.ai.chat(msgs,{model:"gpt-4o-mini"});
-  }).then(function(resp){
-    var txt="";
-    if(typeof resp==="string") txt=resp;
-    else if(resp&&resp.message){
-      var c=resp.message.content;
-      if(typeof c==="string") txt=c;
-      else if(Array.isArray(c)) txt=c.map(function(x){return x&&x.text?x.text:"";}).join("");
+    var preferidos=["gpt-4o-mini","gemini-2.5-flash-lite","claude-3-5-haiku-latest"];
+    var escolher=Promise.resolve(preferidos);
+    if(puter.ai.listModels){
+      escolher=puter.ai.listModels().then(function(modelos){
+        var ids=(modelos||[]).map(function(m){return m&&(m.puterId||m.id);}).filter(Boolean);
+        var achados=preferidos.filter(function(id){return ids.indexOf(id)>=0;});
+        return achados.length?achados:preferidos.slice(0,1);
+      }).catch(function(){return preferidos.slice(0,1);});
     }
-    if(!txt&&resp) txt=String(resp);
-    txt=txt.trim(); if(!txt) throw new Error("puter vazio");
-    S.cerebroNuvem.puterOk=true; salvar();
-    return txt;
+    return escolher.then(function(modelos){
+      function tentar(indice){
+        return puter.ai.chat(msgs,{model:modelos[indice],max_tokens:700}).then(function(resp){
+          var txt=textoPuter(resp);
+          if(!txt) throw new Error("puter vazio");
+          estadoCerebro().puterOk=true; salvar();
+          return txt;
+        }).catch(function(erro){
+          if(indice+1<modelos.length) return tentar(indice+1);
+          var msg=String((erro&&erro.message)||erro||"");
+          if(/insufficient|credit|quota|limit|402|429/i.test(msg)){ erro.limite=true; erro.retrySegundos=segundosRetryAfter(null,msg); }
+          throw erro;
+        });
+      }
+      return tentar(0);
+    });
   });
+}
+function rotasCerebro(pergunta,msgs){
+  var rotas=[
+    {id:"chrome",nome:"IA do Chrome neste aparelho",fn:function(){return pensarChromeLocal(msgs);}},
+    {id:"webllm",nome:"Cérebro local WebLLM (sem cota de nuvem)",fn:function(){return pensarLocalWebLLM(msgs);}}
+  ];
+  configuracoesCerebrosProprios().forEach(function(cfg){
+    rotas.push({id:cfg.id,nome:cfg.nome,fn:function(){return pensarOpenAICompativel(cfg,msgs);}});
+  });
+  rotas.push({id:"llm7",nome:"LLM7 grátis sem conta",fn:function(){
+    return pensarOpenAICompativel({id:"llm7",nome:"LLM7 grátis sem conta",url:"https://api.llm7.io/v1/chat/completions",chave:"unused",modelos:["gpt-oss:20b","codestral-latest","mistral-Nemo-Instruct-2407"]},msgs);
+  }});
+  rotas.push({id:"pollinations",nome:"Pollinations grátis sem conta",fn:function(){return pensarPollinations(msgs);}});
+  rotas.push({id:"puter",nome:"Puter reserva",fn:function(){return pensarPuter(msgs);}});
+  rotas.push({id:"wikipedia",nome:"Wikipédia com fonte",fn:function(){return pensarWikipedia(pergunta);}});
+  return rotas;
+}
+function statusAcessoMaximo(){
+  var c=estadoCerebro(), chaves=statusChavesCerebro();
+  function linha(ok,texto){ return (ok?"✅ ":"— ")+texto; }
+  var esperas=["llm7","pollinations","puter","gemini","openrouter","groq","huggingface"].map(function(id){
+    var s=segundosEsperaProvedor(id); return s>0?id+" volta em ~"+s+"s":"";
+  }).filter(Boolean);
+  return [
+    linha(true,"Comandos e "+qtdHabilidades()+" habilidade(s) locais"),
+    linha(!!(typeof window!=="undefined"&&(window.LanguageModel||(window.ai&&window.ai.languageModel))),"IA do Chrome neste aparelho"),
+    linha(!!motorLocalLuna,"Cérebro local WebLLM acordado (sem cota de nuvem)"+(c.localInstalado&&!motorLocalLuna?" — baixado, toca em baixar/acordar":"")),
+    linha(chaves.gemini,"Gemini grátis com sua chave"),
+    linha(chaves.openrouter,"OpenRouter :free com sua chave"),
+    linha(chaves.llm7,"LLM7 com seu token"),
+    linha(chaves.groq,"Groq grátis com sua chave"),
+    linha(chaves.huggingface,"Hugging Face grátis com seu token"),
+    linha(chaves.personalizado,"Provedor personalizado compatível"),
+    linha(true,"LLM7 sem conta"),
+    linha(true,"Pollinations sem conta"),
+    linha(!!c.puterOk,"Puter conectado"+(c.puterOk?"":" (tento automático; login só na tela oficial)")),
+    linha(true,"Wikipédia com fonte para pergunta factual"),
+    "🧠 Cache: "+Object.keys(c.cacheMapa||{}).length+" resposta(s) guardada(s) por até 6h · fila agora: "+filaCerebro.length,
+    esperas.length?"⏳ Em espera de vaga: "+esperas.join(" · "):"⏳ Nenhuma rota em espera agora"
+  ].join("\n");
+}
+function textoAcessoMaximo(){
+  return "🚀 Acesso máximo ligado, "+(S.perfil.nome||"Brendo")+"!\n\n"+statusAcessoMaximo()+
+   "\n\nComo eu uso: comando eu faço local na hora. Pergunta aberta eu mando pela primeira rota que responder; se uma bater no limite, pulo pra próxima, guardo cache e espero a vaga sozinha quando ela é curta."+
+   "\n\nVerdade importante: nenhum serviço grátis de nuvem é infinito — cada um tem cota própria. Eu somei várias cotas independentes. Pra ficar mais perto de sem limite, baixa o cérebro local na aba 🧩 (cerca de 300 MB, precisa WebGPU/memória) e/ou conecta suas chaves gratuitas próprias no cartão 🚀. Chave fica só neste aparelho, fora de backup/sync, e nunca manda no chat."+
+   "\n\nTesta agora: pergunta qualquer coisa, ou fala “status dos cérebros”.";
+}
+function habAcessoMaximo(bruto,t){
+  estadoCerebro().ativo=true;
+  S.espelhoMuse.ativo=true;
+  instalarPacoteMuse();
+  if(!temHabilidade("acessomaximo")) instalarHabilidade("acessomaximo");
+  if(!temHabilidade("cerebronuvem")) instalarHabilidade("cerebronuvem");
+  salvar(); statusCerebroHtml();
+  var opt=document.getElementById("optCerebroNuvem"); if(opt)opt.checked=true;
+  if(/apaga|remove|revoga/.test(t)&&/chave|cerebro/.test(t)){
+    apagarChavesCerebro();
+    return "🗑️ Apaguei suas chaves de cérebro deste aparelho, "+(S.perfil.nome||"Brendo")+". Continuo com LLM7/Pollinations sem conta, Puter, Wikipédia e o local se estiver acordado.";
+  }
+  if(/(instala|baixa|acorda|liga|ativa).*(cerebro local|webllm|local sem limite)|cerebro local/.test(t)){
+    if(motorLocalLuna) return "📱 Meu cérebro local já tá acordado e sem cota de nuvem, "+(S.perfil.nome||"Brendo")+". Pergunta qualquer coisa que eu tento ele antes da nuvem.";
+    instalarCerebroLocal().then(function(){
+      elaFala("📱 Cérebro local pronto, "+(S.perfil.nome||"Brendo")+"! Agora eu penso no próprio aparelho, sem gastar cota de nuvem. Ele é menor que um cérebro gigante, então pra pergunta difícil eu ainda posso usar as outras rotas se ele falhar.",true);
+    }).catch(function(erro){
+      elaFala("📱 Não consegui acordar o cérebro local agora: "+erro.message+". Não fingi que baixou. Continuo com todas as rotas de nuvem do acesso máximo; tenta no Wi-Fi, com espaço livre e Chrome atualizado.",true);
+    });
+    return "📱 Vou baixar/acordar meu cérebro local agora (cerca de 300 MB na primeira vez, fica em cache). Não fecha a Luna enquanto baixa; eu aviso quando ficar pronto. Enquanto isso, as rotas de nuvem continuam funcionando.";
+  }
+  if(/status|rotas|quais cerebros|como.*acesso/.test(t)) return textoAcessoMaximo();
+  return textoAcessoMaximo();
+}
+function comandoAcessoMaximo(bruto,t){
+  if(/acesso maximo|acesso a tudo|tudo sem limite|sem limite|ilimitado|libera tudo|destrava tudo|status dos cerebros|quais cerebros|rotas do cerebro|cerebro local|webllm|apaga.*chaves.*cerebro/.test(t)){
+    return usarHabilidade("acessomaximo",bruto,t);
+  }
+  return null;
 }
 function statusCerebroHtml(){
   var el=document.getElementById("cerebroStatus"); if(!el) return;
-  el.textContent=S.cerebroNuvem.ativo?
-    ("🧠 Ligado"+(S.cerebroNuvem.provedor?" · última resposta via "+S.cerebroNuvem.provedor:"")+(S.cerebroNuvem.respostas?" · "+S.cerebroNuvem.respostas+" resposta(s) da nuvem":"")+(S.cerebroNuvem.puterOk?" · reserva Puter conectada":" · reserva Puter não conectada")):
-    "🧠 Desligado: nada sai deste aparelho; só modo local.";
+  var c=estadoCerebro(), chaves=statusChavesCerebro();
+  var proprias=Object.keys(chaves).filter(function(k){return chaves[k];}).length;
+  el.textContent=c.ativo?
+    ("🚀 Acesso máximo ligado"+(c.provedor?" · última resposta via "+c.provedor:"")+(c.respostas?" · "+c.respostas+" resposta(s) de cérebro":"")+" · "+proprias+" chave(s) própria(s) · local "+(motorLocalLuna?"acordado ✅":(c.localInstalado?"baixado, precisa acordar":"não baixado"))+" · Puter "+(c.puterOk?"conectado ✅":"automático")+" · cache "+Object.keys(c.cacheMapa||{}).length):
+    "🧠 Cérebros desligados: nada sai deste aparelho; só modo local.";
 }
-function pensarNuvem(pergunta){
-  if(!S.cerebroNuvem.ativo) return Promise.reject(new Error("cerebro desligado"));
-  if(typeof navigator!=="undefined"&&navigator.onLine===false) return Promise.reject(new Error("offline"));
-  if(!temHabilidade("cerebronuvem")) instalarHabilidade("cerebronuvem");
+function pensarNuvemAgora(pergunta,tentativa){
   var msgs=mensagensNuvem(pergunta);
-  var chaveCache=norm(pergunta).slice(0,160);
-  if(S.cerebroNuvem.cache&&S.cerebroNuvem.cache.chave===chaveCache&&Date.now()-S.cerebroNuvem.cache.quando<600000) return Promise.resolve(S.cerebroNuvem.cache.resposta);
-  function guardou(provedor){ return function(txt){ S.cerebroNuvem.provedor=provedor; S.cerebroNuvem.ultimaOk=Date.now(); S.cerebroNuvem.respostas=(S.cerebroNuvem.respostas||0)+1; S.cerebroNuvem.cache={chave:chaveCache,resposta:txt,quando:Date.now()}; salvar(); statusCerebroHtml(); return txt; }; }
-  // 1) IA do próprio Chrome (sem limite) 2) Pollinations esperando a vaga 3) Puter 4) Wikipédia
-  return pensarChromeLocal(msgs).then(guardou("IA do Chrome neste aparelho"))
-  .catch(function(){ return pensarPollinations(msgs).then(guardou("Pollinations grátis")); })
-  .catch(function(erroPollinations){
-    return pensarPuter(msgs).then(guardou("Puter reserva"))
-    .catch(function(){ return pensarWikipedia(pergunta).then(guardou("Wikipédia (reserva)")); })
-    .catch(function(){ throw erroPollinations; });
+  var rotas=rotasCerebro(pergunta,msgs), erros=[];
+  function proxima(indice){
+    if(indice>=rotas.length){
+      var limites=erros.filter(function(e){return e&&e.limite;});
+      limites.sort(function(a,b){return (a.retrySegundos||999999)-(b.retrySegundos||999999);});
+      var erro=limites[0]||erros[erros.length-1]||new Error("nenhuma rota respondeu");
+      erro.rotasTentadas=rotas.map(function(r){return r.nome;});
+      if(!tentativa&&erro.retrySegundos>0&&erro.retrySegundos<=60){
+        return esperaMs((erro.retrySegundos+1)*1000).then(function(){ return pensarNuvemAgora(pergunta,1); });
+      }
+      throw erro;
+    }
+    var rota=rotas[indice];
+    return rota.fn().then(function(txt){
+      txt=String(txt||"").trim();
+      if(!txt) throw new Error(rota.nome+" respondeu vazio");
+      marcarSucessoProvedor(rota.id,rota.nome);
+      guardarCacheCerebro(pergunta,txt,rota.nome);
+      return txt;
+    }).catch(function(erro){
+      marcarFalhaProvedor(rota.id,erro);
+      erros.push(erro);
+      return proxima(indice+1);
+    });
+  }
+  return proxima(0);
+}
+var filaCerebro=[], promessasCerebro={}, processandoCerebro=false;
+function bombearFilaCerebro(){
+  if(processandoCerebro||!filaCerebro.length) return;
+  var item=filaCerebro.shift();
+  processandoCerebro=true;
+  pensarNuvemAgora(item.pergunta,0).then(function(txt){
+    processandoCerebro=false;
+    delete promessasCerebro[item.chave];
+    item.resolve(txt);
+    bombearFilaCerebro();
+  }).catch(function(erro){
+    processandoCerebro=false;
+    delete promessasCerebro[item.chave];
+    item.reject(erro);
+    bombearFilaCerebro();
   });
 }
+function pensarNuvem(pergunta){
+  if(!estadoCerebro().ativo) return Promise.reject(new Error("cerebro desligado"));
+  if(!temHabilidade("cerebronuvem")) instalarHabilidade("cerebronuvem");
+  var cache=lerCacheCerebro(pergunta);
+  if(cache) return Promise.resolve(cache);
+  if(typeof navigator!=="undefined"&&navigator.onLine===false&&!motorLocalLuna){
+    var eOffline=new Error("offline"); eOffline.offline=true; return Promise.reject(eOffline);
+  }
+  var chave=chaveCacheCerebro(pergunta);
+  if(promessasCerebro[chave]) return promessasCerebro[chave];
+  if(filaCerebro.length>=8){
+    var eFila=new Error("fila de perguntas cheia"); eFila.limite=true; eFila.retrySegundos=30;
+    return Promise.reject(eFila);
+  }
+  var promessa=new Promise(function(resolve,reject){
+    filaCerebro.push({pergunta:pergunta,chave:chave,resolve:resolve,reject:reject});
+  });
+  promessasCerebro[chave]=promessa;
+  bombearFilaCerebro();
+  return promessa;
+}
 function elaPensaNuvem(pergunta,fallback){
-  if(pensandoNuvem){ elaFala("🧠 Tô pensando na anterior ainda, "+(S.perfil.nome||"Brendo")+" — espera só um instantinho e pergunta de novo 💜",true); return; }
-  pensandoNuvem=true;
-  var dig=desenhaMsg("ela","🧠 Luna pensando na nuvem…"); dig.classList.add("digitando");
+  pensandoNuvem++;
+  var posicao=filaCerebro.length+(processandoCerebro?1:0);
+  var dig=desenhaMsg("ela",posicao>1?"🧠 Luna na fila do acesso máximo… sua pergunta é a próxima depois das anteriores.":"🧠 Luna pensando com acesso máximo…");
+  dig.classList.add("digitando");
   avatar.classList.add("falando");
   pensarNuvem(pergunta).then(function(txt){
-    pensandoNuvem=false; dig.remove(); avatar.classList.remove("falando");
+    pensandoNuvem=Math.max(0,pensandoNuvem-1); dig.remove();
+    if(!pensandoNuvem) avatar.classList.remove("falando");
     elaFala(txt,true);
   }).catch(function(erro){
-    pensandoNuvem=false; dig.remove(); avatar.classList.remove("falando");
-    var aviso=erro&&erro.limite?
-      "\n\n🧠 Meu cérebro grátis bateu no teto de hoje desta rede (100 respostas/dia, reseta à meia-noite UTC)"+(erro.retrySegundos?" — próxima vaga em ~"+erro.retrySegundos+"s":"")+". Tentei a IA do Chrome, a reserva Puter e a Wikipédia também. Comando tipo “entre no Facebook”, conta, lembrete e abrir site NÃO dependem disso e seguem funcionando aqui no aparelho.":
-      "\n\n🧠 Não consegui falar com meu cérebro de nuvem agora (internet/serviço). Segui no modo local pra não te deixar sem resposta.";
+    pensandoNuvem=Math.max(0,pensandoNuvem-1); dig.remove();
+    if(!pensandoNuvem) avatar.classList.remove("falando");
+    var aviso=erro&&erro.offline?
+      "\n\n🧠 Você tá sem internet agora e meu cérebro local não tá acordado. Comando, memória, lista e habilidade local seguem funcionando; quando a internet voltar eu uso todas as rotas de novo.":
+      erro&&erro.limite?
+      "\n\n🧠 Tentei todas as rotas do acesso máximo e as de nuvem estão na vaga/limite agora"+(erro.retrySegundos?" — a próxima vaga conhecida é em ~"+erro.retrySegundos+"s":"")+". Não perdi sua pergunta: pergunta de novo daqui a pouco, ou conecta uma chave gratuita própria / baixa o cérebro local na aba 🧩 pra aumentar muito a cota. Comando tipo “entre no Facebook”, conta, lembrete e abrir site NÃO dependem disso.":
+      "\n\n🧠 Tentei todas as rotas do acesso máximo e nenhuma respondeu agora (internet/serviço). Segui no modo local pra não te deixar sem resposta; tenta de novo daqui a pouco.";
     elaFala((fallback||"Tô aqui com você 💜")+aviso,true);
   });
 }
 function habCerebroNuvem(bruto,t){
   var nome=S.perfil.nome||"Brendo";
-  if(/desliga|desativa|para/.test(t)&&/cerebro|nuvem|ia/.test(t)){
-    S.cerebroNuvem.ativo=false; salvar(); statusCerebroHtml();
+  if(/desliga|desativa|para/.test(t)&&/cerebro|nuvem|ia|acesso maximo/.test(t)){
+    estadoCerebro().ativo=false; salvar(); statusCerebroHtml();
     var opt=document.getElementById("optCerebroNuvem"); if(opt)opt.checked=false;
-    return "🧠 Desliguei meu cérebro de nuvem, "+nome+". Agora nada sai deste aparelho; continuo nas regras e habilidades locais. Pra religar: “liga seu cérebro”.";
+    return "🧠 Desliguei os cérebros de nuvem, "+nome+". Agora nada sai deste aparelho; continuo nas regras e habilidades locais. Pra religar: “acesso máximo”.";
   }
-  S.cerebroNuvem.ativo=true; salvar(); statusCerebroHtml();
+  estadoCerebro().ativo=true; salvar(); statusCerebroHtml();
   var opt2=document.getElementById("optCerebroNuvem"); if(opt2)opt2.checked=true;
-  return "🧠 Meu cérebro de nuvem tá ligado, "+nome+" — grátis e sem chave no código (Pollinations sem conta; reserva Puter opcional na aba 🧩).\n"+
-   "Conversa aberta e pergunta nova eu penso na nuvem de verdade, lembrando do que você me ensinou. Comando tipo “abre o YouTube”, “quanto é 15% de 80” e “me lembra…” continua instantâneo aqui no aparelho.\n"+
-   "Testa agora: pergunta qualquer coisa, tipo “por que o céu é azul?” ou “me ajuda a vender mais pizza no Natal”."+
-   (S.cerebroNuvem.respostas?"\nJá respondi "+S.cerebroNuvem.respostas+" vez(es) pela nuvem"+(S.cerebroNuvem.provedor?" (última via "+S.cerebroNuvem.provedor+")":"")+".":"");
+  return "🚀 Acesso máximo ligado, "+nome+"!\n\n"+statusAcessoMaximo()+
+   "\n\nConversa aberta e pergunta nova eu tento pela primeira rota que responder, lembrando do que você me ensinou. Comando tipo “abre o YouTube”, “quanto é 15% de 80” e “me lembra…” continua instantâneo aqui no aparelho."+
+   "\nTesta agora: pergunta qualquer coisa, tipo “por que o céu é azul?” ou “me ajuda a vender mais pizza no Natal”."+
+   (estadoCerebro().respostas?"\nJá respondi "+estadoCerebro().respostas+" vez(es) pelos cérebros"+(estadoCerebro().provedor?" (última via "+estadoCerebro().provedor+")":"")+".":"");
 }
 function comandoCerebro(bruto,t){
   if(/testa.*cerebro|cerebro.*testa|voce tem cerebro|seu cerebro|liga.*cerebro|desliga.*cerebro|cerebro.*(liga|desliga|funciona|nuvem)/.test(t)) return habCerebroNuvem(bruto,t);
@@ -2789,6 +3190,8 @@ function descriptografarSync(pacote,senha){
 function estadoParaSync(){
   var copia=JSON.parse(JSON.stringify(S));
   delete copia.pendenteAprovacao; delete copia.githubToken; delete copia.conectores;
+  delete copia.cerebros; delete copia.chavesCerebro;
+  if(copia.cerebroNuvem){ delete copia.cerebroNuvem.cache; delete copia.cerebroNuvem.cacheMapa; delete copia.cerebroNuvem.provedores; copia.cerebroNuvem.localInstalado=false; }
   if(copia.agente) copia.agente.fila=[];
   return copia;
 }
@@ -2829,7 +3232,8 @@ function aplicarSyncRecebido(){
   S.habilidades=Object.assign({},habilidadesLocais,S.habilidades||{});
   if(!S.sync)S.sync={codigo:codigo,ultimaSync:0,ultimoRecebido:0};
   S.sync.codigo=codigo; S.sync.ultimoRecebido=Date.now();
-  delete S.pendenteAprovacao;
+  delete S.pendenteAprovacao; delete S.cerebros; delete S.chavesCerebro;
+  if(S.cerebroNuvem){ delete S.cerebroNuvem.cache; delete S.cerebroNuvem.cacheMapa; delete S.cerebroNuvem.provedores; S.cerebroNuvem.localInstalado=false; }
   syncRecebidoTemp=null;
   salvar(); atualizaBarras(); renderHabilidades(); renderMemorias(); atualizaStatus(); statusSyncHtml();
   return "⬇️ Pronto, "+(S.perfil.nome||"Brendo")+" 🔄💜 Recebi suas "+S.memorias.length+" memória(s) e "+qtdHabilidades()+" habilidade(s) neste celular. Agora sou a mesma Luna nos dois aparelhos.";
@@ -3483,7 +3887,7 @@ function ligarTudoFaltante(){
 ligarTudoFaltante();
 
 
-var EXECUTORES={calculadora:habCalculadora,lembretes:habLembretes,tarefas:habTarefas,conversor:habConversor,foco:habFoco,calma:habCalma,ingles:habIngles,senha:habSenha,sorteio:habSorteio,tabuada:habTabuada,historias:habHistorias,negocio:habNegocio,motivacao:habMotivacao,relogio:habRelogio,planejador:habPlanejador,metas:habMetas,projetos:habProjetos,pesquisa:habPesquisa,resumo:habResumo,escrita:habEscrita,anuncio:habAnuncio,financas:habFinancas,compras:habCompras,habitos:habHabitos,estudo:habEstudo,codigo:habCodigo,reuniao:habReuniao,viagem:habViagem,conteudo:habConteudo,decisao:habDecisao,briefing:habBriefing,buscamemoria:habBuscaMemoria,automacao:habAutomacao,documentos:habDocumentos,planilhas:habPlanilhas,apresentacao:habApresentacao,calendario:habCalendario,tradutor:habTradutor,imagem:habImagem,email:habEmail,arquivos:habArquivos,seguranca:habSeguranca,notas:habNotas,caixa:habCaixa,estoque:habEstoque,precificacao:habPrecificacao,cardapio:habCardapio,qrcode:habQr,linksuteis:habLinks,clima:habClima,localizacao:habLocalizacao,aparelho:habAparelho,ferramentastexto:habFerramentasTexto,datas:habDatas,juros:habJuros,saudecalc:habSaudeCalc,combustivel:habCombustivel,receita:habReceita,nomes:habNomes,checklist:habChecklist,desenho:habDesenho,musica:habMusica,piadas:habPiadas,conversormoeda:habMoeda,backuptexto:habBackupTexto,compartilhar:habCompartilhar,abrirsites:habAbrirSites,cerebronuvem:habCerebroNuvem,imagemia:habImagemIA,videoia:habVideoIA,contasseguras:habContasSeguras,agentecontas:habAgenteContas,internetviva:habInternetViva,arquivosreais:habArquivosReais,cameraeditor:habCameraEditor,gravador:habGravador,graficos:habGraficos,codigoexecuta:habCodigoExecuta,sincroniza:habSincroniza,conectoresoficiais:habConectores,aparelhoavancado:habAparelhoAvancado,notificacoes:habNotificacoes,botaofinaloficial:habBotaoFinal};
+var EXECUTORES={calculadora:habCalculadora,lembretes:habLembretes,tarefas:habTarefas,conversor:habConversor,foco:habFoco,calma:habCalma,ingles:habIngles,senha:habSenha,sorteio:habSorteio,tabuada:habTabuada,historias:habHistorias,negocio:habNegocio,motivacao:habMotivacao,relogio:habRelogio,planejador:habPlanejador,metas:habMetas,projetos:habProjetos,pesquisa:habPesquisa,resumo:habResumo,escrita:habEscrita,anuncio:habAnuncio,financas:habFinancas,compras:habCompras,habitos:habHabitos,estudo:habEstudo,codigo:habCodigo,reuniao:habReuniao,viagem:habViagem,conteudo:habConteudo,decisao:habDecisao,briefing:habBriefing,buscamemoria:habBuscaMemoria,automacao:habAutomacao,documentos:habDocumentos,planilhas:habPlanilhas,apresentacao:habApresentacao,calendario:habCalendario,tradutor:habTradutor,imagem:habImagem,email:habEmail,arquivos:habArquivos,seguranca:habSeguranca,notas:habNotas,caixa:habCaixa,estoque:habEstoque,precificacao:habPrecificacao,cardapio:habCardapio,qrcode:habQr,linksuteis:habLinks,clima:habClima,localizacao:habLocalizacao,aparelho:habAparelho,ferramentastexto:habFerramentasTexto,datas:habDatas,juros:habJuros,saudecalc:habSaudeCalc,combustivel:habCombustivel,receita:habReceita,nomes:habNomes,checklist:habChecklist,desenho:habDesenho,musica:habMusica,piadas:habPiadas,conversormoeda:habMoeda,backuptexto:habBackupTexto,compartilhar:habCompartilhar,abrirsites:habAbrirSites,cerebronuvem:habCerebroNuvem,acessomaximo:habAcessoMaximo,imagemia:habImagemIA,videoia:habVideoIA,contasseguras:habContasSeguras,agentecontas:habAgenteContas,internetviva:habInternetViva,arquivosreais:habArquivosReais,cameraeditor:habCameraEditor,gravador:habGravador,graficos:habGraficos,codigoexecuta:habCodigoExecuta,sincroniza:habSincroniza,conectoresoficiais:habConectores,aparelhoavancado:habAparelhoAvancado,notificacoes:habNotificacoes,botaofinaloficial:habBotaoFinal};
 /* Ela percebe o que ele quer, procura a habilidade, instala se faltar e já usa. */
 function detectarHabilidade(bruto,t){
   if(/botao final|posta no (facebook|instagram|threads|slack|mastodon|bluesky|linkedin|pinterest|x)|whatsapp oficial|cria.*(pix|link de pagamento mercado pago)/.test(t)) return "botaofinaloficial";
@@ -3502,6 +3906,7 @@ function detectarHabilidade(bruto,t){
   if(/(^|\b)(entre|entra|abra|abre|acesse|acessa|me leva|quero ver|quero olhar|dar uma olhada|da uma olhada)\b/.test(t)&&querAbrirSite(bruto,t)) return "abrirsites";
   if(/modo agente|agente nas contas|faz pra mim|executa pra mim/.test(t)) return "agentecontas";
   if(/contas seguras|minhas contas|conecta.*(puter|conta)|prepara.*(postagem|mensagem|email|compra|pagamento|reserva)/.test(t)) return "contasseguras";
+  if(/acesso maximo|acesso a tudo|tudo sem limite|sem limite|ilimitado|libera tudo|destrava tudo|status dos cerebros|quais cerebros|cerebro local|webllm/.test(t)) return "acessomaximo";
   if(/cerebro|inteligencia artificial|pergunta pra nuvem|pensa com ia|responde com ia/.test(t)) return "cerebronuvem";
   if(querAbrirSite(bruto,t)) return "abrirsites";
   if(/registra venda|vendeu |caixa de hoje|total do caixa/.test(t)) return "caixa";
@@ -3797,6 +4202,8 @@ function responde(bruto){
   // respostas novas aprovadas no repositório dela
   var respRepo=respostaAprendidaNoRepo(t);
   if(respRepo) return respRepo;
+  var cmdAcesso=comandoAcessoMaximo(bruto,t);
+  if(cmdAcesso) return cmdAcesso;
   var cmdCerebro=comandoCerebro(bruto,t);
   if(cmdCerebro) return cmdCerebro;
   var cmdEspelho=comandoEspelhoMuse(bruto,t);
@@ -3991,7 +4398,7 @@ if(campoSitePedido) campoSitePedido.addEventListener("keydown",function(e){ if(e
 var optEspelho=document.getElementById("optEspelhoMuse"); if(optEspelho){ optEspelho.checked=!!S.espelhoMuse.ativo; optEspelho.addEventListener("change",function(){ S.espelhoMuse.ativo=optEspelho.checked; salvar(); if(optEspelho.checked)sincronizarEspelhoMuse(true); }); }
 var optCerebro=document.getElementById("optCerebroNuvem"); if(optCerebro){ optCerebro.checked=!!S.cerebroNuvem.ativo; optCerebro.addEventListener("change",function(){ S.cerebroNuvem.ativo=optCerebro.checked; salvar(); statusCerebroHtml(); }); }
 statusCerebroHtml();
-var btnCerebro=document.getElementById("btnCerebro"); if(btnCerebro) btnCerebro.addEventListener("click",function(){ trocarAba("conversa"); elaFala(usarHabilidade("cerebronuvem","liga seu cérebro",norm("liga seu cérebro")),true); });
+var btnCerebro=document.getElementById("btnCerebro"); if(btnCerebro) btnCerebro.addEventListener("click",function(){ trocarAba("conversa"); elaFala(usarHabilidade("acessomaximo","acesso máximo",norm("acesso máximo")),true); });
 function pedirMidia(tipo){
  trocarAba("conversa");
  var campo=document.getElementById("texto");
@@ -4020,8 +4427,32 @@ var btnContasGoogle=document.getElementById("btnContasGoogle"); if(btnContasGoog
 var btnContasFacebook=document.getElementById("btnContasFacebook"); if(btnContasFacebook)btnContasFacebook.addEventListener("click",function(){trocarAba("conversa");elaFala(usarHabilidade("contasseguras","conecta o Facebook",norm("conecta o Facebook")),true);});
 var btnContasGithub=document.getElementById("btnContasGithub"); if(btnContasGithub)btnContasGithub.addEventListener("click",function(){trocarAba("repositorio");});
 
-var btnCerebroTestar=document.getElementById("btnCerebroTestar"); if(btnCerebroTestar) btnCerebroTestar.addEventListener("click",function(){ trocarAba("conversa"); S.cerebroNuvem.ativo=true; salvar(); elaPensaNuvem("Me cumprimenta em uma frase curta e diz que seu cérebro de nuvem grátis está funcionando.",""); });
-var btnCerebroReserva=document.getElementById("btnCerebroReserva"); if(btnCerebroReserva) btnCerebroReserva.addEventListener("click",function(){ trocarAba("conversa"); S.cerebroNuvem.ativo=true; S.cerebroNuvem.puterOk=true; salvar(); statusCerebroHtml(); elaFala("☁️ Conectando o cérebro reserva grátis (Puter). Se abrir uma tela oficial dele, entra/cria conta grátis lá — eu nunca vejo sua senha. Depois me pergunta qualquer coisa 💜",true); carregarPuter().then(function(){ return pensarPuter(mensagensNuvem("Diz em uma frase curta que o cérebro reserva da Luna conectou.")); }).then(function(txt){ S.cerebroNuvem.provedor="Puter reserva"; S.cerebroNuvem.respostas=(S.cerebroNuvem.respostas||0)+1; salvar(); statusCerebroHtml(); elaFala(txt,true); }).catch(function(){ elaFala("☁️ A reserva não conectou agora, mas meu cérebro principal grátis continua ligado. Tenta de novo depois na aba 🧩 Habilidades.",true); }); });
+var btnAcessoMaximo=document.getElementById("btnAcessoMaximo"); if(btnAcessoMaximo) btnAcessoMaximo.addEventListener("click",function(){ trocarAba("conversa"); elaFala(usarHabilidade("acessomaximo","quero acesso a tudo sem limite",norm("quero acesso a tudo sem limite")),true); });
+var btnAcessoMaximoCard=document.getElementById("btnAcessoMaximoCard"); if(btnAcessoMaximoCard) btnAcessoMaximoCard.addEventListener("click",function(){ trocarAba("conversa"); elaFala(usarHabilidade("acessomaximo","acesso máximo",norm("acesso máximo")),true); });
+var btnCerebroLocal=document.getElementById("btnCerebroLocal"); if(btnCerebroLocal) btnCerebroLocal.addEventListener("click",function(){ trocarAba("conversa"); elaFala(usarHabilidade("acessomaximo","instala cérebro local",norm("instala cérebro local")),true); });
+var btnCerebroChavesSalvar=document.getElementById("btnCerebroChavesSalvar");
+if(btnCerebroChavesSalvar) btnCerebroChavesSalvar.addEventListener("click",function(){
+  var campos={gemini:"chaveGemini",openrouter:"chaveOpenRouter",llm7:"chaveLlm7",groq:"chaveGroq",huggingface:"chaveHuggingFace",personalizadoUrl:"cerebroPersonalizadoUrl",personalizadoModelo:"cerebroPersonalizadoModelo",personalizadoChave:"chavePersonalizada"};
+  var dados={}, algum=false;
+  Object.keys(campos).forEach(function(k){ var el=document.getElementById(campos[k]); dados[k]=el?String(el.value||"").trim():""; if(dados[k])algum=true; });
+  if(!algum){ elaFala("🔑 Cola pelo menos uma chave gratuita no cartão 🚀 Acesso máximo primeiro. Não manda chave no chat, tá?",true); return; }
+  try{
+    salvarChavesCerebro(dados);
+    Object.keys(campos).forEach(function(k){ var el=document.getElementById(campos[k]); if(el)el.value=""; });
+    trocarAba("conversa");
+    elaFala("🔐 Chaves salvas só neste aparelho e apagadas da tela, "+(S.perfil.nome||"Brendo")+". Elas não vão no backup, na sincronização nem no repositório. Agora meu acesso máximo tem mais rotas e mais cota.\n\n"+statusAcessoMaximo(),true);
+  }catch(e){ elaFala("🔑 Não salvei: "+e.message+". Confere o campo e tenta de novo; nada foi enviado pra fora.",true); }
+});
+var btnCerebroChavesApagar=document.getElementById("btnCerebroChavesApagar");
+if(btnCerebroChavesApagar) btnCerebroChavesApagar.addEventListener("click",function(){
+  abreModal("<h2>🗑️ Apagar chaves de cérebro?</h2><p>Gemini, OpenRouter, LLM7, Groq, Hugging Face e provedor personalizado param de usar suas chaves neste aparelho. As rotas sem conta continuam.</p><button class='btn-perigo' id='confirmaApagarChavesCerebro'>Sim, apagar chaves</button><button class='btn-ok' onclick='fechaModal()'>Não</button>");
+  document.getElementById("confirmaApagarChavesCerebro").addEventListener("click",function(){
+    apagarChavesCerebro(); fechaModal(); trocarAba("conversa");
+    elaFala("🗑️ Chaves de cérebro apagadas deste aparelho. Continuo com as rotas sem conta e o local se estiver acordado.",true);
+  });
+});
+var btnCerebroTestar=document.getElementById("btnCerebroTestar"); if(btnCerebroTestar) btnCerebroTestar.addEventListener("click",function(){ trocarAba("conversa"); estadoCerebro().ativo=true; salvar(); elaPensaNuvem("Me cumprimenta em uma frase curta e diz que seu acesso máximo aos cérebros está funcionando.",""); });
+var btnCerebroReserva=document.getElementById("btnCerebroReserva"); if(btnCerebroReserva) btnCerebroReserva.addEventListener("click",function(){ trocarAba("conversa"); estadoCerebro().ativo=true; salvar(); statusCerebroHtml(); elaFala("☁️ Conectando o cérebro reserva grátis (Puter). Se abrir uma tela oficial dele, entra/cria conta grátis lá — eu nunca vejo sua senha. Depois me pergunta qualquer coisa 💜",true); carregarPuter().then(function(){ return pensarPuter(mensagensNuvem("Diz em uma frase curta que o cérebro reserva da Luna conectou.")); }).then(function(txt){ S.cerebroNuvem.provedor="Puter reserva"; S.cerebroNuvem.respostas=(S.cerebroNuvem.respostas||0)+1; salvar(); statusCerebroHtml(); elaFala(txt,true); }).catch(function(){ estadoCerebro().puterOk=false; salvar(); statusCerebroHtml(); elaFala("☁️ A reserva não conectou agora, mas meu acesso máximo continua ligado pelas outras rotas. Tenta de novo depois na aba 🧩 Habilidades.",true); }); });
 setTimeout(function(){ sincronizarEspelhoMuse(false); },2500);
 setInterval(function(){ if(!document.hidden) sincronizarEspelhoMuse(false); },1800000);
 var buscaHab=document.getElementById("buscaHabilidade");
@@ -4036,7 +4467,7 @@ document.getElementById("btnApagar").addEventListener("click",function(){
   abreModal("<h2>🗑️ Apagar tudo?</h2><p>A Luna vai esquecer as memórias, desinstalar as habilidades, apagar os pedidos de evolução e remover a chave do repositório neste aparelho. Isso não tem volta.</p><button class='btn-perigo' id='confirmaApagar'>Sim, apagar tudo</button><button class='btn-ok' onclick='fechaModal()'>Não, manter</button>");
   document.getElementById("confirmaApagar").addEventListener("click",function(){
     var ini=S.iniciativa, fala=S.fala;
-    S=estadoPadrao(); S.iniciativa=ini; S.fala=fala; S.visitas=1; S.ultimaVisita=Date.now(); removerTokenRepo(); apagarConectores();
+    S=estadoPadrao(); S.iniciativa=ini; S.fala=fala; S.visitas=1; S.ultimaVisita=Date.now(); removerTokenRepo(); apagarConectores(); apagarChavesCerebro(); descarregarCerebroLocal();
     salvar(); fechaModal(); chat.innerHTML=""; atualizaBarras(); renderHabilidades(); renderMemorias(); atualizaStatus(); trocarAba("conversa");
     elaFala("Apaguei tudo, como você pediu 🍃 Sou uma Luna novinha agora. Me ensina de novo quem você é?",true);
   });
@@ -4067,7 +4498,7 @@ document.getElementById("btnAtualizarAgora").addEventListener("click",function()
 });
 document.getElementById("btnExportar").addEventListener("click",function(){
   try{
-    var estadoBackup=JSON.parse(JSON.stringify(S)); delete estadoBackup.githubToken; delete estadoBackup.conectores; delete estadoBackup.pendenteAprovacao; delete estadoBackup.syncSenha; delete estadoBackup.tokenGithub; delete estadoBackup.repoToken; var blob=new Blob([JSON.stringify({lunaBackup:1,exportadoEm:new Date().toISOString(),estado:estadoBackup},null,2)],{type:"application/json"});
+    var estadoBackup=JSON.parse(JSON.stringify(S)); delete estadoBackup.githubToken; delete estadoBackup.conectores; delete estadoBackup.pendenteAprovacao; delete estadoBackup.syncSenha; delete estadoBackup.tokenGithub; delete estadoBackup.repoToken; delete estadoBackup.cerebros; delete estadoBackup.chavesCerebro; if(estadoBackup.cerebroNuvem){ delete estadoBackup.cerebroNuvem.cache; delete estadoBackup.cerebroNuvem.cacheMapa; delete estadoBackup.cerebroNuvem.provedores; estadoBackup.cerebroNuvem.localInstalado=false; } var blob=new Blob([JSON.stringify({lunaBackup:1,exportadoEm:new Date().toISOString(),estado:estadoBackup},null,2)],{type:"application/json"});
     var a=document.createElement("a");
     a.href=URL.createObjectURL(blob); a.download="luna-backup.json"; a.click();
     elaFala("📤 Backup exportado: memórias, habilidades, lembretes e lista. Guarda esse arquivo que eu volto igualzinha se trocar de celular.",true);
@@ -4085,7 +4516,7 @@ if(arquivoBackup) arquivoBackup.addEventListener("change",function(){
       var dados=JSON.parse(leitor.result);
       var estado=dados && dados.estado;
       if(!estado || !estado.perfil) throw new Error("invalido");
-      S=estado; delete S.githubToken; delete S.tokenGithub; delete S.repoToken; delete S.pendenteAprovacao; delete S.conectores;
+      S=estado; delete S.githubToken; delete S.tokenGithub; delete S.repoToken; delete S.pendenteAprovacao; delete S.conectores; delete S.cerebros; delete S.chavesCerebro; if(S.cerebroNuvem){ delete S.cerebroNuvem.cache; delete S.cerebroNuvem.cacheMapa; delete S.cerebroNuvem.provedores; S.cerebroNuvem.localInstalado=false; }
       if(!S.habilidades)S.habilidades={}; if(!S.propostasRepo)S.propostasRepo=[]; if(!S.pedidosEvolucao)S.pedidosEvolucao=[];
       if(!S.lembretes)S.lembretes=[]; if(!S.tarefas)S.tarefas=[];
       salvar(); atualizaBarras(); renderHabilidades(); renderMemorias(); atualizaStatus(); sincronizaOpcoesVoz();
@@ -4098,7 +4529,7 @@ if(arquivoBackup) arquivoBackup.addEventListener("change",function(){
 document.getElementById("btnLimparConversa").addEventListener("click",function(){
   abreModal("<h2>🧹 Limpar a conversa?</h2><p>Apaga as mensagens da tela, mas <b>mantém</b> memórias, habilidades e lembretes.</p><button class='btn-perigo' id='confirmaLimpar'>Sim, limpar conversa</button><button class='btn-ok' onclick='fechaModal()'>Não</button>");
   document.getElementById("confirmaLimpar").addEventListener("click",function(){
-    S.historico=[]; salvar(); fechaModal(); chat.innerHTML=""; trocarAba("conversa");
+    S.historico=[]; if(S.cerebroNuvem){S.cerebroNuvem.cache=null;S.cerebroNuvem.cacheMapa={};} salvar(); fechaModal(); chat.innerHTML=""; trocarAba("conversa");
     elaFala("Conversa limpa 🧹 Minhas memórias e habilidades continuam aqui comigo 💜",true);
   });
 });

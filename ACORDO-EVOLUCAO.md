@@ -16,6 +16,7 @@ Conversa e acordo de evolução da Luna, companheira do Brendo.
 6. Transparência: iniciativa simulada e aprendizado de dados; não é consciência nem vontade própria real.
 7. Imagem grátis sem chave; vídeo/contas só com login oficial e aprovação do Brendo, sem senha da conta na Luna e sem ação escondida.
 8. Botão final oficial: com canal conectado, Luna executa enviar/postar/criar cobrança pela API oficial depois da aprovação exata; tokens só no aparelho, fora de backup/sync; resultado incerto não é repetido automaticamente.
+9. Acesso máximo: somar rotas legítimas e não fingir cota infinita. Cérebro local só baixa com toque explícito; chaves gratuitas próprias ficam separadas só no aparelho, fora de estado/backup/sync/repo; fila, cache, cooldown e espera de vaga evitam desperdício.
 
 ## Próximos níveis
 - [x] Nível 1: conversa, voz, memória e 33 habilidades locais.
@@ -32,3 +33,4 @@ Conversa e acordo de evolução da Luna, companheira do Brendo.
 - [x] Nível 8: tudo que faltava — dados ao vivo com fonte, ler arquivo/foto/PDF, câmera/QR/gravador/editor, gráficos, código isolado, sincronização criptografada, enviar de verdade por Telegram/Discord/webhook com aprovação, aparelho avançado e notificações.
 - [x] Nível 9: botão final oficial — Facebook Página, Instagram, Threads, WhatsApp Cloud, Gmail/Agenda Google, Slack, Mastodon, Bluesky, X, LinkedIn, Pinterest, Mercado Pago e Pix copia e cola, com aprovação exata por ação e tokens só no aparelho. Sem conector oficial, Luna deixa preenchido; pagamento em banco é confirmado pela pessoa no banco.
 - [x] Nível 10: destravar cérebro e site — comando de abrir site (ex.: “entre no Facebook para mim dar uma olhada”) roda local e nunca depende do cérebro; Pollinations grátis espera a vaga de ~45s e refaz sozinha (100/dia por rede), com reservas IA do próprio Chrome, Puter automático e Wikipédia com fonte. Sem fingir: teto do dia continua existindo no serviço grátis.
+- [x] Nível 11: acesso máximo — todas as habilidades e soma de cérebros (local WebLLM opcional sem cota de nuvem, IA do Chrome, chaves gratuitas próprias só no aparelho, LLM7/Pollinations sem conta, Puter e Wikipédia), com fila, cache, cooldown por provedor e espera automática de vaga. Serviço grátis de nuvem continua tendo cota própria; nada de fingir infinito.
