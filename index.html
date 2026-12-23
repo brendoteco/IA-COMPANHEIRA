@@ -166,7 +166,7 @@ textarea.campo-repo{min-height:92px;resize:vertical;font-family:inherit}
   <button class="btn-largo" id="btnFinalGuia">🧭 Como conectar cada canal</button>
   <button class="btn-largo perigo" id="btnFinalApagar">🗑️ Apagar botão final deste aparelho</button>
   <p id="botaoFinalStatus"></p></div>
-  <div class="cartao"><h3>🧠 Cérebro de nuvem grátis e seguro</h3><p>Agora eu penso de verdade na nuvem, <b>sem chave nenhuma no código</b>: uso o serviço gratuito <b>Pollinations</b> (sem conta) para conversa aberta e perguntas que minhas regras locais não sabem. Comandos e habilidades continuam instantâneos neste aparelho. Só mando a conversa recente e um resumo do que você me ensinou — <b>nunca senha, código ou chave</b> (eu limpo esses padrões antes). O grátis tem limite por dia; se acabar, eu aviso e continuo no modo local. Quer reserva? Toque abaixo para conectar o <b>Puter</b> grátis (login uma vez, na tela oficial dele).</p><button class="btn-largo destaque" id="btnCerebroTestar">🧠 Testar meu cérebro de nuvem</button><button class="btn-largo" id="btnCerebroReserva">☁️ Conectar cérebro reserva grátis (Puter)</button><p id="cerebroStatus"></p></div>
+  <div class="cartao"><h3>🧠 Cérebro de nuvem grátis e seguro</h3><p>Agora eu penso de verdade na nuvem, <b>sem chave nenhuma no código</b>: uso o serviço gratuito <b>Pollinations</b> (sem conta) para conversa aberta e perguntas que minhas regras locais não sabem. Comandos e habilidades continuam instantâneos neste aparelho. Só mando a conversa recente e um resumo do que você me ensinou — <b>nunca senha, código ou chave</b> (eu limpo esses padrões antes). O grátis libera 1 resposta a cada ~45s e 100/dia por rede: eu espero a vaga sozinha em vez de desistir, e ainda tento a IA do próprio Chrome, a reserva <b>Puter</b> e a Wikipédia. Comando de abrir site/conta/lembrete nunca depende do cérebro.</p><button class="btn-largo destaque" id="btnCerebroTestar">🧠 Testar meu cérebro de nuvem</button><button class="btn-largo" id="btnCerebroReserva">☁️ Conectar cérebro reserva grátis (Puter)</button><p id="cerebroStatus"></p></div>
   <div class="cartao"><h3>🌐 Abrir qualquer site que você pedir</h3><p>Fala ou escreve o nome ou endereço: <b>“abre o YouTube”</b>, <b>“entra na Shopee”</b>, <b>“abre brendoteco.github.io/Selo10”</b> ou <b>“pesquisa pizza no Mercado Livre”</b>. Eu abro em nova aba. Se já estiver logado neste celular, entra direto; se pedir login, você digita lá no site oficial — <b>nunca me passe senha nem código</b>.</p><input id="sitePedido" placeholder="Nome ou endereço do site… ex.: YouTube, Shopee, exemplo.com.br"><button class="btn-largo destaque" id="btnAbrirSitePedido">🌐 Abrir esse site</button><button class="btn-largo" id="btnGoogleHabilidades">🔎 Abrir o Google</button><button class="btn-largo" id="btnFacebookHabilidades">📘 Abrir o Facebook</button><button class="btn-largo" id="btnYoutubeHabilidades">▶️ Abrir o YouTube</button><button class="btn-largo" id="btnWhatsappHabilidades">💬 Abrir o WhatsApp Web</button></div>
   <div class="cartao"><h3>✨ Pacote de evoluções tipo Muse</h3><p>Planejamento, metas, projetos, pesquisa guiada, resumos, escrita, anúncios, finanças, compras, hábitos, estudos, código, reuniões, viagens, conteúdo, decisões e resumo do dia. Tudo funciona neste aparelho; pesquisa abre fontes para conferir, sem inventar.</p><button class="btn-largo destaque" id="btnInstalarPacoteMuse">✨ Instalar todas as evoluções</button></div>
   <div class="cartao"><h3>🚀 Tudo que faltava — agora dentro da Luna</h3><p><b>Dados ao vivo</b> (clima, câmbio, CEP, feriados, Wikipédia, tradução, rota), <b>ler arquivo/foto/PDF</b>, <b>câmera e QR</b>, <b>gravar áudio</b>, <b>gráficos</b>, <b>rodar código com segurança</b>, <b>sincronizar entre celulares com criptografia</b> e <b>enviar de verdade</b> por Telegram/Discord/webhook depois do seu “aprovo”. Segredos ficam só neste aparelho, fora do backup.</p>
@@ -320,7 +320,7 @@ textarea.campo-repo{min-height:92px;resize:vertical;font-family:inherit}
 
 <script>
 "use strict";
-var VERSAO = "2026-12-23-luna-botao-final-oficial";
+var VERSAO = "2026-12-23-luna-destrava-cerebro-facebook";
 var CHAVE = "lunaCompanheiraBrendo_v1";
 
 function estadoPadrao(){
@@ -951,6 +951,7 @@ function textoAcordoEvolucao(){
   "• Nível 3 — novas habilidades dos seus pedidos, uma por vez, testadas.\n"+
   "• Nível 4 — sincronizar com segurança entre seus aparelhos, se você pedir e aprovar.\n"+
   "• Nível 5 — cérebro de IA de nuvem grátis e sem chave no código (Pollinations; reserva Puter opcional), nunca chave roubável numa página pública. ✅ ligado\n"+
+  "• Nível 10 — destravar cérebro e site: comando de site nunca vai pra nuvem; cérebro espera a vaga grátis e tenta IA do Chrome/Puter/Wikipédia. ✅ ligado\n"+
   "• Nível 6 — imagem de IA grátis sem chave, vídeo pelo Puter com aprovação e contas/ações preparadas para o Brendo aprovar. ✅ ligado\n"+
   "• Nível 7 — modo agente com plano, fila, permissões e histórico. ✅ ligado\n"+
   "• Nível 8 — dados ao vivo, arquivos/foto/PDF, câmera/QR, sync criptografado e conectores que enviam. ✅ ligado\n"+
@@ -990,7 +991,8 @@ function conteudoAcordoEvolucao(){
   "- [x] Nível 6: imagem de IA grátis sem chave; vídeo pelo Puter com aprovação; contas/ações preparadas e aprovadas pelo Brendo, sem senha na Luna.\n"+
   "- [x] Nível 7: modo agente nas contas, plano numerado, aprovação por ação, fila, permissões revogáveis e histórico.\n"+
   "- [x] Nível 8: dados ao vivo, ler arquivo/foto/PDF, câmera/QR/gravador, gráficos, código isolado, sincronização criptografada, conectores e aparelho avançado.\n"+
-  "- [x] Nível 9: botão final oficial — APIs oficiais conectadas executam enviar/postar/criar cobrança depois da aprovação exata do Brendo; tokens só no aparelho, fora de backup/sync; sem conector, destino preenchido; pagamento em banco é confirmado pela pessoa no banco.\n\n"+
+  "- [x] Nível 9: botão final oficial — APIs oficiais conectadas executam enviar/postar/criar cobrança depois da aprovação exata do Brendo; tokens só no aparelho, fora de backup/sync; sem conector, destino preenchido; pagamento em banco é confirmado pela pessoa no banco.\n"+
+  "- [x] Nível 10: destravar — “entre no Facebook” abre local sem depender do cérebro; Pollinations espera a vaga de ~45s e refaz; reservas IA do Chrome, Puter automático e Wikipédia com fonte.\n\n"+
   "Registrado pela Luna em "+new Date().toLocaleString("pt-BR")+".\n";
 }
 function criarPropostaAcordo(){
@@ -1649,9 +1651,9 @@ function destinosSite(bruto,t){
 function querAbrirSite(bruto,t){
   if(/^(meus sites|sites salvos|ultimo site|último site)/.test(t)) return true;
   if(/(guarda|salva|aprende que).*(site).*(https?:\/\/|www\.|[a-z0-9-]+\.[a-z]{2,})/.test(t)) return true;
-  if(enderecosDigitados(bruto).length && /(abre|abrir|entra|entrar|acessa|acessar|vai|leva|coloca|quero|site|link)/.test(t)) return true;
+  if(enderecosDigitados(bruto).length && /(abre|abra|abrir|entra|entre|entrar|acessa|acesse|acessar|vai|leva|coloca|quero|site|link|olhada|ver|mostra)/.test(t)) return true;
   var conhecidos=sitesConhecidosPedidos(t);
-  if(conhecidos.length && (/(abre|abrir|entra|entrar|acessa|acessar|vai|ir|leva|coloca|pesquisa|pesquisar|procura|procurar|busca|buscar|quero|consegue|site)/.test(t) || conhecidos.some(function(a){return t.replace(/[.!?]/g,"").trim()===norm(a.site.nome) || a.site.apelidos.some(function(ap){return t.replace(/[.!?]/g,"").trim()===norm(ap);});}))) return true;
+  if(conhecidos.length && (/(abre|abra|abrir|entra|entre|entrar|acessa|acesse|acessar|vai|ir|leva|coloca|pesquisa|pesquisar|procura|procurar|busca|buscar|quero|consegue|site|olhada|dar uma olhada|ver o|ver a|ver no|ver na|mostra|mostrar|abre ai|entra ai)/.test(t) || conhecidos.some(function(a){return t.replace(/[.!?]/g,"").trim()===norm(a.site.nome) || a.site.apelidos.some(function(ap){return t.replace(/[.!?]/g,"").trim()===norm(ap);});}))) return true;
   if(/(pesquisa|pesquisar|procura|procurar|busca|buscar)/.test(t) && !/(pesquisa sobre|pesquisar sobre|como|o que|por que|porque)/.test(t)) return true;
   return !!alvoSiteDesconhecido(bruto,t);
 }
@@ -1714,7 +1716,7 @@ var CAPACIDADES_MUSE=[
  ["Código e melhorar o próprio repositório","🟡 proponho em branch/PR; você aprova; nunca main sozinha"],
  ["Voz ouvir e falar","✅ neste aparelho, com permissão do microfone"],
  ["Caixa, estoque, precificação, notas, QR, links, datas, juros, desenho e música","✅ já faço aqui"],
- ["Cérebro de IA de nuvem grátis, sem chave no código","✅ Pollinations sem conta (limite diário grátis) + reserva Puter opcional"],
+ ["Cérebro de IA de nuvem grátis, sem chave no código","✅ IA do Chrome se tiver + Pollinations esperando a vaga de 45s + Puter/Wikipédia de reserva"],
  ["Imagem realista de IA","✅ Pollinations grátis sem conta/chave (limite da rede; baixar na conversa)"],
  ["Vídeo de IA","🟡 Puter na sua conta, depois do seu “aprovo” (pode usar créditos; login oficial)"],
  ["Acessar e-mail/calendário/contas","🟡 abro o site oficial; login é seu, nunca me passe senha/código"],
@@ -1836,20 +1838,68 @@ function textoRespostaIA(dados){
   }catch(e){}
   return "";
 }
-function pensarPollinations(msgs){
-  return fetchComTimeout("https://text.pollinations.ai/openai",{
-    method:"POST",headers:{"Content-Type":"application/json"},
-    body:JSON.stringify({model:"openai-fast",messages:msgs})
-  },45000).then(function(r){
+var ultimaChamadaPollinations=0;
+function esperaMs(ms){ return new Promise(function(res){ setTimeout(res,Math.max(0,ms||0)); }); }
+function segundosRetryAfter(r,txt){
+  try{ var h=r&&r.headers&&r.headers.get?r.headers.get("Retry-After"):null; var n=parseInt(h,10); if(n>0) return n; }catch(e){}
+  var m=String(txt||"").match(/retry[^0-9]*(\d+)\s*(s|sec|second)/i); return m?parseInt(m[1],10):0;
+}
+function pensarPollinations(msgs,tentativa){
+  // Grátis anônimo: 1 pedido por vez, vaga a cada ~45s por rede, 100/dia.
+  // Em vez de bater no limite e desistir, ela espera a vaga e tenta de novo sozinha.
+  var agora=Date.now(), faltam=45000-(agora-ultimaChamadaPollinations);
+  var espera=(ultimaChamadaPollinations&&faltam>0&&faltam<=45000)?faltam:0;
+  // vaga longe: não trava a conversa esperando — cai pras reservas e só espera se for curtinho
+  if(espera>20000&&!tentativa){ var eVaga=new Error("pollinations vaga"); eVaga.limite=true; eVaga.retrySegundos=Math.ceil(espera/1000); return Promise.reject(eVaga); }
+  return esperaMs(espera).then(function(){
+    ultimaChamadaPollinations=Date.now();
+    return fetchComTimeout("https://text.pollinations.ai/openai",{
+      method:"POST",headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({model:"openai-fast",messages:msgs})
+    },45000);
+  }).then(function(r){
     return r.text().then(function(txt){
       var dados=null; try{dados=JSON.parse(txt);}catch(e){}
       var resposta=textoRespostaIA(dados);
       if(r.ok&&resposta) return resposta;
+      var retry=segundosRetryAfter(r,txt);
       var erro=new Error("pollinations "+r.status); erro.status=r.status;
       erro.limite=(r.status===402||r.status===429||/limit/i.test(txt));
+      erro.retrySegundos=retry;
+      // vaga de 45s (não é o teto do dia): espera o tempo dito e refaz 1 vez
+      if(erro.limite&&retry>0&&retry<=20&&!tentativa){
+        return esperaMs((retry+1)*1000).then(function(){ ultimaChamadaPollinations=0; return pensarPollinations(msgs,1); });
+      }
       throw erro;
     });
   });
+}
+function pensarChromeLocal(msgs){
+  // IA dentro do próprio Chrome (Gemini Nano), quando o aparelho tem: sem rede, sem limite.
+  var LM=(typeof window!=="undefined"&&(window.LanguageModel||(window.ai&&window.ai.languageModel)))||null;
+  if(!LM||!LM.create) return Promise.reject(new Error("sem ia do chrome"));
+  var pergunta=msgs.filter(function(m){return m.role!=="system";}).map(function(m){return (m.role==="user"?"Brendo: ":"Luna: ")+m.content;}).join("\n");
+  var sistema=(msgs[0]&&msgs[0].content)||"Você é a Luna, companheira do Brendo.";
+  var criar=LM.availability?LM.availability().then(function(a){ if(a==="unavailable") throw new Error("ia do chrome indisponivel"); return LM.create({initialPrompts:[{role:"system",content:sistema}]}); }):LM.create({initialPrompts:[{role:"system",content:sistema}]});
+  return criar.then(function(sessao){
+    return sessao.prompt(pergunta).then(function(txt){ try{sessao.destroy&&sessao.destroy();}catch(e){} txt=String(txt||"").trim(); if(!txt) throw new Error("chrome vazio"); return txt; });
+  });
+}
+function pensarWikipedia(pergunta){
+  // Reserva factual grátis: só responde se achar verbete; mostra a fonte, não inventa.
+  var q=String(pergunta||"").replace(/^(o que (é|eh|e)|quem (é|eh|e|foi)|me explica|explica|por que|porque)\s+/i,"").replace(/[?]+$/,"").trim();
+  if(q.length<3) return Promise.reject(new Error("sem termo"));
+  return fetchComTimeout("https://pt.wikipedia.org/w/api.php?action=query&list=search&srsearch="+encodeURIComponent(q)+"&format=json&origin=*",{},15000)
+   .then(function(r){return r.json();})
+   .then(function(d){
+     var titulo=d&&d.query&&d.query.search&&d.query.search[0]&&d.query.search[0].title;
+     if(!titulo) throw new Error("sem verbete");
+     return fetchComTimeout("https://pt.wikipedia.org/api/rest_v1/page/summary/"+encodeURIComponent(titulo),{},15000).then(function(r){return r.json();});
+   }).then(function(d){
+     if(!d||!d.extract) throw new Error("sem resumo");
+     var link=(d.content_urls&&d.content_urls.desktop&&d.content_urls.desktop.page)||("https://pt.wikipedia.org/wiki/"+encodeURIComponent(d.title||q));
+     return "📚 Pelo que achei na Wikipédia sobre “"+(d.title||q)+"”: "+d.extract+"\nFonte: "+link;
+   });
 }
 var puterCarregando=null;
 function carregarPuter(){
@@ -1859,12 +1909,13 @@ function carregarPuter(){
     var sc=document.createElement("script"); sc.src="https://js.puter.com/v2/"; sc.async=true;
     sc.onload=function(){ if(window.puter&&window.puter.ai) resolve(window.puter); else reject(new Error("puter nao abriu")); };
     sc.onerror=function(){ puterCarregando=null; reject(new Error("puter nao carregou")); };
+    setTimeout(function(){ puterCarregando=null; reject(new Error("puter demorou")); },6000);
     document.head.appendChild(sc);
   });
   return puterCarregando;
 }
 function pensarPuter(msgs){
-  if(!S.cerebroNuvem.puterOk) return Promise.reject(new Error("reserva nao conectada"));
+  // Tenta a reserva mesmo sem conectar antes: se precisar, o Puter abre o login oficial dele.
   return carregarPuter().then(function(puter){
     return puter.ai.chat(msgs,{model:"gpt-4o-mini"});
   }).then(function(resp){
@@ -1877,6 +1928,7 @@ function pensarPuter(msgs){
     }
     if(!txt&&resp) txt=String(resp);
     txt=txt.trim(); if(!txt) throw new Error("puter vazio");
+    S.cerebroNuvem.puterOk=true; salvar();
     return txt;
   });
 }
@@ -1891,14 +1943,16 @@ function pensarNuvem(pergunta){
   if(typeof navigator!=="undefined"&&navigator.onLine===false) return Promise.reject(new Error("offline"));
   if(!temHabilidade("cerebronuvem")) instalarHabilidade("cerebronuvem");
   var msgs=mensagensNuvem(pergunta);
-  return pensarPollinations(msgs).then(function(txt){
-    S.cerebroNuvem.provedor="Pollinations grátis"; S.cerebroNuvem.ultimaOk=Date.now(); S.cerebroNuvem.respostas=(S.cerebroNuvem.respostas||0)+1; salvar(); statusCerebroHtml();
-    return txt;
-  }).catch(function(erroPollinations){
-    return pensarPuter(msgs).then(function(txt){
-      S.cerebroNuvem.provedor="Puter reserva"; S.cerebroNuvem.ultimaOk=Date.now(); S.cerebroNuvem.respostas=(S.cerebroNuvem.respostas||0)+1; salvar(); statusCerebroHtml();
-      return txt;
-    }).catch(function(){ throw erroPollinations; });
+  var chaveCache=norm(pergunta).slice(0,160);
+  if(S.cerebroNuvem.cache&&S.cerebroNuvem.cache.chave===chaveCache&&Date.now()-S.cerebroNuvem.cache.quando<600000) return Promise.resolve(S.cerebroNuvem.cache.resposta);
+  function guardou(provedor){ return function(txt){ S.cerebroNuvem.provedor=provedor; S.cerebroNuvem.ultimaOk=Date.now(); S.cerebroNuvem.respostas=(S.cerebroNuvem.respostas||0)+1; S.cerebroNuvem.cache={chave:chaveCache,resposta:txt,quando:Date.now()}; salvar(); statusCerebroHtml(); return txt; }; }
+  // 1) IA do próprio Chrome (sem limite) 2) Pollinations esperando a vaga 3) Puter 4) Wikipédia
+  return pensarChromeLocal(msgs).then(guardou("IA do Chrome neste aparelho"))
+  .catch(function(){ return pensarPollinations(msgs).then(guardou("Pollinations grátis")); })
+  .catch(function(erroPollinations){
+    return pensarPuter(msgs).then(guardou("Puter reserva"))
+    .catch(function(){ return pensarWikipedia(pergunta).then(guardou("Wikipédia (reserva)")); })
+    .catch(function(){ throw erroPollinations; });
   });
 }
 function elaPensaNuvem(pergunta,fallback){
@@ -1912,7 +1966,7 @@ function elaPensaNuvem(pergunta,fallback){
   }).catch(function(erro){
     pensandoNuvem=false; dig.remove(); avatar.classList.remove("falando");
     var aviso=erro&&erro.limite?
-      "\n\n🧠 Meu cérebro grátis bateu no limite de hoje da rede. Ele volta sozinho (reseta à meia-noite UTC) — ou conecta o cérebro reserva grátis na aba 🧩 Habilidades. Enquanto isso sigo no modo local, sem te deixar na mão.":
+      "\n\n🧠 Meu cérebro grátis bateu no teto de hoje desta rede (100 respostas/dia, reseta à meia-noite UTC)"+(erro.retrySegundos?" — próxima vaga em ~"+erro.retrySegundos+"s":"")+". Tentei a IA do Chrome, a reserva Puter e a Wikipédia também. Comando tipo “entre no Facebook”, conta, lembrete e abrir site NÃO dependem disso e seguem funcionando aqui no aparelho.":
       "\n\n🧠 Não consegui falar com meu cérebro de nuvem agora (internet/serviço). Segui no modo local pra não te deixar sem resposta.";
     elaFala((fallback||"Tô aqui com você 💜")+aviso,true);
   });
@@ -2149,7 +2203,7 @@ function habContasSeguras(bruto,t){
    return "🧬 GitHub seguro é na aba 🧬 Repo: chave feita só para brendoteco/IA-COMPANHEIRA, guardada só neste aparelho, branch + Pull Request e você aprova. Nunca senha da conta no código.";
  }
  var servico=urlContaServico(t,"");
- if(/(conecta|conectar|login|entra|entrar|abre|abrir).*(google|facebook|instagram|tiktok|youtube|whatsapp|gmail|shopee|mercado livre|amazon)/.test(t)){
+ if(/(conecta|conectar|login|entra|entre|entrar|abre|abra|abrir|acesse|acessa).*(google|facebook|instagram|tiktok|youtube|whatsapp|gmail|shopee|mercado livre|amazon)/.test(t)){
    var abriu=false; try{var j=window.open(servico.url,"_blank","noopener,noreferrer");abriu=!!j;if(j)try{j.opener=null;}catch(e){}}catch(e){}
    return "🔐 "+(abriu?"Abri ":"Toque para abrir ")+servico.nome+" no site oficial: "+servico.url+"\nSe já estiver logado neste celular, entra direto. Se pedir login, digita lá — nunca me passe senha nem código.";
  }
@@ -3445,6 +3499,7 @@ function detectarHabilidade(bruto,t){
   if(/notificacao|notificacoes/.test(t)) return "notificacoes";
   if(/(cria|criar|gera|gerar|faz|fazer|quero|aprovo gerar).*(video|clipe|animacao)/.test(t)) return "videoia";
   if(/(cria|criar|gera|gerar|faz|fazer|quero).*(imagem|foto|arte)/.test(t)&&!/prompt/.test(t)) return "imagemia";
+  if(/(^|\b)(entre|entra|abra|abre|acesse|acessa|me leva|quero ver|quero olhar|dar uma olhada|da uma olhada)\b/.test(t)&&querAbrirSite(bruto,t)) return "abrirsites";
   if(/modo agente|agente nas contas|faz pra mim|executa pra mim/.test(t)) return "agentecontas";
   if(/contas seguras|minhas contas|conecta.*(puter|conta)|prepara.*(postagem|mensagem|email|compra|pagamento|reserva)/.test(t)) return "contasseguras";
   if(/cerebro|inteligencia artificial|pergunta pra nuvem|pensa com ia|responde com ia/.test(t)) return "cerebronuvem";

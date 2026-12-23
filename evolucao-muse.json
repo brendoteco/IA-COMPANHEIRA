@@ -1,6 +1,6 @@
 {
-  "versao": "2026-12-23-botao-final-oficial-1",
-  "versaoApp": "2026-12-23-luna-botao-final-oficial",
+  "versao": "2026-12-23-destrava-cerebro-facebook-1",
+  "versaoApp": "2026-12-23-luna-destrava-cerebro-facebook",
   "habilidades": [
     "calculadora",
     "lembretes",
@@ -105,8 +105,8 @@
       "estado": "branch-pr-aprovacao"
     },
     {
-      "nome": "cerebro nuvem gratis sem chave (Pollinations, reserva Puter opcional)",
-      "estado": "nuvem-gratis-limite-diario"
+      "nome": "cerebro nuvem gratis sem chave: IA do Chrome se tiver, Pollinations esperando vaga 45s, Puter automatico, Wikipedia reserva; comando de site nunca vai pra nuvem",
+      "estado": "nuvem-gratis-com-reservas"
     },
     {
       "nome": "imagem realista de IA",
