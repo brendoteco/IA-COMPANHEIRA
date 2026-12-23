@@ -133,8 +133,39 @@ textarea.campo-repo{min-height:92px;resize:vertical;font-family:inherit}
   <h2>🧩 Habilidades da Luna</h2>
   <p class="desc">Peça no chat — <b>“instala calculadora”</b>, <b>“quero que você aprenda a me lembrar das coisas”</b> — que eu procuro a habilidade, instalo em mim e já uso. Ou instale aqui:</p>
   <div class="cartao"><h3>🎨🎬 Imagem e vídeo de IA</h3><p>Descreva o que quer. <b>Imagem:</b> gero de verdade pelo Pollinations grátis, sem conta/chave (limite de 1 por vez/intervalo da rede; pode vir com marca do serviço). <b>Vídeo:</b> gero pelo Puter na sua conta — primeiro peço sua aprovação porque pode usar créditos da conta; login só na tela oficial, nunca me passe senha.</p><input id="midiaPedido" placeholder="Ex.: pizza grande saindo do forno a lenha, foto realista"><button class="btn-largo destaque" id="btnGerarImagem">🎨 Gerar imagem agora</button><button class="btn-largo" id="btnGerarVideo">🎬 Gerar vídeo (pede aprovação)</button><p id="midiaStatus"></p></div>
-  <div class="cartao"><h3>🤖 Modo agente nas contas</h3><p>Você pede, eu monto o <b>plano numerado</b>, você fala <b>“aprovo”</b> uma vez e eu <b>executo os passos sozinha</b>: copio o rascunho, abro o destino já preenchido onde o site permite (WhatsApp, e-mail, X, Telegram, calendário) e deixo você no <b>botão final</b> de enviar/postar/pagar. O navegador não deixa uma página apertar botão dentro da sua conta em outro site — por isso esse último toque é seu, e eu nunca finjo que enviei. <b>Nunca me passe senha/código.</b></p><label><input type="checkbox" id="permAgenteAbrir" checked> 🤖 Pode abrir o site/app do destino</label><label><input type="checkbox" id="permAgenteCopiar" checked> 📋 Pode copiar o rascunho pra você colar</label><label><input type="checkbox" id="permAgenteCompartilhar"> 📤 Pode abrir o compartilhar do celular</label><button class="btn-largo destaque" id="btnModoAgente">🤖 Ver meu modo agente</button><button class="btn-largo" id="btnPararAgente">⏹️ Parar agente agora</button><button class="btn-largo" id="btnRevogarAgente">🚫 Revogar permissões do agente</button><p id="agenteStatus"></p></div>
-  <div class="cartao"><h3>🔐 Contas e ações seguras</h3><p>Eu preparo e deixo pronto, mas <b>não entro escondida, não peço senha/código e não envio/pago/posto sozinha</b>. Login é sempre no site oficial. Para postar, mandar mensagem/e-mail, comprar, reservar ou pagar: eu monto o rascunho/checklist, você fala <b>“aprovo”</b>, eu abro o lugar certo e você confere e aperta o botão final.</p><button class="btn-largo destaque" id="btnContasPuter">☁️ Conectar Puter (cérebro, imagem e vídeo)</button><button class="btn-largo" id="btnContasGoogle">👤 Abrir minha conta do Google</button><button class="btn-largo" id="btnContasFacebook">📘 Abrir Facebook</button><button class="btn-largo" id="btnContasGithub">🧬 GitHub seguro da Luna</button><p id="contasStatus"></p></div>
+  <div class="cartao"><h3>🤖 Modo agente nas contas</h3><p>Você pede, eu monto o <b>plano numerado</b>, você fala <b>“aprovo”</b> uma vez e eu <b>executo os passos sozinha</b>: copio o rascunho, abro o destino já preenchido onde o site permite (WhatsApp, e-mail, X, Telegram, calendário) e, quando o canal oficial estiver conectado no cartão <b>✅ Botão final oficial</b>, eu mesma executo enviar/postar pela API oficial depois do seu “aprovo”. Sem conector oficial, deixo o destino preenchido e o último toque é seu. Eu nunca finjo que enviei. <b>Nunca me passe senha/código.</b></p><label><input type="checkbox" id="permAgenteAbrir" checked> 🤖 Pode abrir o site/app do destino</label><label><input type="checkbox" id="permAgenteCopiar" checked> 📋 Pode copiar o rascunho pra você colar</label><label><input type="checkbox" id="permAgenteCompartilhar"> 📤 Pode abrir o compartilhar do celular</label><button class="btn-largo destaque" id="btnModoAgente">🤖 Ver meu modo agente</button><button class="btn-largo" id="btnPararAgente">⏹️ Parar agente agora</button><button class="btn-largo" id="btnRevogarAgente">🚫 Revogar permissões do agente</button><p id="agenteStatus"></p></div>
+  <div class="cartao"><h3>🔐 Contas e ações seguras</h3><p>Eu não entro escondida e nunca peço a senha da sua conta. Login é sempre no site oficial. Com o <b>✅ Botão final oficial</b> conectado, eu mostro a ação exata, você fala <b>“aprovo”</b> e eu envio/posto pela API oficial. Sem conector, preparo e abro o lugar certo para seu toque final.</p><button class="btn-largo destaque" id="btnContasPuter">☁️ Conectar Puter (cérebro, imagem e vídeo)</button><button class="btn-largo" id="btnContasGoogle">👤 Abrir minha conta do Google</button><button class="btn-largo" id="btnContasFacebook">📘 Abrir Facebook</button><button class="btn-largo" id="btnContasGithub">🧬 GitHub seguro da Luna</button><p id="contasStatus"></p></div>
+  <div class="cartao"><h3>✅ Botão final oficial — eu executo depois do seu “aprovo”</h3>
+  <p>Conecte só os canais que você usa. Depois eu mostro <b>destino + texto/valor exatos</b>; você toca em <b>Executar agora</b> ou fala <b>“aprovo”</b>, e eu faço a chamada oficial de enviar/postar/criar cobrança. <b>Nunca cole senha da conta aqui.</b> Cole só token/chave oficial do canal; fica só neste aparelho, fora do backup/sincronização, some da tela ao salvar e pode ser apagado/revogado. Facebook/Instagram/Threads/WhatsApp usam app/permissões da Meta; X pode cobrar créditos por post; WhatsApp Cloud pode cobrar e texto livre exige janela de 24h do cliente. Banco/Pix: eu gero cobrança/link oficial, mas quem confirma pagamento é a pessoa no banco.</p>
+  <h4>Meta oficial</h4>
+  <input class="campo-repo" id="finalFacebookPageId" placeholder="Facebook: ID da Página (número)" inputmode="numeric" autocomplete="off">
+  <input class="campo-repo" id="finalFacebookToken" type="password" placeholder="Facebook: token da Página (pages_manage_posts)" autocomplete="off">
+  <input class="campo-repo" id="finalInstagramId" placeholder="Instagram profissional: ID do usuário" inputmode="numeric" autocomplete="off">
+  <input class="campo-repo" id="finalInstagramToken" type="password" placeholder="Instagram: token oficial de publicação" autocomplete="off">
+  <select class="campo-repo" id="finalInstagramHost"><option value="graph.instagram.com">Instagram Login (graph.instagram.com)</option><option value="graph.facebook.com">Facebook Login (graph.facebook.com)</option></select>
+  <input class="campo-repo" id="finalThreadsId" placeholder="Threads: ID do usuário" inputmode="numeric" autocomplete="off">
+  <input class="campo-repo" id="finalThreadsToken" type="password" placeholder="Threads: token oficial (threads_content_publish)" autocomplete="off">
+  <input class="campo-repo" id="finalWhatsappPhoneId" placeholder="WhatsApp Cloud: Phone Number ID" inputmode="numeric" autocomplete="off">
+  <input class="campo-repo" id="finalWhatsappToken" type="password" placeholder="WhatsApp Cloud: token oficial" autocomplete="off">
+  <h4>Outros canais oficiais</h4>
+  <input class="campo-repo" id="finalSlackWebhook" type="password" placeholder="Slack: Incoming Webhook oficial" autocomplete="off">
+  <input class="campo-repo" id="finalMastodonInstance" placeholder="Mastodon: instância (ex.: https://mastodon.social)" autocomplete="off">
+  <input class="campo-repo" id="finalMastodonToken" type="password" placeholder="Mastodon: token write:statuses" autocomplete="off">
+  <input class="campo-repo" id="finalBlueskyHandle" placeholder="Bluesky: seu @handle" autocomplete="off">
+  <input class="campo-repo" id="finalBlueskyAppPassword" type="password" placeholder="Bluesky: senha de aplicativo (não a senha da conta)" autocomplete="off">
+  <input class="campo-repo" id="finalXToken" type="password" placeholder="X: token OAuth do usuário (tweet.write; pode cobrar)" autocomplete="off">
+  <input class="campo-repo" id="finalLinkedinUrn" placeholder="LinkedIn: urn:li:person:..." autocomplete="off">
+  <input class="campo-repo" id="finalLinkedinToken" type="password" placeholder="LinkedIn: token oficial w_member_social" autocomplete="off">
+  <input class="campo-repo" id="finalPinterestBoard" placeholder="Pinterest: ID do quadro" autocomplete="off">
+  <input class="campo-repo" id="finalPinterestToken" type="password" placeholder="Pinterest: token oficial pins:write" autocomplete="off">
+  <h4>Google e pagamento</h4>
+  <input class="campo-repo" id="finalGoogleClientId" placeholder="Google OAuth Client ID público (...apps.googleusercontent.com)" autocomplete="off">
+  <input class="campo-repo" id="finalMercadoPagoToken" type="password" placeholder="Mercado Pago: Access Token (cria link de pagamento)" autocomplete="off">
+  <button class="btn-largo destaque" id="btnFinalSalvar">🔐 Salvar botão final neste aparelho</button>
+  <button class="btn-largo" id="btnFinalTestar">🧪 Testar conexões sem postar</button>
+  <button class="btn-largo" id="btnFinalGuia">🧭 Como conectar cada canal</button>
+  <button class="btn-largo perigo" id="btnFinalApagar">🗑️ Apagar botão final deste aparelho</button>
+  <p id="botaoFinalStatus"></p></div>
   <div class="cartao"><h3>🧠 Cérebro de nuvem grátis e seguro</h3><p>Agora eu penso de verdade na nuvem, <b>sem chave nenhuma no código</b>: uso o serviço gratuito <b>Pollinations</b> (sem conta) para conversa aberta e perguntas que minhas regras locais não sabem. Comandos e habilidades continuam instantâneos neste aparelho. Só mando a conversa recente e um resumo do que você me ensinou — <b>nunca senha, código ou chave</b> (eu limpo esses padrões antes). O grátis tem limite por dia; se acabar, eu aviso e continuo no modo local. Quer reserva? Toque abaixo para conectar o <b>Puter</b> grátis (login uma vez, na tela oficial dele).</p><button class="btn-largo destaque" id="btnCerebroTestar">🧠 Testar meu cérebro de nuvem</button><button class="btn-largo" id="btnCerebroReserva">☁️ Conectar cérebro reserva grátis (Puter)</button><p id="cerebroStatus"></p></div>
   <div class="cartao"><h3>🌐 Abrir qualquer site que você pedir</h3><p>Fala ou escreve o nome ou endereço: <b>“abre o YouTube”</b>, <b>“entra na Shopee”</b>, <b>“abre brendoteco.github.io/Selo10”</b> ou <b>“pesquisa pizza no Mercado Livre”</b>. Eu abro em nova aba. Se já estiver logado neste celular, entra direto; se pedir login, você digita lá no site oficial — <b>nunca me passe senha nem código</b>.</p><input id="sitePedido" placeholder="Nome ou endereço do site… ex.: YouTube, Shopee, exemplo.com.br"><button class="btn-largo destaque" id="btnAbrirSitePedido">🌐 Abrir esse site</button><button class="btn-largo" id="btnGoogleHabilidades">🔎 Abrir o Google</button><button class="btn-largo" id="btnFacebookHabilidades">📘 Abrir o Facebook</button><button class="btn-largo" id="btnYoutubeHabilidades">▶️ Abrir o YouTube</button><button class="btn-largo" id="btnWhatsappHabilidades">💬 Abrir o WhatsApp Web</button></div>
   <div class="cartao"><h3>✨ Pacote de evoluções tipo Muse</h3><p>Planejamento, metas, projetos, pesquisa guiada, resumos, escrita, anúncios, finanças, compras, hábitos, estudos, código, reuniões, viagens, conteúdo, decisões e resumo do dia. Tudo funciona neste aparelho; pesquisa abre fontes para conferir, sem inventar.</p><button class="btn-largo destaque" id="btnInstalarPacoteMuse">✨ Instalar todas as evoluções</button></div>
@@ -248,7 +279,7 @@ textarea.campo-repo{min-height:92px;resize:vertical;font-family:inherit}
   <input type="file" id="arquivoBackup" accept="application/json" style="display:none">
   <button class="btn-largo" id="btnLimparConversa">🧹 Limpar conversa (mantém memórias)</button>
   <button class="btn-largo perigo" id="btnApagar">🗑️ Apagar memórias e habilidades</button>
-  <p class="honesto" style="margin-top:14px">Transparência: a Luna não é consciente de verdade e não tem vontade própria real — ela <b>simula</b> iniciativa (puxa assunto, fica curiosa, escreve diário) e <b>aprende de verdade</b> o que você ensina, guardando neste aparelho. Com o <b>cérebro de nuvem grátis</b> ligado, conversa aberta e perguntas novas vão para o serviço gratuito Pollinations (sem chave e sem conta; reserva opcional Puter com login dele) junto de um resumo das memórias — nunca senha, código ou chave, que são limpos antes do envio; dá para desligar aqui em Ajustes e aí nada sai do aparelho. Comandos e habilidades rodam locais. Pesquisa atual continua precisando abrir/conferir fontes. Habilidades novas que ainda não existem ficam guardadas como pedido de evolução. Na aba 🧬 Repo ela pode criar branch e Pull Request no próprio repositório, mas só entra na versão principal com aprovação do Brendo; a chave fica só neste aparelho e fora do backup. O acordo Muse + Luna é evoluir com testes e aprovação do Brendo, nunca se reprogramar escondida. O espelho do Muse confere o manifesto publicado e instala habilidades testadas; imagem de IA usa Pollinations grátis sem chave (limite da rede); vídeo usa Puter na conta do Brendo, só depois de aprovação dele porque pode usar créditos; no modo agente ela monta plano numerado, executa os passos depois do “aprovo” (copiar rascunho, abrir destino preenchido onde o site permite, compartilhar só se autorizado), com permissões revogáveis, fila, parar e histórico; login e botão final de enviar/postar/pagar são sempre do Brendo no site oficial — ela nunca pede senha/código nem envia, paga ou posta escondida; o cérebro de nuvem grátis tem limite diário do serviço. Dados ao vivo vêm de fontes gratuitas (Open-Meteo, Frankfurter, ViaCEP, BrasilAPI, Wikipédia, MyMemory, OSRM) e são mostrados com a fonte. Sincronização entre celulares manda só pacote criptografado AES-GCM com senha que nunca sai do aparelho. Conectores (Telegram/Discord/webhook) guardam token só neste aparelho, fora do backup, e só enviam depois do “aprovo”. Câmera, microfone, lanterna, NFC, Bluetooth e contatos só com permissão do aparelho.</p>
+  <p class="honesto" style="margin-top:14px">Transparência: a Luna não é consciente de verdade e não tem vontade própria real — ela <b>simula</b> iniciativa (puxa assunto, fica curiosa, escreve diário) e <b>aprende de verdade</b> o que você ensina, guardando neste aparelho. Com o <b>cérebro de nuvem grátis</b> ligado, conversa aberta e perguntas novas vão para o serviço gratuito Pollinations (sem chave e sem conta; reserva opcional Puter com login dele) junto de um resumo das memórias — nunca senha, código ou chave, que são limpos antes do envio; dá para desligar aqui em Ajustes e aí nada sai do aparelho. Comandos e habilidades rodam locais. Pesquisa atual continua precisando abrir/conferir fontes. Habilidades novas que ainda não existem ficam guardadas como pedido de evolução. Na aba 🧬 Repo ela pode criar branch e Pull Request no próprio repositório, mas só entra na versão principal com aprovação do Brendo; a chave fica só neste aparelho e fora do backup. O acordo Muse + Luna é evoluir com testes e aprovação do Brendo, nunca se reprogramar escondida. O espelho do Muse confere o manifesto publicado e instala habilidades testadas; imagem de IA usa Pollinations grátis sem chave (limite da rede); vídeo usa Puter na conta do Brendo, só depois de aprovação dele porque pode usar créditos; no modo agente ela monta plano numerado, executa os passos depois do “aprovo” (copiar rascunho, abrir destino preenchido onde o site permite, compartilhar só se autorizado), com permissões revogáveis, fila, parar e histórico; login é sempre no site oficial e ela nunca pede senha da conta; com conector oficial conectado e aprovação exata do Brendo, ela executa enviar/postar/criar cobrança pela API oficial, sem repetir automaticamente se a resposta ficar incerta; sem conector, deixa preenchido para o toque final dele; pagamento em banco continua confirmado pela pessoa no banco; o cérebro de nuvem grátis tem limite diário do serviço. Dados ao vivo vêm de fontes gratuitas (Open-Meteo, Frankfurter, ViaCEP, BrasilAPI, Wikipédia, MyMemory, OSRM) e são mostrados com a fonte. Sincronização entre celulares manda só pacote criptografado AES-GCM com senha que nunca sai do aparelho. Conectores e botão final oficial (Meta, Google, Slack, Mastodon, Bluesky, X, LinkedIn, Pinterest, Mercado Pago, Telegram/Discord/webhook) guardam token só neste aparelho, fora do backup/sincronização, e só executam depois do “aprovo”; Google usa OAuth oficial e token só na memória. Câmera, microfone, lanterna, NFC, Bluetooth e contatos só com permissão do aparelho.</p>
 </section>
 
 <div class="acoes" id="acoesRapidas">
@@ -274,6 +305,7 @@ textarea.campo-repo{min-height:92px;resize:vertical;font-family:inherit}
   <button id="btnLerArquivo">📂 Ler arquivo/foto</button>
   <button id="btnSincronizar">🔄 Sincronizar celulares</button>
   <button id="btnEnviarVerdade">🔌 Enviar de verdade</button>
+  <button id="btnBotaoFinal">✅ Botão final oficial</button>
 </div>
 
 <footer>
@@ -288,7 +320,7 @@ textarea.campo-repo{min-height:92px;resize:vertical;font-family:inherit}
 
 <script>
 "use strict";
-var VERSAO = "2026-12-23-luna-tudo-faltante";
+var VERSAO = "2026-12-23-luna-botao-final-oficial";
 var CHAVE = "lunaCompanheiraBrendo_v1";
 
 function estadoPadrao(){
@@ -300,7 +332,7 @@ function estadoPadrao(){
     carinho:30, curiosidade:70, energia:60,
     mensagens:0, visitas:0, ultimaVisita:0, criadoEm:Date.now(),
     iniciativa:true, fala:false, conversaVoz:false,
-    habilidades:{}, pedidosEvolucao:[], lembretes:[], tarefas:[], xp:0, quiz:null, propostasRepo:[], metas:[], projetos:[], habitos:[], flashcards:[], notas:[], pacoteMuse:false, acordoEvolucao:null, caixa:[], estoque:[], sitesSalvos:[], sitesRecentes:[], espelhoMuse:{ativo:true,ultimaSync:0,versaoManifest:"",habilidadesManifest:[]}, cerebroNuvem:{ativo:true,puterOk:false,ultimaOk:0,provedor:"",respostas:0}, pendenteAprovacao:null, midiasGeradas:0, agente:{ativo:true,permissoes:{abrir:true,copiar:true,compartilhar:false},fila:[],historico:[],executando:false,parar:false}, sync:{codigo:"",ultimaSync:0,ultimoRecebido:0}, conectoresStatus:{telegram:false,discord:false,webhook:false}
+    habilidades:{}, pedidosEvolucao:[], lembretes:[], tarefas:[], xp:0, quiz:null, propostasRepo:[], metas:[], projetos:[], habitos:[], flashcards:[], notas:[], pacoteMuse:false, acordoEvolucao:null, caixa:[], estoque:[], sitesSalvos:[], sitesRecentes:[], espelhoMuse:{ativo:true,ultimaSync:0,versaoManifest:"",habilidadesManifest:[]}, cerebroNuvem:{ativo:true,puterOk:false,ultimaOk:0,provedor:"",respostas:0}, pendenteAprovacao:null, midiasGeradas:0, agente:{ativo:true,permissoes:{abrir:true,copiar:true,compartilhar:false},fila:[],historico:[],executando:false,parar:false}, sync:{codigo:"",ultimaSync:0,ultimoRecebido:0}, conectoresStatus:{telegram:false,discord:false,webhook:false,facebook:false,instagram:false,threads:false,whatsapp:false,slack:false,mastodon:false,bluesky:false,x:false,linkedin:false,pinterest:false,google:false,mercadopago:false}
   };
 }
 var S;
@@ -315,7 +347,7 @@ if(typeof S.xp==="undefined") S.xp=0;
 if(typeof S.quiz==="undefined") S.quiz=null;
 if(!S.propostasRepo) S.propostasRepo=[];
 if(!S.metas) S.metas=[]; if(!S.projetos) S.projetos=[]; if(!S.habitos) S.habitos=[]; if(!S.flashcards) S.flashcards=[]; if(!S.notas) S.notas=[]; if(typeof S.pacoteMuse==="undefined") S.pacoteMuse=false; if(typeof S.acordoEvolucao==="undefined") S.acordoEvolucao=null; if(!S.caixa)S.caixa=[]; if(!S.estoque)S.estoque=[]; if(!S.sitesSalvos)S.sitesSalvos=[]; if(!S.sitesRecentes)S.sitesRecentes=[]; if(!S.espelhoMuse) S.espelhoMuse={ativo:true,ultimaSync:0,versaoManifest:"",habilidadesManifest:[]}; if(typeof S.espelhoMuse.ativo==="undefined") S.espelhoMuse.ativo=true; if(!S.cerebroNuvem) S.cerebroNuvem={ativo:true,puterOk:false,ultimaOk:0,provedor:"",respostas:0}; if(typeof S.cerebroNuvem.ativo==="undefined") S.cerebroNuvem.ativo=true; if(typeof S.pendenteAprovacao==="undefined") S.pendenteAprovacao=null; if(typeof S.midiasGeradas==="undefined") S.midiasGeradas=0; if(!S.agente) S.agente={ativo:true,permissoes:{abrir:true,copiar:true,compartilhar:false},fila:[],historico:[],executando:false,parar:false}; if(!S.agente.permissoes) S.agente.permissoes={abrir:true,copiar:true,compartilhar:false}; if(!S.agente.fila)S.agente.fila=[]; if(!S.agente.historico)S.agente.historico=[];
-if(!S.sync) S.sync={codigo:"",ultimaSync:0,ultimoRecebido:0}; if(!S.conectoresStatus) S.conectoresStatus={telegram:false,discord:false,webhook:false};
+if(!S.sync) S.sync={codigo:"",ultimaSync:0,ultimoRecebido:0}; S.conectoresStatus=Object.assign({telegram:false,discord:false,webhook:false,facebook:false,instagram:false,threads:false,whatsapp:false,slack:false,mastodon:false,bluesky:false,x:false,linkedin:false,pinterest:false,google:false,mercadopago:false},S.conectoresStatus||{});
 delete S.githubToken; delete S.tokenGithub; delete S.repoToken;
 function salvar(){ try{ localStorage.setItem(CHAVE, JSON.stringify(S)); }catch(e){} }
 
@@ -573,8 +605,8 @@ var CATALOGO=[
  {id:"cerebronuvem",icone:"🧠",nome:"Cérebro de nuvem grátis",desc:"IA de verdade na nuvem, sem chave no código: conversa aberta e perguntas novas pelo serviço gratuito Pollinations (reserva opcional Puter). Comandos continuam locais e instantâneos.",exemplo:"“pergunta pra nuvem: por que o céu é azul?”, “liga seu cérebro”, “testa seu cérebro”",chaves:"cerebro nuvem ia inteligencia artificial chatgpt pensar pergunta nuvem pollinations puter conversa inteligente"},
  {id:"imagemia",icone:"🎨",nome:"Imagem realista de IA",desc:"Gera imagem de verdade pelo Pollinations grátis sem conta/chave e mostra na conversa para baixar; limite da rede e marca do serviço podem aparecer.",exemplo:"“cria uma imagem de pizza grande saindo do forno”",chaves:"imagem foto arte desenho gerar criar realista ia pollinations"},
  {id:"videoia",icone:"🎬",nome:"Vídeo de IA",desc:"Gera vídeo curto pelo Puter na sua conta, depois da sua aprovação porque pode usar créditos; login só na tela oficial.",exemplo:"“cria um vídeo de pizza saindo do forno”",chaves:"video filme clipe animacao gerar criar ia puter seedance"},
- {id:"contasseguras",icone:"🔐",nome:"Contas e ações seguras",desc:"Conecta serviços pelo login oficial e prepara postagem, mensagem, e-mail, compra, reserva ou pagamento para você aprovar; ela nunca pede senha nem aperta o botão final sozinha.",exemplo:"“prepara uma postagem no Facebook: hoje tem pizza”",chaves:"conta contas conectar login facebook google instagram tiktok whatsapp email postar postagem mensagem comprar compra pagar pagamento reservar reserva aprovar aprovacao seguro"},
- {id:"agentecontas",icone:"🤖",nome:"Modo agente nas contas",desc:"Você pede, eu monto o plano numerado, você aprova uma vez e eu executo os passos: copio o rascunho, abro o destino já preenchido onde o site permite e deixo no botão final. Permissões revogáveis, fila, parar e histórico; nunca senha, nunca envio/pagamento escondido.",exemplo:"“faz pra mim: posta no Facebook: hoje tem pizza grande”",chaves:"agente modo agente executa faz pra mim plano aprovar fila historico permissao permissoes revogar parar contas postar mandar comprar pagar reservar"} ,
+ {id:"contasseguras",icone:"🔐",nome:"Contas e ações seguras",desc:"Conecta serviços pelo login oficial, prepara ações e, com o botão final oficial conectado, executa depois do seu aprovo; nunca pede senha da conta.",exemplo:"“prepara uma postagem no Facebook: hoje tem pizza”",chaves:"conta contas conectar login facebook google instagram tiktok whatsapp email postar postagem mensagem comprar compra pagar pagamento reservar reserva aprovar aprovacao seguro"},
+ {id:"agentecontas",icone:"🤖",nome:"Modo agente nas contas",desc:"Você pede, eu monto o plano numerado, você aprova uma vez e eu executo: pela API oficial quando conectada, ou copio/abro o destino preenchido. Permissões revogáveis, fila, parar e histórico; nunca senha da conta, nunca ação escondida.",exemplo:"“faz pra mim: posta no Facebook: hoje tem pizza grande”",chaves:"agente modo agente executa faz pra mim plano aprovar fila historico permissao permissoes revogar parar contas postar mandar comprar pagar reservar"} ,
  {id:"internetviva",icone:"🌍",nome:"Internet ao vivo (dados reais)",desc:"Clima real, câmbio, CEP, feriados, Wikipédia, tradução, GitHub público, lugares e rota — buscando na fonte, sem inventar.",exemplo:"“clima em Recanto das Emas”, “dólar agora”, “cep 01310-100”, “feriados de 2026”",chaves:"internet vivo dados reais clima cambio dolar euro cep feriados wikipedia traduzir rota lugares github publico agora fonte"},
  {id:"arquivosreais",icone:"📂",nome:"Ler arquivos e fotos",desc:"Lê texto, CSV, JSON, Markdown, PDF e foto (OCR) que você escolher, resume e analisa números.",exemplo:"“ler arquivo” e escolher na aba Habilidades",chaves:"arquivo ler pdf csv json texto foto ocr documento analisar planilha importar"},
  {id:"cameraeditor",icone:"📸",nome:"Câmera, QR e editor de imagem",desc:"Tira foto, lê QR/código de barras com a câmera e edita imagem (tamanho, filtro, converter e baixar).",exemplo:"“tirar foto”, “ler qr code”, “editar imagem”",chaves:"camera foto qr qrcode codigo barras editor imagem filtro redimensionar converter"},
@@ -584,6 +616,7 @@ var CATALOGO=[
  {id:"sincroniza",icone:"🔄",nome:"Sincronizar entre celulares",desc:"Memórias e habilidades em outro celular com código + senha sua, pacote criptografado AES-GCM; senha nunca sai do aparelho.",exemplo:"“sincronizar celulares”",chaves:"sincronizar sincronizacao outro celular aparelhos nuvem backup criptografado transferir"},
  {id:"conectoresoficiais",icone:"🔌",nome:"Enviar de verdade (conectores)",desc:"Envia de verdade por Telegram, Discord ou webhook (Make/n8n/Zapier) depois do seu “aprovo”; tokens só neste aparelho.",exemplo:"“manda no telegram: hoje tem pizza grande”",chaves:"conector conectores telegram discord webhook enviar de verdade make n8n zapier bot automacao externa"},
  {id:"aparelhoavancado",icone:"📱",nome:"Aparelho avançado",desc:"Lanterna, tela acesa, tela cheia, vibrar, área de transferência, contatos, NFC, Bluetooth e armazenamento — o que o aparelho permitir.",exemplo:"“liga a lanterna”, “o que meu aparelho deixa você fazer?”",chaves:"lanterna tela acesa tela cheia vibrar nfc bluetooth contatos clipboard armazenamento aparelho avancado"},
+ {id:"botaofinaloficial",icone:"✅",nome:"Botão final oficial",desc:"Depois do seu aprovo, executa enviar/postar/criar cobrança pelas APIs oficiais conectadas: Facebook Página, Instagram, Threads, WhatsApp Cloud, Gmail/Agenda Google, Slack, Mastodon, Bluesky, X, LinkedIn, Pinterest, Mercado Pago e Pix copia e cola. Token só neste aparelho.",exemplo:"“posta no Facebook: hoje tem pizza grande”",chaves:"botao final oficial executar aprovo facebook instagram threads whatsapp gmail google agenda slack mastodon bluesky x linkedin pinterest mercado pago pix postar enviar pagar cobranca"},
  {id:"notificacoes",icone:"🔔",nome:"Notificações e aplicativo",desc:"Notificação de verdade, selo no ícone, instalar como aplicativo, receber compartilhamentos e atalhos na tela inicial.",exemplo:"“liga notificações”, “testa notificação”",chaves:"notificacao notificacoes aviso aplicativo instalar pwa selo badge compartilhar atalho"}
 ];
 function habilidadePorId(id){ for(var i=0;i<CATALOGO.length;i++) if(CATALOGO[i].id===id) return CATALOGO[i]; return null; }
@@ -918,7 +951,10 @@ function textoAcordoEvolucao(){
   "• Nível 3 — novas habilidades dos seus pedidos, uma por vez, testadas.\n"+
   "• Nível 4 — sincronizar com segurança entre seus aparelhos, se você pedir e aprovar.\n"+
   "• Nível 5 — cérebro de IA de nuvem grátis e sem chave no código (Pollinations; reserva Puter opcional), nunca chave roubável numa página pública. ✅ ligado\n"+
-  "• Nível 6 — imagem de IA grátis sem chave, vídeo pelo Puter com aprovação e contas/ações preparadas para o Brendo aprovar e apertar o botão final. ✅ ligado\n\n"+
+  "• Nível 6 — imagem de IA grátis sem chave, vídeo pelo Puter com aprovação e contas/ações preparadas para o Brendo aprovar. ✅ ligado\n"+
+  "• Nível 7 — modo agente com plano, fila, permissões e histórico. ✅ ligado\n"+
+  "• Nível 8 — dados ao vivo, arquivos/foto/PDF, câmera/QR, sync criptografado e conectores que enviam. ✅ ligado\n"+
+  "• Nível 9 — botão final oficial: com canal conectado e aprovação exata, eu executo enviar/postar/criar cobrança pela API oficial; sem canal, deixo preenchido. ✅ ligado\n\n"+
   "Pra continuar agora: fala “manda o acordo pro repositório” que eu proponho ele para sua aprovação, ou pede uma habilidade nova que eu guardo como próxima evolução 💜";
 }
 function aceitarAcordoEvolucao(){
@@ -951,7 +987,10 @@ function conteudoAcordoEvolucao(){
   "- [ ] Nível 3: novas habilidades a partir dos pedidos do Brendo, uma por vez e testadas.\n"+
   "- [ ] Nível 4: sincronização segura entre aparelhos, somente se o Brendo pedir e aprovar.\n"+
   "- [x] Nível 5: cérebro de IA de nuvem grátis e sem chave exposta (Pollinations sem conta; reserva Puter opcional com login do Brendo).\n"+
-  "- [x] Nível 6: imagem de IA grátis sem chave; vídeo pelo Puter com aprovação; contas/ações preparadas e aprovadas pelo Brendo, sem senha na Luna.\n\n"+
+  "- [x] Nível 6: imagem de IA grátis sem chave; vídeo pelo Puter com aprovação; contas/ações preparadas e aprovadas pelo Brendo, sem senha na Luna.\n"+
+  "- [x] Nível 7: modo agente nas contas, plano numerado, aprovação por ação, fila, permissões revogáveis e histórico.\n"+
+  "- [x] Nível 8: dados ao vivo, ler arquivo/foto/PDF, câmera/QR/gravador, gráficos, código isolado, sincronização criptografada, conectores e aparelho avançado.\n"+
+  "- [x] Nível 9: botão final oficial — APIs oficiais conectadas executam enviar/postar/criar cobrança depois da aprovação exata do Brendo; tokens só no aparelho, fora de backup/sync; sem conector, destino preenchido; pagamento em banco é confirmado pela pessoa no banco.\n\n"+
   "Registrado pela Luna em "+new Date().toLocaleString("pt-BR")+".\n";
 }
 function criarPropostaAcordo(){
@@ -1686,11 +1725,13 @@ var CAPACIDADES_MUSE=[
  ["Memória em outro celular","✅ sincronização criptografada com código + senha sua; senha nunca sai do aparelho"],
  ["Enviar de verdade por Telegram/Discord/webhook (Make/n8n/Zapier)","✅ envio depois do seu “aprovo”, com token só neste aparelho"],
  ["Lanterna, tela acesa, notificações, NFC/Bluetooth/contatos","🟡 o que o aparelho e a permissão deixarem; eu testo e conto a verdade"],
- ["Apertar enviar/postar/pagar dentro de Facebook/Instagram/banco","🔒 navegador não deixa página apertar botão em outro site; deixo preenchido e o toque final é seu — ou envio de verdade pelos conectores oficiais"]
+ ["Botão final oficial: Facebook Página, Instagram, Threads, WhatsApp Cloud, Gmail/Agenda, Slack, Mastodon, Bluesky, X, LinkedIn, Pinterest","✅ com canal conectado e seu “aprovo” na ação exata, eu envio/posto pela API oficial; token só neste aparelho"],
+ ["Cobrança Pix e link Mercado Pago","✅ gero Pix copia e cola e link oficial depois do aprovo; quem paga confirma no banco/checkout"],
+ ["Apertar dentro de conta sem API/conector","🟡 navegador não deixa página clicar em outro site; deixo preenchido para seu toque, sem fingir"]
 ];
 function textoParidadeMuse(){
  return "🪞 Eu e o Muse, lado a lado:\n"+CAPACIDADES_MUSE.map(function(x){return x[1]+" — "+x[0];}).join("\n")+
- "\n\nComo evoluo junto: toda habilidade nova do Muse que for publicada no meu repositório entra no manifesto evolucao-muse.json. Eu confiro ao abrir e a cada 30 minutos aberta, instalo o que faltar e me atualizo. O que usa conta/crédito ou ação fora fica 🟡 com aprovação e botão final seu, sem fingir.";
+ "\n\nComo evoluo junto: toda habilidade nova do Muse que for publicada no meu repositório entra no manifesto evolucao-muse.json. Eu confiro ao abrir e a cada 30 minutos aberta, instalo o que faltar e me atualizo. O que usa conta/crédito ou ação fora exige aprovação exata; com API oficial conectada eu executo, sem conector deixo preenchido, sem fingir.";
 }
 function ativarEspelhoMuse(){
  S.espelhoMuse.ativo=true; var novas=instalarPacoteMuse(); salvar();
@@ -1749,8 +1790,14 @@ function limparSegredos(texto){
     .replace(/github_pat_[A-Za-z0-9_]+/g,"[chave removida]")
     .replace(/gh[pousr]_[A-Za-z0-9]{20,}/g,"[chave removida]")
     .replace(/sk-[A-Za-z0-9_-]{16,}/g,"[chave removida]")
+    .replace(/\bEAA[A-Za-z0-9_-]{30,}\b/g,"[chave removida]")
+    .replace(/\bAPP_USR-[A-Za-z0-9_-]{20,}\b/g,"[chave removida]")
+    .replace(/https:\/\/hooks\.slack\.com\/services\/\S+/gi,"[webhook removido]")
+    .replace(/https:\/\/(?:discord\.com|discordapp\.com)\/api\/webhooks\/\S+/gi,"[webhook removido]")
+    .replace(/\bBearer\s+[A-Za-z0-9._~+\/-]{12,}/gi,"Bearer [removido]")
+    .replace(/([?&]access_token=)[^&\s]+/gi,"$1[removido]")
     .replace(/\b\d{3}\.\d{3}\.\d{3}-\d{2}\b/g,"[documento removido]")
-    .replace(/(senha|password|codigo|código|token|chave)(\s*(é|eh|:|=)\s*)\S+/gi,"$1$2[removido]");
+    .replace(/(senha|password|codigo|código|token|chave|webhook)(\s*(é|eh|:|=)\s*)\S+/gi,"$1$2[removido]");
 }
 function mensagensNuvem(pergunta){
   var nome=S.perfil.nome||"Brendo";
@@ -1983,12 +2030,21 @@ function criarPendenteAprovacao(tipo,titulo,detalhe,url,prompt){
 function textoPendenteAprovacao(){
  var p=S.pendenteAprovacao; if(!p)return "";
  if(p.tipo==="agente"&&p.plano)return "\n\n"+textoPlanoAgente(p.plano);
-  return "\n\n⏳ Ficou pronto pra sua aprovação: "+p.titulo+(p.detalhe?"\n"+p.detalhe:"")+"\nFala “aprovo” pra eu continuar, ou “recusa” pra cancelar. Eu nunca peço senha/código e não aperto o botão final sozinha.";
+ if(p.tipo==="botao-final")return "\n\n✅ Botão final oficial pronto: "+p.titulo+(p.detalhe?"\n"+p.detalhe:"")+"\nConfere destino/texto/valor. Toca em Executar agora ou fala “aprovo” que eu executo pela API oficial. “recusa” cancela. Vale por 10 minutos e não repito sozinha se a resposta ficar incerta.";
+  return "\n\n⏳ Ficou pronto pra sua aprovação: "+p.titulo+(p.detalhe?"\n"+p.detalhe:"")+"\nFala “aprovo” pra eu continuar, ou “recusa” pra cancelar. Eu nunca peço senha da sua conta.";
 }
 function aprovarPendente(){
  var p=S.pendenteAprovacao;
  if(!p)return "Não tem nada esperando aprovação agora, "+(S.perfil.nome||"Brendo")+" 🔐 Pede uma imagem, um vídeo ou “prepara uma postagem…” que eu deixo pronto.";
+ if(p.expiraEm&&Date.now()>p.expiraEm){ S.pendenteAprovacao=null; salvar(); registrarAgente(p.titulo,"aprovação vencida, nada executado"); return "⏳ Essa aprovação venceu depois de 10 minutos, então não executei nada. Pede de novo e confere a ação atualizada."; }
+ if(p.tipo==="botao-final"&&executandoBotaoFinal)return "✅ Já estou executando o botão final aprovado. Não vou repetir para não duplicar.";
  S.pendenteAprovacao=null; salvar();
+  if(p.tipo==="botao-final"){
+   executandoBotaoFinal=true;
+   executarBotaoFinal(p.acao).then(function(msg){ executandoBotaoFinal=false; S.xp=(S.xp||0)+10; registrarAgente(p.titulo,"executado pela API oficial"); elaFala(msg+promoverFilaAgente(),true); })
+    .catch(function(e){ executandoBotaoFinal=false; registrarAgente(p.titulo,e.ambiguo?"resultado não confirmado":"falhou sem executar"); elaFala("✅ Não confirmei a execução: "+limparSegredos(e.message)+(e.ambiguo?"\n⚠️ A rede/serviço pode ter recebido. Confere no destino antes de pedir de novo, para não duplicar.":"\nNada foi fingido como enviado/postado/pago.")+promoverFilaAgente(),true); });
+   return "✅ Aprovado! Executando agora pela API oficial: "+p.titulo+"…";
+  }
   if(p.tipo==="conector"){
    enviarConector(p.conector,p.detalhe).then(function(msg){ registrarAgente("enviar pelo "+p.conector,p.detalhe.slice(0,80)); elaFala(msg,true); })
     .catch(function(e){ elaFala("🔌 Não consegui enviar pelo "+p.conector+": "+e.message+" Não fingi que enviou. Confere o conector na aba 🧩 Habilidades e pede de novo.",true); });
@@ -2017,7 +2073,7 @@ function aprovarPendente(){
 }
 function recusarPendente(){
  var p=S.pendenteAprovacao; S.pendenteAprovacao=null; salvar(); statusMidia("");
- if(p&&p.tipo==="agente")registrarAgente(p.titulo,"recusado por você");
+ if(p&&(p.tipo==="agente"||p.tipo==="botao-final"||p.tipo==="conector"))registrarAgente(p.titulo,"recusado por você");
  return p? "Recusado e cancelado: "+p.titulo+" 🍃 Nada foi enviado, postado ou pago."+promoverFilaAgente() : "Não tinha nada esperando aprovação pra recusar 🔐";
 }
 function habImagemIA(bruto,t){
@@ -2101,7 +2157,7 @@ function habContasSeguras(bruto,t){
   "• Puter: "+(S.cerebroNuvem.puterOk?"conectado ✅ (cérebro reserva, imagem e vídeo com aprovação)":"não conectado — fala “conecta o Puter”")+"\n"+
   "• GitHub da Luna: aba 🧬 Repo, chave só deste repositório + Pull Request aprovado por você\n"+
   "• Google/Facebook/Instagram/TikTok/WhatsApp/e-mail/lojas: abro o site oficial; login é seu lá, nunca me passe senha/código nem digite na Luna\n"+
-  "• Postar/mandar/comprar/reservar/pagar: eu preparo, você fala “aprovo”, eu abro o lugar certo e você aperta o botão final\n\n"+
+  "• Botão final oficial: "+resumoBotaoFinal()+"\n• Postar/mandar/criar cobrança: com canal conectado, você aprova a ação exata e eu executo pela API oficial; sem canal, abro preenchido\n\n"+
   "Testa: “prepara uma postagem no Facebook: hoje tem pizza grande” ou “conecta o Puter”.";
 }
 
@@ -2143,7 +2199,7 @@ function montarPlanoAgente(acao,onde,detalhe){
 function textoPlanoAgente(plano){
   return "🤖 Plano do agente — "+plano.acao+" no "+plano.onde+(plano.detalhe?"\nRascunho: "+plano.detalhe:"")+"\n"+
    plano.passos.map(function(p,i){return (i+1)+". "+p.rotulo;}).join("\n")+
-   "\nRisco: "+plano.risco+".\nFala “aprovo” que eu executo os passos 1 e 2 sozinha e te deixo no passo 3. “recusa” cancela sem fazer nada. Nunca me passe senha/código.";
+   "\nRisco: "+plano.risco+".\nFala “aprovo” que eu executo os passos que posso. Se esse canal estiver no botão final oficial, eu envio/posto pela API; senão deixo preenchido para seu toque. “recusa” cancela sem fazer nada. Nunca me passe senha da conta.";
 }
 function criarTarefaAgente(acao,onde,detalhe){
   if(!temHabilidade("agentecontas"))instalarHabilidade("agentecontas");
@@ -2183,7 +2239,7 @@ function executarPlanoAgente(plano){
     setTimeout(function(){
       a.executando=false;
       if(a.parar){ registrarAgente(plano.acao+" no "+plano.onde,"parado por você"); elaFala("⏹️ Parei o agente, como você pediu. Nada foi enviado, postado ou pago por mim."+promoverFilaAgente(),true); }
-      else{ S.xp=(S.xp||0)+10; registrarAgente(plano.acao+" no "+plano.onde,"executado até o botão final"); elaFala("🤖 Executei, "+(S.perfil.nome||"Brendo")+"! "+feitos.join(" · ")+"\nAgora é seu toque final lá no "+plano.onde+": conferir e apertar enviar/postar/pagar. Eu não apertei esse botão escondida 🔐"+promoverFilaAgente(),true); }
+      else{ S.xp=(S.xp||0)+10; registrarAgente(plano.acao+" no "+plano.onde,"executado até o botão final"); elaFala("🤖 Executei, "+(S.perfil.nome||"Brendo")+"! "+feitos.join(" · ")+"\nSe esse canal estiver conectado no botão final oficial, pede direto “posta/manda no "+plano.onde+": texto” que eu executo pela API depois do aprovo. Sem conector, confere e aperta enviar/postar/pagar lá 🔐"+promoverFilaAgente(),true); }
       res(feitos);
     },350);
   });
@@ -2193,7 +2249,7 @@ function textoModoAgente(){
   return "🤖 Modo agente da Luna, "+nome+": "+(a.ativo?"LIGADO":"DESLIGADO")+"\n"+
    "• Permissões: abrir destino "+(a.permissoes.abrir?"✅":"🚫")+" · copiar rascunho "+(a.permissoes.copiar?"✅":"🚫")+" · compartilhar "+(a.permissoes.compartilhar?"✅":"🚫")+"\n"+
    "• Fila: "+a.fila.length+" tarefa(s) · Histórico: "+a.historico.length+" ação(ões) registrada(s)\n"+
-   "• Como funciona: você pede (“faz pra mim: posta no Facebook: hoje tem pizza grande”), eu mostro o plano numerado, você fala “aprovo” e eu executo copiar + abrir o destino já preenchido onde o site permite. Enviar/postar/pagar é seu botão final no site oficial — o navegador não deixa eu apertar dentro da sua conta, e eu nunca peço senha/código — nunca me passe senha.\n"+
+   "• Como funciona: você pede (“faz pra mim: posta no Facebook: hoje tem pizza grande”), eu mostro o plano numerado, você fala “aprovo” e eu executo copiar + abrir o destino já preenchido onde o site permite. Com canal conectado no ✅ Botão final oficial, eu envio/posto pela API depois do seu aprovo; sem conector, deixo preenchido — nunca me passe senha da conta.\n"+
    "• Comandos: “para o agente”, “revoga as permissões do agente”, “histórico do agente”, “desliga o modo agente”.";
 }
 function habAgenteContas(bruto,t){ return textoModoAgente(); }
@@ -2217,6 +2273,8 @@ function comandoContasSeguras(bruto,t){
    return aprovarPendente();
  }
  if(S.pendenteAprovacao&&/^(recusa|recusado|cancela|cancelar|nao aprovo|não aprovo)\b/.test(t))return recusarPendente();
+ if(/^(aprovo|aprovado|confirmo)\b/.test(t))return aprovarPendente();
+ if(/^(recusa|recusado|cancela|cancelar)\b/.test(t))return recusarPendente();
  if(/(conecta|conectar|liga|login).*(puter|conta|google|facebook|instagram|tiktok|youtube|whatsapp|gmail|github|shopee)/.test(t)||/minhas contas|contas seguras|contas conectadas/.test(t)){
    if(!temHabilidade("contasseguras"))instalarHabilidade("contasseguras");
    return habContasSeguras(bruto,t);
@@ -2735,17 +2793,35 @@ function habSincroniza(){
 /* ---------- conectores que enviam de verdade ---------- */
 var CHAVE_CONECTORES="lunaConectores_v1";
 function conectoresGuardados(){ try{ return JSON.parse(localStorage.getItem(CHAVE_CONECTORES))||{}; }catch(e){ return {}; } }
+function statusBotaoFinal(c){
+ c=c||conectoresGuardados();
+ return {telegram:!!(c.telegramToken&&c.telegramChat),discord:!!c.discordWebhook,webhook:!!c.webhook,
+  facebook:!!(c.facebookPageId&&c.facebookToken),instagram:!!(c.instagramId&&c.instagramToken),threads:!!(c.threadsId&&c.threadsToken),
+  whatsapp:!!(c.whatsappPhoneId&&c.whatsappToken),slack:!!c.slackWebhook,mastodon:!!(c.mastodonInstance&&c.mastodonToken),
+  bluesky:!!(c.blueskyHandle&&c.blueskyAppPassword),x:!!c.xToken,linkedin:!!(c.linkedinUrn&&c.linkedinToken),
+  pinterest:!!(c.pinterestBoard&&c.pinterestToken),google:!!c.googleClientId,mercadopago:!!c.mercadoPagoToken};
+}
 function salvarConectores(dados){
-  try{ localStorage.setItem(CHAVE_CONECTORES,JSON.stringify(dados||{})); }catch(e){}
-  var c=conectoresGuardados();
-  S.conectoresStatus={telegram:!!(c.telegramToken&&c.telegramChat),discord:!!c.discordWebhook,webhook:!!c.webhook};
-  salvar(); statusConectoresHtml();
+  var atual=conectoresGuardados(), juntos=Object.assign({},atual,dados||{});
+  Object.keys(juntos).forEach(function(k){ if(!juntos[k])delete juntos[k]; });
+  try{ localStorage.setItem(CHAVE_CONECTORES,JSON.stringify(juntos)); }catch(e){}
+  S.conectoresStatus=statusBotaoFinal(juntos);
+  salvar(); statusConectoresHtml(); statusBotaoFinalHtml();
 }
 function apagarConectores(){ try{ localStorage.removeItem(CHAVE_CONECTORES); }catch(e){} salvarConectores({}); }
 function statusConectoresHtml(){
   var el=document.getElementById("conectoresStatus"); if(!el)return;
   var s=S.conectoresStatus||{};
   el.textContent="🔌 Telegram "+(s.telegram?"✅ conectado":"—")+" · Discord "+(s.discord?"✅ conectado":"—")+" · Webhook "+(s.webhook?"✅ conectado":"—")+". Tokens só neste aparelho, fora do backup.";
+}
+function resumoBotaoFinal(){
+ var s=statusBotaoFinal(), nomes={facebook:"Facebook",instagram:"Instagram",threads:"Threads",whatsapp:"WhatsApp Cloud",google:"Google",slack:"Slack",mastodon:"Mastodon",bluesky:"Bluesky",x:"X",linkedin:"LinkedIn",pinterest:"Pinterest",mercadopago:"Mercado Pago",telegram:"Telegram",discord:"Discord",webhook:"webhook"};
+ var ligados=Object.keys(nomes).filter(function(k){return s[k];}).map(function(k){return nomes[k]+" ✅";});
+ return ligados.length?ligados.join(" · "):"nenhum canal conectado ainda — abre 🧩 Habilidades → ✅ Botão final oficial";
+}
+function statusBotaoFinalHtml(){
+ var el=document.getElementById("botaoFinalStatus"); if(!el)return;
+ el.textContent="✅ Botão final oficial: "+resumoBotaoFinal()+". Pix copia e cola funciona sem conector. Tokens só neste aparelho, fora do backup/sync.";
 }
 function enviarConector(tipo,texto){
   texto=limparSegredos(String(texto||"")).slice(0,3500);
@@ -2793,10 +2869,363 @@ function comandoTudoFaltante(bruto,t){
     var conectado=(S.conectoresStatus||{})[tipo];
     if(!conectado){ trocarAba("habilidades"); return "🔌 O "+tipo+" ainda não está conectado neste aparelho. Conecta na aba 🧩 → cartão 🚀 → 🔌 Enviar de verdade, e pede de novo. Token fica só aqui, fora do backup."; }
     criarPendenteAprovacao("conector","Enviar de verdade pelo "+tipo,texto,"","");
-    S.pendenteAprovacao.conector=tipo; salvar();
+    S.pendenteAprovacao.conector=tipo; S.pendenteAprovacao.expiraEm=Date.now()+10*60*1000; salvar();
     return "🔌 Pronto pra enviar de verdade pelo "+tipo+":\n“"+texto+"”\n\nFala “aprovo” que eu envio agora, sem você apertar mais nada. “recusa” cancela sem enviar.";
   }
   return null;
+}
+
+
+/* ---------- ✅ botão final oficial (APIs oficiais, aprovação exata) ---------- */
+var executandoBotaoFinal=false, googleTokenMemoria={token:"",escopo:"",expiraEm:0}, googleIdentityCarregando=null;
+function canalFinalNome(canal){ return {facebook:"Facebook Página",instagram:"Instagram",threads:"Threads",whatsapp:"WhatsApp Cloud",gmail:"Gmail",agenda:"Google Agenda",slack:"Slack",mastodon:"Mastodon",bluesky:"Bluesky",x:"X",linkedin:"LinkedIn",pinterest:"Pinterest",mercadopago:"Mercado Pago",pix:"Pix copia e cola",telegram:"Telegram",discord:"Discord",webhook:"webhook"}[canal]||canal; }
+function canalFinalConectado(canal){
+ if(canal==="pix")return true;
+ if(canal==="gmail"||canal==="agenda")canal="google";
+ return !!statusBotaoFinal()[canal];
+}
+function urlHttpsFinal(url){
+ try{ var u=new URL(String(url||"")); return u.protocol==="https:"?u.href:""; }catch(e){ return ""; }
+}
+function erroFinal(mensagem,status,ambiguo){ var e=new Error(limparSegredos(mensagem)); e.status=status||0; e.ambiguo=!!ambiguo; return e; }
+function fetchFinal(url,opcoes){
+ return fetchComTimeout(url,opcoes||{},30000).then(function(r){
+  return r.text().then(function(txt){
+   var dados=null; try{dados=txt?JSON.parse(txt):null;}catch(e){}
+   if(!r.ok){
+    var msg=(dados&&dados.error&&(dados.error.message||dados.error.error_user_msg))||(dados&&(dados.message||dados.error_description||dados.error))||txt||("serviço respondeu "+r.status);
+    if(typeof msg!=="string")msg=JSON.stringify(msg);
+    throw erroFinal(canalFinalNome("serviço")+" recusou ("+r.status+"): "+msg.slice(0,260),r.status,false);
+   }
+   return {dados:dados,texto:txt,status:r.status,headers:r.headers};
+  });
+ }).catch(function(e){
+  if(e&&e.status)throw e;
+  throw erroFinal("rede/CORS não confirmou a resposta do serviço oficial",0,true);
+ });
+}
+function corpoFormFinal(obj){
+ var p=new URLSearchParams();
+ Object.keys(obj||{}).forEach(function(k){ if(obj[k]!==undefined&&obj[k]!==null&&obj[k]!=="")p.append(k,String(obj[k])); });
+ return p;
+}
+function esperarFinal(ms){ return new Promise(function(res){ setTimeout(res,ms); }); }
+function aguardarContainerFinal(url,token,campo,hostThreads){
+ var tentativas=0;
+ function conferir(){
+  tentativas++;
+  var sep=url.indexOf("?")>=0?"&":"?";
+  return fetchFinal(url+sep+"fields="+campo,{headers:{Authorization:"Bearer "+token}}).then(function(r){
+   var st=r.dados&&(r.dados[campo]||r.dados.status_code||r.dados.status);
+   if(st==="FINISHED"||st==="PUBLISHED")return true;
+   if(st==="ERROR"||st==="EXPIRED")throw erroFinal("a plataforma recusou/processou com erro a mídia",0,false);
+   if(tentativas>=18)throw erroFinal("a mídia ainda está processando; não publiquei de novo para não duplicar",0,true);
+   return esperarFinal(5000).then(conferir);
+  });
+ }
+ return conferir();
+}
+function facetsBluesky(texto){
+ var enc=new TextEncoder(), facets=[], m;
+ var reUrl=/https?:\/\/[^\s]+/g;
+ while((m=reUrl.exec(texto))){ facets.push({index:{byteStart:enc.encode(texto.slice(0,m.index)).length,byteEnd:enc.encode(texto.slice(0,m.index+m[0].length)).length},features:[{$type:"app.bsky.richtext.facet#link",uri:m[0]}]}); }
+ var reTag=/#([\p{L}\p{N}_]+)/gu;
+ while((m=reTag.exec(texto))){ facets.push({index:{byteStart:enc.encode(texto.slice(0,m.index)).length,byteEnd:enc.encode(texto.slice(0,m.index+m[0].length)).length},features:[{$type:"app.bsky.richtext.facet#tag",tag:m[1]}]}); }
+ return facets;
+}
+function carregarGoogleIdentity(){
+ if(typeof window!=="undefined"&&window.google&&window.google.accounts&&window.google.accounts.oauth2)return Promise.resolve(window.google);
+ if(googleIdentityCarregando)return googleIdentityCarregando;
+ googleIdentityCarregando=new Promise(function(resolve,reject){
+  var sc=document.createElement("script"); sc.src="https://accounts.google.com/gsi/client"; sc.async=true; sc.defer=true;
+  sc.onload=function(){ if(window.google&&window.google.accounts&&window.google.accounts.oauth2)resolve(window.google); else reject(erroFinal("login oficial do Google não abriu",0,false)); };
+  sc.onerror=function(){ googleIdentityCarregando=null; reject(erroFinal("não carregou o login oficial do Google",0,false)); };
+  document.head.appendChild(sc);
+ });
+ return googleIdentityCarregando;
+}
+function tokenGoogleFinal(escopo){
+ var c=conectoresGuardados();
+ if(!c.googleClientId)throw erroFinal("Google ainda não conectado: salva o OAuth Client ID no botão final oficial",0,false);
+ if(googleTokenMemoria.token&&googleTokenMemoria.escopo===escopo&&Date.now()<googleTokenMemoria.expiraEm-30000)return Promise.resolve(googleTokenMemoria.token);
+ return carregarGoogleIdentity().then(function(google){
+  return new Promise(function(resolve,reject){
+   var cliente=google.accounts.oauth2.initTokenClient({client_id:c.googleClientId,scope:escopo,
+    callback:function(resp){
+     if(!resp||!resp.access_token){ reject(erroFinal("Google não autorizou o acesso",0,false)); return; }
+     googleTokenMemoria={token:resp.access_token,escopo:escopo,expiraEm:Date.now()+Number(resp.expires_in||3600)*1000};
+     resolve(resp.access_token);
+    },
+    error_callback:function(){ reject(erroFinal("login oficial do Google foi cancelado/bloqueado",0,false)); }});
+   cliente.requestAccessToken({prompt:""});
+  });
+ });
+}
+function base64UrlFinal(texto){
+ var bytes=new TextEncoder().encode(texto), bin="";
+ bytes.forEach(function(b){bin+=String.fromCharCode(b);});
+ return btoa(bin).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+}
+function crc16Pix(texto){
+ var crc=0xFFFF;
+ for(var i=0;i<texto.length;i++){
+  crc^=texto.charCodeAt(i)<<8;
+  for(var j=0;j<8;j++)crc=(crc&0x8000)?((crc<<1)^0x1021):(crc<<1);
+  crc&=0xFFFF;
+ }
+ return ("0000"+crc.toString(16).toUpperCase()).slice(-4);
+}
+function campoPix(id,valor){ valor=String(valor||""); return id+("00"+valor.length).slice(-2)+valor; }
+function gerarPixCopiaCola(chave,nome,cidade,valor,txid){
+ chave=String(chave||"").trim(); if(!chave)throw erroFinal("chave Pix vazia",0,false);
+ nome=norm(nome||"RECEBEDOR").toUpperCase().replace(/[^A-Z0-9 ]/g,"").trim().slice(0,25)||"RECEBEDOR";
+ cidade=norm(cidade||"BRASILIA").toUpperCase().replace(/[^A-Z0-9 ]/g,"").trim().slice(0,15)||"BRASILIA";
+ txid=String(txid||"LUNA").replace(/[^A-Za-z0-9]/g,"").slice(0,25)||"LUNA";
+ var conta=campoPix("00","br.gov.bcb.pix")+campoPix("01",chave);
+ var payload=campoPix("00","01")+campoPix("26",conta)+campoPix("52","0000")+campoPix("53","986");
+ if(Number(valor)>0)payload+=campoPix("54",Number(valor).toFixed(2));
+ payload+=campoPix("58","BR")+campoPix("59",nome)+campoPix("60",cidade)+campoPix("62",campoPix("05",txid))+"6304";
+ return payload+crc16Pix(payload);
+}
+function executarBotaoFinal(acao){
+ var c=conectoresGuardados(), texto=limparSegredos(String(acao.texto||"")).slice(0,5000);
+ if(acao.canal==="facebook"){
+  var dadosFb={message:texto}; if(acao.link)dadosFb.link=acao.link;
+  return fetchFinal("https://graph.facebook.com/v23.0/"+encodeURIComponent(c.facebookPageId)+"/feed",{method:"POST",headers:{Authorization:"Bearer "+c.facebookToken,"Content-Type":"application/x-www-form-urlencoded"},body:corpoFormFinal(dadosFb)})
+   .then(function(r){ var id=r.dados&&r.dados.id; return "✅ Postei de verdade na Página do Facebook"+(id?"\nhttps://www.facebook.com/"+id:"")+"\n“"+texto+"”"; });
+ }
+ if(acao.canal==="instagram"){
+  var host=(c.instagramHost==="graph.facebook.com")?"graph.facebook.com":"graph.instagram.com";
+  var baseIg="https://"+host+"/v23.0/"+encodeURIComponent(c.instagramId);
+  var corpoIg={caption:texto};
+  if(/\.mp4($|\?)/i.test(acao.mediaUrl||"")){ corpoIg.media_type="REELS"; corpoIg.video_url=acao.mediaUrl; }
+  else corpoIg.image_url=acao.mediaUrl;
+  return fetchFinal(baseIg+"/media",{method:"POST",headers:{Authorization:"Bearer "+c.instagramToken,"Content-Type":"application/x-www-form-urlencoded"},body:corpoFormFinal(corpoIg)})
+   .then(function(r){
+    var container=r.dados&&r.dados.id; if(!container)throw erroFinal("Instagram não devolveu o container da mídia",0,true);
+    return aguardarContainerFinal("https://"+host+"/v23.0/"+encodeURIComponent(container),c.instagramToken,"status_code")
+     .then(function(){ return fetchFinal(baseIg+"/media_publish",{method:"POST",headers:{Authorization:"Bearer "+c.instagramToken,"Content-Type":"application/x-www-form-urlencoded"},body:corpoFormFinal({creation_id:container})}); });
+   }).then(function(r){ return "✅ Postei de verdade no Instagram"+(r.dados&&r.dados.id?" (ID "+r.dados.id+")":"")+"\n“"+texto+"”"; });
+ }
+ if(acao.canal==="threads"){
+  var baseTh="https://graph.threads.net/v1.0/"+encodeURIComponent(c.threadsId);
+  var corpoTh={media_type:acao.mediaUrl?(/\.mp4($|\?)/i.test(acao.mediaUrl)?"VIDEO":"IMAGE"):"TEXT",text:texto};
+  if(corpoTh.media_type==="IMAGE")corpoTh.image_url=acao.mediaUrl;
+  if(corpoTh.media_type==="VIDEO")corpoTh.video_url=acao.mediaUrl;
+  return fetchFinal(baseTh+"/threads",{method:"POST",headers:{Authorization:"Bearer "+c.threadsToken,"Content-Type":"application/x-www-form-urlencoded"},body:corpoFormFinal(corpoTh)})
+   .then(function(r){
+    var container=r.dados&&r.dados.id; if(!container)throw erroFinal("Threads não devolveu o container",0,true);
+    return aguardarContainerFinal("https://graph.threads.net/v1.0/"+encodeURIComponent(container),c.threadsToken,"status")
+     .then(function(){ return fetchFinal(baseTh+"/threads_publish",{method:"POST",headers:{Authorization:"Bearer "+c.threadsToken,"Content-Type":"application/x-www-form-urlencoded"},body:corpoFormFinal({creation_id:container})}); });
+   }).then(function(r){ return "✅ Postei de verdade no Threads"+(r.dados&&r.dados.id?" (ID "+r.dados.id+")":"")+"\n“"+texto+"”"; });
+ }
+ if(acao.canal==="whatsapp"){
+  return fetchFinal("https://graph.facebook.com/v23.0/"+encodeURIComponent(c.whatsappPhoneId)+"/messages",{method:"POST",headers:{Authorization:"Bearer "+c.whatsappToken,"Content-Type":"application/json"},body:JSON.stringify({messaging_product:"whatsapp",recipient_type:"individual",to:String(acao.destino||"").replace(/\D/g,""),type:"text",text:{preview_url:false,body:texto}})})
+   .then(function(r){ var id=r.dados&&r.dados.messages&&r.dados.messages[0]&&r.dados.messages[0].id; return "✅ Enviei de verdade pelo WhatsApp Cloud para "+acao.destino+(id?"\nID: "+id:"")+"\n“"+texto+"”"; });
+ }
+ if(acao.canal==="slack"){
+  if(!/^https:\/\/hooks\.slack\.com\/services\//.test(c.slackWebhook||""))return Promise.reject(erroFinal("webhook do Slack inválido",0,false));
+  return fetchFinal(c.slackWebhook,{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:corpoFormFinal({payload:JSON.stringify({text:texto})})})
+   .then(function(){ return "✅ Postei de verdade no Slack\n“"+texto+"”"; });
+ }
+ if(acao.canal==="mastodon"){
+  var instancia=urlHttpsFinal(c.mastodonInstance); if(!instancia)return Promise.reject(erroFinal("instância do Mastodon inválida",0,false));
+  instancia=instancia.replace(/\/+$/,"");
+  return fetchFinal(instancia+"/api/v1/statuses",{method:"POST",headers:{Authorization:"Bearer "+c.mastodonToken,"Content-Type":"application/json","Idempotency-Key":acao.id||("luna-"+Date.now())},body:JSON.stringify({status:texto,visibility:"public",language:"pt"})})
+   .then(function(r){ return "✅ Postei de verdade no Mastodon"+(r.dados&&r.dados.url?"\n"+r.dados.url:"")+"\n“"+texto+"”"; });
+ }
+ if(acao.canal==="bluesky"){
+  return fetchFinal("https://bsky.social/xrpc/com.atproto.server.createSession",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({identifier:String(c.blueskyHandle||"").replace(/^@/,""),password:c.blueskyAppPassword})})
+   .then(function(sessao){
+    var d=sessao.dados||{}; if(!d.did||!d.accessJwt)throw erroFinal("Bluesky não abriu a sessão",0,false);
+    var record={$type:"app.bsky.feed.post",text:texto.slice(0,300),createdAt:new Date().toISOString(),langs:["pt-BR"]};
+    var facets=facetsBluesky(record.text); if(facets.length)record.facets=facets;
+    return fetchFinal("https://bsky.social/xrpc/com.atproto.repo.createRecord",{method:"POST",headers:{Authorization:"Bearer "+d.accessJwt,"Content-Type":"application/json"},body:JSON.stringify({repo:d.did,collection:"app.bsky.feed.post",record:record})});
+   }).then(function(r){
+    var uri=r.dados&&r.dados.uri, chave=uri?uri.split("/").pop():"";
+    return "✅ Postei de verdade no Bluesky"+(chave?"\nhttps://bsky.app/profile/"+String(c.blueskyHandle).replace(/^@/,"")+"/post/"+chave:"")+"\n“"+texto.slice(0,300)+"”";
+   });
+ }
+ if(acao.canal==="x"){
+  return fetchFinal("https://api.x.com/2/tweets",{method:"POST",headers:{Authorization:"Bearer "+c.xToken,"Content-Type":"application/json"},body:JSON.stringify({text:texto.slice(0,280)})})
+   .then(function(r){ var id=r.dados&&r.dados.data&&r.dados.data.id; return "✅ Postei de verdade no X"+(id?"\nhttps://x.com/i/web/status/"+id:"")+"\n“"+texto.slice(0,280)+"”"; });
+ }
+ if(acao.canal==="linkedin"){
+  return fetchFinal("https://api.linkedin.com/rest/posts",{method:"POST",headers:{Authorization:"Bearer "+c.linkedinToken,"Content-Type":"application/json","LinkedIn-Version":"202501","X-Restli-Protocol-Version":"2.0.0"},body:JSON.stringify({author:c.linkedinUrn,commentary:texto,visibility:"PUBLIC",distribution:{feedDistribution:"MAIN_FEED",targetEntities:[],thirdPartyDistributionChannels:[]},lifecycleState:"PUBLISHED",isReshareDisabledByAuthor:false})})
+   .then(function(r){ var id=r.headers&&r.headers.get?r.headers.get("x-restli-id"):""; return "✅ Postei de verdade no LinkedIn"+(id?" (ID "+id+")":"")+"\n“"+texto+"”"; });
+ }
+ if(acao.canal==="pinterest"){
+  return fetchFinal("https://api.pinterest.com/v5/pins",{method:"POST",headers:{Authorization:"Bearer "+c.pinterestToken,"Content-Type":"application/json"},body:JSON.stringify({board_id:c.pinterestBoard,title:texto.slice(0,100),description:texto,media_source:{source_type:"image_url",url:acao.mediaUrl}})})
+   .then(function(r){ return "✅ Postei de verdade no Pinterest"+(r.dados&&r.dados.id?"\nhttps://www.pinterest.com/pin/"+r.dados.id+"/":"")+"\n“"+texto+"”"; });
+ }
+ if(acao.canal==="gmail"){
+  return tokenGoogleFinal("https://www.googleapis.com/auth/gmail.send").then(function(token){
+   var assunto="=?UTF-8?B?"+base64UrlFinal(acao.assunto||"Mensagem do Brendo").replace(/-/g,"+").replace(/_/g,"/")+"?=";
+   var corpoB64=base64UrlFinal(texto).replace(/-/g,"+").replace(/_/g,"/");
+   var mime="To: "+acao.destino+"\r\nSubject: "+assunto+"\r\nMIME-Version: 1.0\r\nContent-Type: text/plain; charset=UTF-8\r\nContent-Transfer-Encoding: base64\r\n\r\n"+corpoB64;
+   return fetchFinal("https://gmail.googleapis.com/gmail/v1/users/me/messages",{method:"POST",headers:{Authorization:"Bearer "+token,"Content-Type":"application/json"},body:JSON.stringify({raw:base64UrlFinal(mime)})});
+  }).then(function(r){ return "✅ Enviei de verdade pelo Gmail para "+acao.destino+(r.dados&&r.dados.id?"\nID: "+r.dados.id:"")+"\nAssunto: "+(acao.assunto||"Mensagem do Brendo"); });
+ }
+ if(acao.canal==="agenda"){
+  return tokenGoogleFinal("https://www.googleapis.com/auth/calendar.events").then(function(token){
+   return fetchFinal("https://www.googleapis.com/calendar/v3/calendars/primary/events",{method:"POST",headers:{Authorization:"Bearer "+token,"Content-Type":"application/json"},body:JSON.stringify({summary:acao.texto,description:acao.descricao||"",start:{dateTime:acao.inicio,timeZone:"America/Sao_Paulo"},end:{dateTime:acao.fim,timeZone:"America/Sao_Paulo"}})});
+  }).then(function(r){ return "✅ Criei de verdade no Google Agenda: "+acao.texto+(r.dados&&r.dados.htmlLink?"\n"+r.dados.htmlLink:""); });
+ }
+ if(acao.canal==="mercadopago"){
+  return fetchFinal("https://api.mercadopago.com/checkout/preferences",{method:"POST",headers:{Authorization:"Bearer "+c.mercadoPagoToken,"Content-Type":"application/json","X-Idempotency-Key":acao.id||("luna-"+Date.now())},body:JSON.stringify({items:[{title:texto.slice(0,120),quantity:1,currency_id:"BRL",unit_price:Number(acao.valor)}],external_reference:acao.id||""})})
+   .then(function(r){
+    var link=r.dados&&(r.dados.init_point||r.dados.sandbox_init_point);
+    if(!link)throw erroFinal("Mercado Pago não devolveu o link de pagamento",0,true);
+    try{ if(typeof window!=="undefined"&&window.open)window.open(link,"_blank","noopener,noreferrer"); }catch(e){}
+    return "✅ Criei de verdade o link oficial do Mercado Pago: "+texto+" — "+moeda(Number(acao.valor))+"\n"+link+"\nQuem paga confere e confirma no checkout oficial.";
+   });
+ }
+ if(acao.canal==="pix"){
+  var codigo=gerarPixCopiaCola(acao.chavePix,acao.nomePix,acao.cidadePix,acao.valor,acao.txid);
+  try{ if(typeof navigator!=="undefined"&&navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(codigo); }catch(e){}
+  return Promise.resolve("✅ Pix copia e cola gerado e tentei copiar:\n"+codigo+"\nValor: "+(Number(acao.valor)>0?moeda(Number(acao.valor)):"aberto")+" · Recebedor: "+acao.nomePix+"\nQuem paga cola no banco e confirma lá com a senha/biometria dele.");
+ }
+ if(acao.canal==="telegram"||acao.canal==="discord"||acao.canal==="webhook")return enviarConector(acao.canal,texto);
+ return Promise.reject(erroFinal("canal oficial desconhecido",0,false));
+}
+function testarBotaoFinal(){
+ var c=conectoresGuardados(), testes=[];
+ function add(nome,promessa){ testes.push(promessa.then(function(){return nome+" ✅";}).catch(function(e){return nome+" ❌ "+limparSegredos(e.message).slice(0,120);})); }
+ if(c.facebookPageId&&c.facebookToken)add("Facebook",fetchFinal("https://graph.facebook.com/v23.0/"+encodeURIComponent(c.facebookPageId)+"?fields=id,name",{headers:{Authorization:"Bearer "+c.facebookToken}}));
+ if(c.instagramId&&c.instagramToken)add("Instagram",fetchFinal("https://"+(c.instagramHost==="graph.facebook.com"?"graph.facebook.com":"graph.instagram.com")+"/v23.0/"+encodeURIComponent(c.instagramId)+"?fields=id,username",{headers:{Authorization:"Bearer "+c.instagramToken}}));
+ if(c.threadsId&&c.threadsToken)add("Threads",fetchFinal("https://graph.threads.net/v1.0/me?fields=id,username",{headers:{Authorization:"Bearer "+c.threadsToken}}));
+ if(c.whatsappPhoneId&&c.whatsappToken)add("WhatsApp Cloud",fetchFinal("https://graph.facebook.com/v23.0/"+encodeURIComponent(c.whatsappPhoneId)+"?fields=display_phone_number,verified_name",{headers:{Authorization:"Bearer "+c.whatsappToken}}));
+ if(c.mastodonInstance&&c.mastodonToken)add("Mastodon",fetchFinal(urlHttpsFinal(c.mastodonInstance).replace(/\/+$/,"")+"/api/v1/accounts/verify_credentials",{headers:{Authorization:"Bearer "+c.mastodonToken}}));
+ if(c.blueskyHandle&&c.blueskyAppPassword)add("Bluesky",fetchFinal("https://bsky.social/xrpc/com.atproto.server.createSession",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({identifier:String(c.blueskyHandle).replace(/^@/,""),password:c.blueskyAppPassword})}));
+ if(c.linkedinToken)add("LinkedIn",fetchFinal("https://api.linkedin.com/v2/userinfo",{headers:{Authorization:"Bearer "+c.linkedinToken}}));
+ if(c.pinterestToken)add("Pinterest",fetchFinal("https://api.pinterest.com/v5/user_account",{headers:{Authorization:"Bearer "+c.pinterestToken}}));
+ if(c.mercadoPagoToken)add("Mercado Pago",fetchFinal("https://api.mercadopago.com/users/me",{headers:{Authorization:"Bearer "+c.mercadoPagoToken}}));
+ var formatos=[];
+ if(c.slackWebhook)formatos.push("Slack "+(/^https:\/\/hooks\.slack\.com\/services\//.test(c.slackWebhook)?"formato ✅ (não enviei teste)":"formato ❌"));
+ if(c.xToken)formatos.push("X salvo ✅ (não testei para não gastar crédito)");
+ if(c.googleClientId)formatos.push("Google Client ID "+(/\.apps\.googleusercontent\.com$/.test(c.googleClientId)?"formato ✅ (login só ao executar)":"formato ❌"));
+ if(!testes.length&&!formatos.length)return Promise.resolve("✅ Nenhum canal do botão final conectado ainda. Salva um canal no cartão e testa de novo — testar não posta nada.");
+ return Promise.all(testes).then(function(linhas){ return "🧪 Teste do botão final, sem postar/enviar:\n"+linhas.concat(formatos).join("\n"); });
+}
+function guiaBotaoFinal(){
+ return "🧭 Como conectar o botão final oficial, "+(S.perfil.nome||"Brendo")+":\n"+
+ "• Facebook Página: app na Meta + permissões pages_show_list, pages_read_engagement, pages_manage_posts; salva ID da Página + token da Página.\n"+
+ "• Instagram profissional: app Meta + instagram_business_content_publish (ou instagram_content_publish no Facebook Login); salva ID + token. Post precisa de imagem JPEG/vídeo em link público.\n"+
+ "• Threads: app Meta com Threads + threads_basic/threads_content_publish; salva ID + token.\n"+
+ "• WhatsApp Cloud: app Meta/WhatsApp Business Platform; salva Phone Number ID + token. Texto livre só na janela de 24h; fora dela é template aprovado.\n"+
+ "• Gmail/Agenda: projeto Google Cloud, ativa Gmail/Calendar API, cria OAuth Client ID Web com origem https://brendoteco.github.io e salva só o Client ID. Login/consentimento é na tela oficial do Google ao executar.\n"+
+ "• Slack: Incoming Webhook do seu workspace. Mastodon: token write:statuses da sua instância. Bluesky: senha de aplicativo. X: OAuth tweet.write + créditos. LinkedIn: token w_member_social + seu URN. Pinterest: token pins:write + ID do quadro.\n"+
+ "• Mercado Pago: Access Token da sua aplicação para criar link. Pix copia e cola não precisa conector.\n"+
+ "Nunca cole senha da conta. Token fica só neste aparelho; se vazar, revoga no serviço e apaga aqui.";
+}
+function habBotaoFinal(bruto,t){
+ if(/como conectar|guia|passo a passo/.test(t))return guiaBotaoFinal();
+ trocarAba("habilidades");
+ return "✅ Botão final oficial, "+(S.perfil.nome||"Brendo")+": "+resumoBotaoFinal()+".\n"+
+ "Com canal conectado, pede direto e eu mostro a ação exata para aprovar:\n"+
+ "• “posta no Facebook: hoje tem pizza grande”\n"+
+ "• “posta no Instagram: legenda | https://link-publico-da-foto.jpg”\n"+
+ "• “posta no Threads: hoje tem pizza grande”\n"+
+ "• “manda whatsapp oficial para 5561999999999: sua pizza saiu”\n"+
+ "• “manda email para cliente@exemplo.com: assunto | mensagem”\n"+
+ "• “posta no Slack/Mastodon/Bluesky/X/LinkedIn: texto”\n"+
+ "• “cria link de pagamento Mercado Pago: pizza grande | 79,90”\n"+
+ "• “cria cobrança Pix: chave | nome | cidade | 79,90”\n"+
+ "Depois do seu “aprovo”, eu executo pela API oficial. Sem canal conectado, eu não finjo: te mando conectar ou deixo preenchido.";
+}
+function mostrarAprovacaoBotaoFinal(){
+ var p=S.pendenteAprovacao; if(!p||p.tipo!=="botao-final")return;
+ try{
+  abreModal("<h2>✅ Executar botão final oficial?</h2><p><b>"+esc(p.titulo)+"</b></p><p style='white-space:pre-wrap;text-align:left'>"+esc(p.detalhe||"")+"</p><p>Confere destino, texto e valor. Depois de executar, eu não repito sozinha se a resposta ficar incerta.</p><button class='btn-ok' id='confirmaBotaoFinal'>✅ Executar agora</button><button class='btn-perigo' id='cancelaBotaoFinal'>Cancelar</button>");
+  var ok=document.getElementById("confirmaBotaoFinal"), no=document.getElementById("cancelaBotaoFinal");
+  if(ok)ok.addEventListener("click",function(){ fechaModal(); elaFala(aprovarPendente(),true); });
+  if(no)no.addEventListener("click",function(){ fechaModal(); elaFala(recusarPendente(),true); });
+ }catch(e){}
+}
+function criarPendenteBotaoFinal(acao){
+ if(!temHabilidade("botaofinaloficial"))instalarHabilidade("botaofinaloficial");
+ if(!canalFinalConectado(acao.canal)){
+  trocarAba("habilidades");
+  return "✅ O canal "+canalFinalNome(acao.canal)+" ainda não está conectado no botão final oficial, então não executei nada. Conecta na aba 🧩 → ✅ Botão final oficial e pede de novo.\n"+guiaBotaoFinal();
+ }
+ if(S.pendenteAprovacao)return "⏳ Já tem uma ação esperando aprovação: "+S.pendenteAprovacao.titulo+". Fala “aprovo” ou “recusa” antes de criar outra, para não misturar destino/valor.";
+ acao.id=acao.id||("luna-"+Date.now()+"-"+Math.random().toString(36).slice(2,8));
+ acao.texto=limparSegredos(String(acao.texto||"").trim());
+ var detalhe=acao.preview||(("Destino: "+canalFinalNome(acao.canal)+(acao.destino?" · "+acao.destino:"")+"\nTexto: “"+acao.texto+"”")+(acao.mediaUrl?"\nMídia pública: "+acao.mediaUrl:"")+(acao.valor?"\nValor: "+moeda(Number(acao.valor)):"")+(acao.aviso?"\n⚠️ "+acao.aviso:""));
+ S.pendenteAprovacao={tipo:"botao-final",titulo:canalFinalNome(acao.canal)+": "+(acao.titulo||acao.texto.slice(0,80)),detalhe:limparSegredos(detalhe),url:"",prompt:"",acao:acao,quando:Date.now(),expiraEm:Date.now()+10*60*1000};
+ salvar(); statusMidia("✅ Esperando aprovo: "+S.pendenteAprovacao.titulo);
+ setTimeout(mostrarAprovacaoBotaoFinal,80);
+ return "✅ Pronto para eu apertar o botão final oficial:"+textoPendenteAprovacao();
+}
+function numeroFinal(txt){
+ var n=String(txt||"").replace(/[^\d,.-]/g,"").replace(/\.(?=\d{3}(\D|$))/g,"").replace(",",".");
+ var v=Number(n); return isFinite(v)?v:0;
+}
+function comandoBotaoFinal(bruto,t){
+ var m;
+ if(/botao final|executar de verdade|postar de verdade|enviar de verdade pelas api|apis oficiais/.test(t)){
+  if(!temHabilidade("botaofinaloficial"))instalarHabilidade("botaofinaloficial");
+  return habBotaoFinal(bruto,t);
+ }
+ m=bruto.match(/(?:cria|criar|gera|gerar)\s+(?:cobran[cç]a\s+)?pix\s*:\s*([^|]+)\|\s*([^|]+)\|\s*([^|]+)(?:\|\s*([\d.,]+))?/i);
+ if(m)return criarPendenteBotaoFinal({canal:"pix",titulo:"gerar cobrança Pix",texto:"Cobrança Pix",chavePix:m[1].trim(),nomePix:m[2].trim(),cidadePix:m[3].trim(),valor:numeroFinal(m[4]||0),txid:"LUNA"+Date.now().toString().slice(-8),preview:"Chave Pix: "+m[1].trim()+"\nRecebedor: "+m[2].trim()+" · Cidade: "+m[3].trim()+"\nValor: "+(numeroFinal(m[4]||0)>0?moeda(numeroFinal(m[4])):"aberto")+"\nEu gero/copio o código; quem paga confirma no banco."});
+ m=bruto.match(/(?:cria|criar|gera|gerar)\s+link\s+(?:de\s+)?pagamento\s+(?:no\s+)?mercado\s+pago\s*:\s*([^|]+)(?:\|\s*([\d.,]+))?/i);
+ if(m){
+  var valorMp=numeroFinal(m[2]||0); if(!(valorMp>0))return "💳 Me passa o valor assim: “cria link de pagamento Mercado Pago: pizza grande | 79,90”.";
+  return criarPendenteBotaoFinal({canal:"mercadopago",titulo:"criar link de pagamento",texto:m[1].trim(),valor:valorMp,aviso:"cria cobrança/link; pagamento só acontece se a pessoa confirmar no checkout."});
+ }
+ m=bruto.match(/(?:manda|envia|enviar)\s+(?:email|e-mail|gmail)(?:\s+oficial)?\s+para\s+([A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,})\s*:\s*([^|]+)(?:\|\s*(.+))?/i);
+ if(m)return criarPendenteBotaoFinal({canal:"gmail",titulo:"enviar e-mail",destino:m[1],assunto:(m[2]||"Mensagem do Brendo").trim(),texto:(m[3]||m[2]||"").trim(),preview:"Para: "+m[1]+"\nAssunto: "+(m[2]||"Mensagem do Brendo").trim()+"\nMensagem: “"+(m[3]||m[2]||"").trim()+"”\nLogin/consentimento do Google é na tela oficial, se pedir."});
+ m=bruto.match(/(?:cria|criar|agenda|agendar)\s+evento\s+(?:no\s+)?(?:google\s+agenda|agenda\s+google)\s*:\s*([^|]+)\|\s*([^|]+)\|\s*([^|]+)(?:\|\s*(.+))?/i);
+ if(m){
+  var ini=m[2].trim().replace(" ","T"), fim=m[3].trim().replace(" ","T");
+  if(!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(ini)||!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(fim))return "📅 Usa assim: “cria evento no Google Agenda: abrir pizzaria | 2026-12-25 18:00 | 2026-12-25 23:30 | Natal”.";
+  return criarPendenteBotaoFinal({canal:"agenda",titulo:"criar evento",texto:m[1].trim(),inicio:ini,fim:fim,descricao:(m[4]||"").trim(),preview:"Evento: "+m[1].trim()+"\nInício: "+ini+" · Fim: "+fim+"\nDescrição: "+(m[4]||"").trim()});
+ }
+ m=bruto.match(/(?:manda|envia|enviar)\s+whatsapp\s+(?:oficial|cloud|api)\s+para\s+(\+?[\d\s()-]{10,20})\s*:\s*(.+)/i);
+ if(m)return criarPendenteBotaoFinal({canal:"whatsapp",titulo:"enviar WhatsApp",destino:m[1].replace(/\D/g,""),texto:m[2].trim(),aviso:"WhatsApp Cloud pode cobrar; texto livre só dentro da janela de 24h depois que o cliente chamou. Fora dela, a Meta exige template aprovado."});
+ m=bruto.match(/(?:faz pra mim\s*:?\s*)?(?:posta|postar|publica|publicar|manda|mandar|envia|enviar)\s+(?:no|na|pelo|pela)\s+(facebook|instagram|threads|slack|mastodon|bluesky|linkedin|pinterest|x)\s*:\s*(.+)/i);
+ if(m){
+  var canal=norm(m[1]), resto=m[2].trim(), partes=resto.split("|").map(function(x){return x.trim();});
+  if(/^faz pra mim/i.test(bruto.trim())&&!canalFinalConectado(canal))return null;
+  var media=partes.find(function(x){return /^https:\/\//i.test(x);})||"";
+  var textoPost=partes.filter(function(x){return x!==media;}).join(" | ").trim()||resto;
+  if((canal==="instagram"||canal==="pinterest")&&!urlHttpsFinal(media))return "🖼️ "+canalFinalNome(canal)+" pela API oficial precisa de imagem/vídeo em link público. Usa: “posta no "+canalFinalNome(canal)+": legenda | https://link-publico-da-foto.jpg”. Não executei nada.";
+  var aviso=canal==="x"?"X pode cobrar créditos por post (mais caro com link).":(canal==="facebook"?"posta na Página conectada, não no perfil pessoal.":"");
+  return criarPendenteBotaoFinal({canal:canal,titulo:"postar/enviar",texto:textoPost,mediaUrl:urlHttpsFinal(media),link:canal==="facebook"?urlHttpsFinal(media):"",aviso:aviso});
+ }
+ return null;
+}
+function ligarBotaoFinal(){
+ var porId=function(id){return document.getElementById(id);};
+ var acao=function(id,fn){var b=porId(id); if(b)b.addEventListener("click",fn);};
+ acao("btnBotaoFinal",function(){ trocarAba("habilidades"); elaFala(habBotaoFinal("botão final oficial",norm("botão final oficial")),true); });
+ acao("btnFinalSalvar",function(){
+  var campos={facebookPageId:"finalFacebookPageId",facebookToken:"finalFacebookToken",instagramId:"finalInstagramId",instagramToken:"finalInstagramToken",instagramHost:"finalInstagramHost",threadsId:"finalThreadsId",threadsToken:"finalThreadsToken",whatsappPhoneId:"finalWhatsappPhoneId",whatsappToken:"finalWhatsappToken",slackWebhook:"finalSlackWebhook",mastodonInstance:"finalMastodonInstance",mastodonToken:"finalMastodonToken",blueskyHandle:"finalBlueskyHandle",blueskyAppPassword:"finalBlueskyAppPassword",xToken:"finalXToken",linkedinUrn:"finalLinkedinUrn",linkedinToken:"finalLinkedinToken",pinterestBoard:"finalPinterestBoard",pinterestToken:"finalPinterestToken",googleClientId:"finalGoogleClientId",mercadoPagoToken:"finalMercadoPagoToken"};
+  var dados={}, atual=conectoresGuardados();
+  Object.keys(campos).forEach(function(k){ var el=porId(campos[k]); var v=el?String(el.value||"").trim():""; dados[k]=v||atual[k]||""; if(el&&el.type==="password")el.value=""; });
+  if(dados.mastodonInstance)dados.mastodonInstance=urlHttpsFinal(dados.mastodonInstance).replace(/\/+$/,"");
+  if(dados.blueskyHandle)dados.blueskyHandle=dados.blueskyHandle.replace(/^@/,"");
+  salvarConectores(dados);
+  if(!temHabilidade("botaofinaloficial"))instalarHabilidade("botaofinaloficial");
+  trocarAba("conversa");
+  elaFala("✅ Botão final oficial salvo neste aparelho e campos de token apagados da tela.\n"+resumoBotaoFinal()+"\nTesta sem postar no botão 🧪, ou pede direto: “posta no Facebook: hoje tem pizza grande”.",true);
+ });
+ acao("btnFinalTestar",function(){ trocarAba("conversa"); elaFala("🧪 Testando conexões oficiais sem postar/enviar…",true); testarBotaoFinal().then(function(msg){elaFala(msg,true);}).catch(function(e){elaFala("🧪 "+e.message,true);}); });
+ acao("btnFinalGuia",function(){ trocarAba("conversa"); elaFala(guiaBotaoFinal(),true); });
+ acao("btnFinalApagar",function(){
+  abreModal("<h2>🗑️ Apagar botão final?</h2><p>Remove tokens do botão final deste aparelho. Telegram/Discord/webhook continuam. Nada muda nas suas contas; revogue também no serviço se quiser cortar o acesso.</p><button class='btn-perigo' id='confirmaApagarFinal'>Sim, apagar</button><button class='btn-ok' onclick='fechaModal()'>Não</button>");
+  var b=document.getElementById("confirmaApagarFinal");
+  if(b)b.addEventListener("click",function(){
+   var c=conectoresGuardados();
+   ["facebookPageId","facebookToken","instagramId","instagramToken","instagramHost","threadsId","threadsToken","whatsappPhoneId","whatsappToken","slackWebhook","mastodonInstance","mastodonToken","blueskyHandle","blueskyAppPassword","xToken","linkedinUrn","linkedinToken","pinterestBoard","pinterestToken","googleClientId","mercadoPagoToken"].forEach(function(k){delete c[k];});
+   googleTokenMemoria={token:"",escopo:"",expiraEm:0};
+   try{localStorage.setItem(CHAVE_CONECTORES,JSON.stringify(c));}catch(e){}
+   S.conectoresStatus=statusBotaoFinal(c); salvar(); statusConectoresHtml(); statusBotaoFinalHtml(); fechaModal();
+   elaFala("🗑️ Botão final apagado deste aparelho. Para cortar de vez, revoga o token/permissão no serviço também.",true);
+  });
+ });
+ statusBotaoFinalHtml();
 }
 
 /* ---------- aparelho avançado e notificações ---------- */
@@ -2962,19 +3391,19 @@ function ligarTudoFaltante(){
   });
   acao("btnConSalvar",function(){
     var atual=conectoresGuardados();
-    var dados={
+    var dados=Object.assign({},atual,{
       telegramToken:((porId("conTelegramToken")||{}).value||"").trim()||atual.telegramToken||"",
       telegramChat:((porId("conTelegramChat")||{}).value||"").trim()||atual.telegramChat||"",
       discordWebhook:((porId("conDiscordWebhook")||{}).value||"").trim()||atual.discordWebhook||"",
       webhook:((porId("conWebhook")||{}).value||"").trim()||atual.webhook||""
-    };
+    });
     salvarConectores(dados);
     ["conTelegramToken","conTelegramChat","conDiscordWebhook","conWebhook"].forEach(function(id){ var c=porId(id); if(c)c.value=""; });
     trocarAba("conversa");
     elaFala(habConectores("conectores","conectores")+"\n\nSalvei neste aparelho e apaguei os campos da tela. Testa: “manda no telegram: oi, sou a Luna” e depois “aprovo”.",true);
   });
   acao("btnConApagar",function(){
-    abreModal("<h2>🗑️ Apagar conectores?</h2><p>Telegram, Discord e webhook param de enviar neste aparelho. Nada muda nas suas contas.</p><button class='btn-perigo' id='confirmaApagarCon'>Sim, apagar</button><button class='btn-ok' onclick='fechaModal()'>Não</button>");
+    abreModal("<h2>🗑️ Apagar conectores?</h2><p>Todos os conectores e tokens do botão final param de enviar neste aparelho. Nada muda nas suas contas.</p><button class='btn-perigo' id='confirmaApagarCon'>Sim, apagar</button><button class='btn-ok' onclick='fechaModal()'>Não</button>");
     var b=document.getElementById("confirmaApagarCon");
     if(b)b.addEventListener("click",function(){ apagarConectores(); fechaModal(); elaFala("🗑️ Conectores apagados deste aparelho.",true); });
   });
@@ -2982,7 +3411,7 @@ function ligarTudoFaltante(){
   acao("btnTudoLanterna",function(){ trocarAba("conversa"); elaFala(usarHabilidade("aparelhoavancado","lanterna",norm("lanterna")),true); });
   acao("btnTudoTela",function(){ trocarAba("conversa"); elaFala(usarHabilidade("aparelhoavancado","tela acesa",norm("tela acesa")),true); });
   acao("btnTudoAparelho",function(){ trocarAba("conversa"); elaFala(usarHabilidade("aparelhoavancado","o que meu aparelho deixa você fazer?",norm("o que meu aparelho deixa você fazer?")),true); });
-  statusSyncHtml(); statusConectoresHtml();
+  statusSyncHtml(); statusConectoresHtml(); ligarBotaoFinal();
   /* compartilhamento recebido de outro aplicativo (share target) */
   try{
     if(typeof location!=="undefined"&&location.search){
@@ -3000,9 +3429,10 @@ function ligarTudoFaltante(){
 ligarTudoFaltante();
 
 
-var EXECUTORES={calculadora:habCalculadora,lembretes:habLembretes,tarefas:habTarefas,conversor:habConversor,foco:habFoco,calma:habCalma,ingles:habIngles,senha:habSenha,sorteio:habSorteio,tabuada:habTabuada,historias:habHistorias,negocio:habNegocio,motivacao:habMotivacao,relogio:habRelogio,planejador:habPlanejador,metas:habMetas,projetos:habProjetos,pesquisa:habPesquisa,resumo:habResumo,escrita:habEscrita,anuncio:habAnuncio,financas:habFinancas,compras:habCompras,habitos:habHabitos,estudo:habEstudo,codigo:habCodigo,reuniao:habReuniao,viagem:habViagem,conteudo:habConteudo,decisao:habDecisao,briefing:habBriefing,buscamemoria:habBuscaMemoria,automacao:habAutomacao,documentos:habDocumentos,planilhas:habPlanilhas,apresentacao:habApresentacao,calendario:habCalendario,tradutor:habTradutor,imagem:habImagem,email:habEmail,arquivos:habArquivos,seguranca:habSeguranca,notas:habNotas,caixa:habCaixa,estoque:habEstoque,precificacao:habPrecificacao,cardapio:habCardapio,qrcode:habQr,linksuteis:habLinks,clima:habClima,localizacao:habLocalizacao,aparelho:habAparelho,ferramentastexto:habFerramentasTexto,datas:habDatas,juros:habJuros,saudecalc:habSaudeCalc,combustivel:habCombustivel,receita:habReceita,nomes:habNomes,checklist:habChecklist,desenho:habDesenho,musica:habMusica,piadas:habPiadas,conversormoeda:habMoeda,backuptexto:habBackupTexto,compartilhar:habCompartilhar,abrirsites:habAbrirSites,cerebronuvem:habCerebroNuvem,imagemia:habImagemIA,videoia:habVideoIA,contasseguras:habContasSeguras,agentecontas:habAgenteContas,internetviva:habInternetViva,arquivosreais:habArquivosReais,cameraeditor:habCameraEditor,gravador:habGravador,graficos:habGraficos,codigoexecuta:habCodigoExecuta,sincroniza:habSincroniza,conectoresoficiais:habConectores,aparelhoavancado:habAparelhoAvancado,notificacoes:habNotificacoes};
+var EXECUTORES={calculadora:habCalculadora,lembretes:habLembretes,tarefas:habTarefas,conversor:habConversor,foco:habFoco,calma:habCalma,ingles:habIngles,senha:habSenha,sorteio:habSorteio,tabuada:habTabuada,historias:habHistorias,negocio:habNegocio,motivacao:habMotivacao,relogio:habRelogio,planejador:habPlanejador,metas:habMetas,projetos:habProjetos,pesquisa:habPesquisa,resumo:habResumo,escrita:habEscrita,anuncio:habAnuncio,financas:habFinancas,compras:habCompras,habitos:habHabitos,estudo:habEstudo,codigo:habCodigo,reuniao:habReuniao,viagem:habViagem,conteudo:habConteudo,decisao:habDecisao,briefing:habBriefing,buscamemoria:habBuscaMemoria,automacao:habAutomacao,documentos:habDocumentos,planilhas:habPlanilhas,apresentacao:habApresentacao,calendario:habCalendario,tradutor:habTradutor,imagem:habImagem,email:habEmail,arquivos:habArquivos,seguranca:habSeguranca,notas:habNotas,caixa:habCaixa,estoque:habEstoque,precificacao:habPrecificacao,cardapio:habCardapio,qrcode:habQr,linksuteis:habLinks,clima:habClima,localizacao:habLocalizacao,aparelho:habAparelho,ferramentastexto:habFerramentasTexto,datas:habDatas,juros:habJuros,saudecalc:habSaudeCalc,combustivel:habCombustivel,receita:habReceita,nomes:habNomes,checklist:habChecklist,desenho:habDesenho,musica:habMusica,piadas:habPiadas,conversormoeda:habMoeda,backuptexto:habBackupTexto,compartilhar:habCompartilhar,abrirsites:habAbrirSites,cerebronuvem:habCerebroNuvem,imagemia:habImagemIA,videoia:habVideoIA,contasseguras:habContasSeguras,agentecontas:habAgenteContas,internetviva:habInternetViva,arquivosreais:habArquivosReais,cameraeditor:habCameraEditor,gravador:habGravador,graficos:habGraficos,codigoexecuta:habCodigoExecuta,sincroniza:habSincroniza,conectoresoficiais:habConectores,aparelhoavancado:habAparelhoAvancado,notificacoes:habNotificacoes,botaofinaloficial:habBotaoFinal};
 /* Ela percebe o que ele quer, procura a habilidade, instala se faltar e já usa. */
 function detectarHabilidade(bruto,t){
+  if(/botao final|posta no (facebook|instagram|threads|slack|mastodon|bluesky|linkedin|pinterest|x)|whatsapp oficial|cria.*(pix|link de pagamento mercado pago)/.test(t)) return "botaofinaloficial";
   if(/manda no telegram|manda no discord|manda no webhook|envia no telegram|envia no discord|conectores|enviar de verdade/.test(t)) return "conectoresoficiais";
   if(/sincroniz|outro celular|passa.*memorias.*celular/.test(t)) return "sincroniza";
   if(/clima em|tempo em|previsao.*(hoje|amanha)|dolar agora|euro agora|cambio|cep \d|feriados|wikipedia|o que e .+ na wikipedia|rota de .+ para|como chegar/.test(t)) return "internetviva";
@@ -3217,7 +3647,7 @@ function desinstalarPelaLoja(id){
   if(hab) elaFala("Desinstalei "+hab.icone+" "+hab.nome+". Se quiser de volta, é só pedir 🧩",true);
 }
 function usarExemplo(id){
-  var exemplos={calculadora:"quanto é 15% de 80?",lembretes:"meus lembretes",tarefas:"minha lista",conversor:"10 km em milhas",foco:"modo foco 25 minutos",calma:"me ajuda a respirar",ingles:"me ensina inglês",senha:"gera uma senha forte",sorteio:"cara ou coroa",tabuada:"treina tabuada comigo",historias:"conta uma história",negocio:"me dá uma ideia pra vender mais",motivacao:"me motiva",relogio:"que horas são em Londres?",imagemia:"cria uma imagem de pizza grande saindo do forno",videoia:"cria um vídeo de pizza saindo do forno",contasseguras:"minhas contas seguras",agentecontas:"modo agente",internetviva:"clima em Recanto das Emas",arquivosreais:"ler arquivo",cameraeditor:"tirar foto",gravador:"gravar áudio",graficos:"gráfico vendas: seg 10, ter 20, qua 15",codigoexecuta:"roda código: console.log(2+3)",sincroniza:"sincronizar celulares",conectoresoficiais:"conectores",aparelhoavancado:"o que meu aparelho deixa você fazer?",notificacoes:"liga notificações"};
+  var exemplos={calculadora:"quanto é 15% de 80?",lembretes:"meus lembretes",tarefas:"minha lista",conversor:"10 km em milhas",foco:"modo foco 25 minutos",calma:"me ajuda a respirar",ingles:"me ensina inglês",senha:"gera uma senha forte",sorteio:"cara ou coroa",tabuada:"treina tabuada comigo",historias:"conta uma história",negocio:"me dá uma ideia pra vender mais",motivacao:"me motiva",relogio:"que horas são em Londres?",imagemia:"cria uma imagem de pizza grande saindo do forno",videoia:"cria um vídeo de pizza saindo do forno",contasseguras:"minhas contas seguras",agentecontas:"modo agente",internetviva:"clima em Recanto das Emas",arquivosreais:"ler arquivo",cameraeditor:"tirar foto",gravador:"gravar áudio",graficos:"gráfico vendas: seg 10, ter 20, qua 15",codigoexecuta:"roda código: console.log(2+3)",sincroniza:"sincronizar celulares",conectoresoficiais:"conectores",botaofinaloficial:"botão final oficial",aparelhoavancado:"o que meu aparelho deixa você fazer?",notificacoes:"liga notificações"};
   trocarAba("conversa");
   document.getElementById("texto").value=exemplos[id]||"";
   enviar();
@@ -3323,6 +3753,8 @@ function responde(bruto){
   var cmdRepo=comandoRepositorio(bruto,t);
   if(cmdRepo) return cmdRepo;
   // contas seguras: aprovar/recusar pendente, conectar e preparar ação
+  var cmdFinal=comandoBotaoFinal(bruto,t);
+  if(cmdFinal) return cmdFinal;
   var cmdTudo=comandoTudoFaltante(bruto,t);
   if(cmdTudo) return cmdTudo;
   var cmdContas=comandoContasSeguras(bruto,t);
@@ -3580,7 +4012,7 @@ document.getElementById("btnAtualizarAgora").addEventListener("click",function()
 });
 document.getElementById("btnExportar").addEventListener("click",function(){
   try{
-    var estadoBackup=JSON.parse(JSON.stringify(S)); delete estadoBackup.githubToken; delete estadoBackup.conectores; delete estadoBackup.syncSenha; delete estadoBackup.tokenGithub; delete estadoBackup.repoToken; var blob=new Blob([JSON.stringify({lunaBackup:1,exportadoEm:new Date().toISOString(),estado:estadoBackup},null,2)],{type:"application/json"});
+    var estadoBackup=JSON.parse(JSON.stringify(S)); delete estadoBackup.githubToken; delete estadoBackup.conectores; delete estadoBackup.pendenteAprovacao; delete estadoBackup.syncSenha; delete estadoBackup.tokenGithub; delete estadoBackup.repoToken; var blob=new Blob([JSON.stringify({lunaBackup:1,exportadoEm:new Date().toISOString(),estado:estadoBackup},null,2)],{type:"application/json"});
     var a=document.createElement("a");
     a.href=URL.createObjectURL(blob); a.download="luna-backup.json"; a.click();
     elaFala("📤 Backup exportado: memórias, habilidades, lembretes e lista. Guarda esse arquivo que eu volto igualzinha se trocar de celular.",true);
@@ -3598,7 +4030,7 @@ if(arquivoBackup) arquivoBackup.addEventListener("change",function(){
       var dados=JSON.parse(leitor.result);
       var estado=dados && dados.estado;
       if(!estado || !estado.perfil) throw new Error("invalido");
-      S=estado; delete S.githubToken; delete S.tokenGithub; delete S.repoToken;
+      S=estado; delete S.githubToken; delete S.tokenGithub; delete S.repoToken; delete S.pendenteAprovacao; delete S.conectores;
       if(!S.habilidades)S.habilidades={}; if(!S.propostasRepo)S.propostasRepo=[]; if(!S.pedidosEvolucao)S.pedidosEvolucao=[];
       if(!S.lembretes)S.lembretes=[]; if(!S.tarefas)S.tarefas=[];
       salvar(); atualizaBarras(); renderHabilidades(); renderMemorias(); atualizaStatus(); sincronizaOpcoesVoz();

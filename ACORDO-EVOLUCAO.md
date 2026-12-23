@@ -14,7 +14,8 @@ Conversa e acordo de evolução da Luna, companheira do Brendo.
 4. Toda evolução testada, sem apagar memória, voz ou habilidades.
 5. Nenhuma chave/senha/documento no código, backup ou repositório.
 6. Transparência: iniciativa simulada e aprendizado de dados; não é consciência nem vontade própria real.
-7. Imagem grátis sem chave; vídeo/contas só com login oficial e aprovação do Brendo, sem senha na Luna e sem botão final escondido.
+7. Imagem grátis sem chave; vídeo/contas só com login oficial e aprovação do Brendo, sem senha da conta na Luna e sem ação escondida.
+8. Botão final oficial: com canal conectado, Luna executa enviar/postar/criar cobrança pela API oficial depois da aprovação exata; tokens só no aparelho, fora de backup/sync; resultado incerto não é repetido automaticamente.
 
 ## Próximos níveis
 - [x] Nível 1: conversa, voz, memória e 33 habilidades locais.
@@ -28,4 +29,5 @@ Conversa e acordo de evolução da Luna, companheira do Brendo.
 ## Espelho do Muse (23/12)
 - Luna confere `evolucao-muse.json` ao abrir e a cada 30 min aberta, instala habilidades testadas que faltarem e se atualiza para a versão publicada.
 - Toda evolução nova do Muse publicada na Luna entra no manifesto junto. Servidor/conta/chave protegida nunca fingidos.
-- [x] Nível 8: tudo que faltava — dados ao vivo com fonte, ler arquivo/foto/PDF, câmera/QR/gravador/editor, gráficos, código isolado, sincronização criptografada, enviar de verdade por Telegram/Discord/webhook com aprovação, aparelho avançado e notificações. Botão final dentro de Facebook/Instagram/banco continua do Brendo: navegador não deixa página apertar botão em outro site.
+- [x] Nível 8: tudo que faltava — dados ao vivo com fonte, ler arquivo/foto/PDF, câmera/QR/gravador/editor, gráficos, código isolado, sincronização criptografada, enviar de verdade por Telegram/Discord/webhook com aprovação, aparelho avançado e notificações.
+- [x] Nível 9: botão final oficial — Facebook Página, Instagram, Threads, WhatsApp Cloud, Gmail/Agenda Google, Slack, Mastodon, Bluesky, X, LinkedIn, Pinterest, Mercado Pago e Pix copia e cola, com aprovação exata por ação e tokens só no aparelho. Sem conector oficial, Luna deixa preenchido; pagamento em banco é confirmado pela pessoa no banco.

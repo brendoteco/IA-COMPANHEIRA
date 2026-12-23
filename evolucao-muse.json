@@ -1,6 +1,6 @@
 {
-  "versao": "2026-12-23-tudo-faltante-1",
-  "versaoApp": "2026-12-23-luna-tudo-faltante",
+  "versao": "2026-12-23-botao-final-oficial-1",
+  "versaoApp": "2026-12-23-luna-botao-final-oficial",
   "habilidades": [
     "calculadora",
     "lembretes",
@@ -83,7 +83,8 @@
     "sincroniza",
     "conectoresoficiais",
     "aparelhoavancado",
-    "notificacoes"
+    "notificacoes",
+    "botaofinaloficial"
   ],
   "regra": "Muse publica habilidade testada aqui; Luna confere ao abrir e a cada 30 min aberta, instala e se atualiza. Servidor/conta/chave protegida nunca fingidos.",
   "capacidades": [
@@ -116,10 +117,6 @@
       "estado": "puter-conta-do-brendo-com-aprovacao-pode-usar-creditos"
     },
     {
-      "nome": "modo agente nas contas: plano numerado, aprovacao do Brendo, executa copiar/abrir destino preenchido, permissoes revogaveis fila parar historico",
-      "estado": "aprovacao-por-acao-botao-final-do-brendo-sem-senha"
-    },
-    {
       "nome": "dados ao vivo clima cambio cep feriados wikipedia traducao rota",
       "estado": "fontes-gratuitas-sem-chave-com-fonte"
     },
@@ -142,6 +139,14 @@
     {
       "nome": "lanterna tela acesa notificacoes nfc bluetooth contatos",
       "estado": "permissao-do-aparelho"
+    },
+    {
+      "nome": "modo agente e botao final oficial: APIs oficiais conectadas executam enviar/postar/criar cobranca depois da aprovacao exata; sem conector, destino preenchido",
+      "estado": "aprovacao-por-acao-token-so-no-aparelho-fora-backup-sync"
+    },
+    {
+      "nome": "facebook pagina instagram threads whatsapp cloud gmail agenda slack mastodon bluesky x linkedin pinterest mercado pago pix",
+      "estado": "api-oficial-com-conector-e-aprovacao-custos-da-plataforma-quando-houver"
     }
   ]
 }
