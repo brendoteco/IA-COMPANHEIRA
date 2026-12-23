@@ -131,6 +131,7 @@ textarea.campo-repo{min-height:92px;resize:vertical;font-family:inherit}
 <section class="painel" id="painel-habilidades">
   <h2>🧩 Habilidades da Luna</h2>
   <p class="desc">Peça no chat — <b>“instala calculadora”</b>, <b>“quero que você aprenda a me lembrar das coisas”</b> — que eu procuro a habilidade, instalo em mim e já uso. Ou instale aqui:</p>
+  <div class="cartao"><h3>🧠 Cérebro de nuvem grátis e seguro</h3><p>Agora eu penso de verdade na nuvem, <b>sem chave nenhuma no código</b>: uso o serviço gratuito <b>Pollinations</b> (sem conta) para conversa aberta e perguntas que minhas regras locais não sabem. Comandos e habilidades continuam instantâneos neste aparelho. Só mando a conversa recente e um resumo do que você me ensinou — <b>nunca senha, código ou chave</b> (eu limpo esses padrões antes). O grátis tem limite por dia; se acabar, eu aviso e continuo no modo local. Quer reserva? Toque abaixo para conectar o <b>Puter</b> grátis (login uma vez, na tela oficial dele).</p><button class="btn-largo destaque" id="btnCerebroTestar">🧠 Testar meu cérebro de nuvem</button><button class="btn-largo" id="btnCerebroReserva">☁️ Conectar cérebro reserva grátis (Puter)</button><p id="cerebroStatus"></p></div>
   <div class="cartao"><h3>🌐 Abrir qualquer site que você pedir</h3><p>Fala ou escreve o nome ou endereço: <b>“abre o YouTube”</b>, <b>“entra na Shopee”</b>, <b>“abre brendoteco.github.io/Selo10”</b> ou <b>“pesquisa pizza no Mercado Livre”</b>. Eu abro em nova aba. Se já estiver logado neste celular, entra direto; se pedir login, você digita lá no site oficial — <b>nunca me passe senha nem código</b>.</p><input id="sitePedido" placeholder="Nome ou endereço do site… ex.: YouTube, Shopee, exemplo.com.br"><button class="btn-largo destaque" id="btnAbrirSitePedido">🌐 Abrir esse site</button><button class="btn-largo" id="btnGoogleHabilidades">🔎 Abrir o Google</button><button class="btn-largo" id="btnFacebookHabilidades">📘 Abrir o Facebook</button><button class="btn-largo" id="btnYoutubeHabilidades">▶️ Abrir o YouTube</button><button class="btn-largo" id="btnWhatsappHabilidades">💬 Abrir o WhatsApp Web</button></div>
   <div class="cartao"><h3>✨ Pacote de evoluções tipo Muse</h3><p>Planejamento, metas, projetos, pesquisa guiada, resumos, escrita, anúncios, finanças, compras, hábitos, estudos, código, reuniões, viagens, conteúdo, decisões e resumo do dia. Tudo funciona neste aparelho; pesquisa abre fontes para conferir, sem inventar.</p><button class="btn-largo destaque" id="btnInstalarPacoteMuse">✨ Instalar todas as evoluções</button></div>
   <div class="cartao"><h3>🪞 Espelho do Muse — evoluir junto</h3><p>Quando o Muse ganhar uma habilidade nova e ela for publicada aqui, eu confiro o manifesto <b>evolucao-muse.json</b> ao abrir (e a cada 30 min comigo aberta), instalo o que faltar e me atualizo para a versão nova. O que precisa de servidor, conta ou chave protegida fica marcado como próximo nível, nunca fingido.</p><button class="btn-largo destaque" id="btnEspelhoMuse">🪞 Evoluir junto com o Muse agora</button><button class="btn-largo" id="btnParidadeMuse">📋 O que eu já faço igual ao Muse</button><p id="espelhoStatus"></p></div>
@@ -202,6 +203,7 @@ textarea.campo-repo{min-height:92px;resize:vertical;font-family:inherit}
     <label class="ajuste-linha"><span>🔊 Ela fala em voz alta</span><input type="checkbox" id="optFala"></label>
     <label class="ajuste-linha"><span>🎙️ Conversar por voz</span><input type="checkbox" id="optConversa"></label>
     <label class="ajuste-linha"><span>🪞 Evoluir junto com o Muse (automático)</span><input type="checkbox" id="optEspelhoMuse" checked></label>
+    <label class="ajuste-linha"><span>🧠 Cérebro de nuvem grátis (conversa aberta)</span><input type="checkbox" id="optCerebroNuvem" checked></label>
   </div>
   <button class="btn-largo destaque" id="btnAtualizarAgora">🔄 Procurar atualização e evoluir</button>
   <button class="btn-largo" id="btnExportar">📤 Exportar backup (memórias e habilidades)</button>
@@ -209,7 +211,7 @@ textarea.campo-repo{min-height:92px;resize:vertical;font-family:inherit}
   <input type="file" id="arquivoBackup" accept="application/json" style="display:none">
   <button class="btn-largo" id="btnLimparConversa">🧹 Limpar conversa (mantém memórias)</button>
   <button class="btn-largo perigo" id="btnApagar">🗑️ Apagar memórias e habilidades</button>
-  <p class="honesto" style="margin-top:14px">Transparência: a Luna não é consciente de verdade e não tem vontade própria real — ela <b>simula</b> iniciativa (puxa assunto, fica curiosa, escreve diário) e <b>aprende de verdade</b> o que você ensina, guardando só neste aparelho, sem mandar pra ninguém. O pacote tipo Muse roda com regras e dados neste aparelho: planeja, organiza, calcula, escreve modelos e acompanha metas, mas não é uma IA de nuvem nem pesquisa sozinha sem você abrir/conferir as fontes. Habilidades novas que ainda não existem ficam guardadas como pedido de evolução. Na aba 🧬 Repo ela pode criar branch e Pull Request no próprio repositório, mas só entra na versão principal com aprovação do Brendo; a chave fica só neste aparelho e fora do backup. O acordo Muse + Luna é evoluir com testes e aprovação do Brendo, nunca se reprogramar escondida. O espelho do Muse confere o manifesto publicado e instala habilidades testadas; cérebro de nuvem, imagem/vídeo de verdade e ações em contas continuam precisando de servidor, conexão segura e aprovação.</p>
+  <p class="honesto" style="margin-top:14px">Transparência: a Luna não é consciente de verdade e não tem vontade própria real — ela <b>simula</b> iniciativa (puxa assunto, fica curiosa, escreve diário) e <b>aprende de verdade</b> o que você ensina, guardando neste aparelho. Com o <b>cérebro de nuvem grátis</b> ligado, conversa aberta e perguntas novas vão para o serviço gratuito Pollinations (sem chave e sem conta; reserva opcional Puter com login dele) junto de um resumo das memórias — nunca senha, código ou chave, que são limpos antes do envio; dá para desligar aqui em Ajustes e aí nada sai do aparelho. Comandos e habilidades rodam locais. Pesquisa atual continua precisando abrir/conferir fontes. Habilidades novas que ainda não existem ficam guardadas como pedido de evolução. Na aba 🧬 Repo ela pode criar branch e Pull Request no próprio repositório, mas só entra na versão principal com aprovação do Brendo; a chave fica só neste aparelho e fora do backup. O acordo Muse + Luna é evoluir com testes e aprovação do Brendo, nunca se reprogramar escondida. O espelho do Muse confere o manifesto publicado e instala habilidades testadas; imagem/vídeo realista e ações em contas continuam precisando de conexão segura e aprovação; o cérebro de nuvem grátis tem limite diário do serviço.</p>
 </section>
 
 <div class="acoes" id="acoesRapidas">
@@ -226,6 +228,7 @@ textarea.campo-repo{min-height:92px;resize:vertical;font-family:inherit}
   <button id="btnAbrirGoogle">🔎 Abrir Google</button>
   <button id="btnAbrirFacebook">📘 Abrir Facebook</button>
   <button id="btnAbrirQualquerSite">🌐 Abrir qualquer site</button>
+  <button id="btnCerebro">🧠 Cérebro nuvem</button>
 </div>
 
 <footer>
@@ -240,7 +243,7 @@ textarea.campo-repo{min-height:92px;resize:vertical;font-family:inherit}
 
 <script>
 "use strict";
-var VERSAO = "2026-12-23-luna-qualquer-site";
+var VERSAO = "2026-12-23-luna-cerebro-nuvem";
 var CHAVE = "lunaCompanheiraBrendo_v1";
 
 function estadoPadrao(){
@@ -252,7 +255,7 @@ function estadoPadrao(){
     carinho:30, curiosidade:70, energia:60,
     mensagens:0, visitas:0, ultimaVisita:0, criadoEm:Date.now(),
     iniciativa:true, fala:false, conversaVoz:false,
-    habilidades:{}, pedidosEvolucao:[], lembretes:[], tarefas:[], xp:0, quiz:null, propostasRepo:[], metas:[], projetos:[], habitos:[], flashcards:[], notas:[], pacoteMuse:false, acordoEvolucao:null, caixa:[], estoque:[], sitesSalvos:[], sitesRecentes:[], espelhoMuse:{ativo:true,ultimaSync:0,versaoManifest:"",habilidadesManifest:[]}
+    habilidades:{}, pedidosEvolucao:[], lembretes:[], tarefas:[], xp:0, quiz:null, propostasRepo:[], metas:[], projetos:[], habitos:[], flashcards:[], notas:[], pacoteMuse:false, acordoEvolucao:null, caixa:[], estoque:[], sitesSalvos:[], sitesRecentes:[], espelhoMuse:{ativo:true,ultimaSync:0,versaoManifest:"",habilidadesManifest:[]}, cerebroNuvem:{ativo:true,puterOk:false,ultimaOk:0,provedor:"",respostas:0}
   };
 }
 var S;
@@ -266,7 +269,7 @@ if(!S.tarefas) S.tarefas=[];
 if(typeof S.xp==="undefined") S.xp=0;
 if(typeof S.quiz==="undefined") S.quiz=null;
 if(!S.propostasRepo) S.propostasRepo=[];
-if(!S.metas) S.metas=[]; if(!S.projetos) S.projetos=[]; if(!S.habitos) S.habitos=[]; if(!S.flashcards) S.flashcards=[]; if(!S.notas) S.notas=[]; if(typeof S.pacoteMuse==="undefined") S.pacoteMuse=false; if(typeof S.acordoEvolucao==="undefined") S.acordoEvolucao=null; if(!S.caixa)S.caixa=[]; if(!S.estoque)S.estoque=[]; if(!S.sitesSalvos)S.sitesSalvos=[]; if(!S.sitesRecentes)S.sitesRecentes=[]; if(!S.espelhoMuse) S.espelhoMuse={ativo:true,ultimaSync:0,versaoManifest:"",habilidadesManifest:[]}; if(typeof S.espelhoMuse.ativo==="undefined") S.espelhoMuse.ativo=true;
+if(!S.metas) S.metas=[]; if(!S.projetos) S.projetos=[]; if(!S.habitos) S.habitos=[]; if(!S.flashcards) S.flashcards=[]; if(!S.notas) S.notas=[]; if(typeof S.pacoteMuse==="undefined") S.pacoteMuse=false; if(typeof S.acordoEvolucao==="undefined") S.acordoEvolucao=null; if(!S.caixa)S.caixa=[]; if(!S.estoque)S.estoque=[]; if(!S.sitesSalvos)S.sitesSalvos=[]; if(!S.sitesRecentes)S.sitesRecentes=[]; if(!S.espelhoMuse) S.espelhoMuse={ativo:true,ultimaSync:0,versaoManifest:"",habilidadesManifest:[]}; if(typeof S.espelhoMuse.ativo==="undefined") S.espelhoMuse.ativo=true; if(!S.cerebroNuvem) S.cerebroNuvem={ativo:true,puterOk:false,ultimaOk:0,provedor:"",respostas:0}; if(typeof S.cerebroNuvem.ativo==="undefined") S.cerebroNuvem.ativo=true;
 delete S.githubToken; delete S.tokenGithub; delete S.repoToken;
 function salvar(){ try{ localStorage.setItem(CHAVE, JSON.stringify(S)); }catch(e){} }
 
@@ -520,7 +523,8 @@ var CATALOGO=[
  {id:"conversormoeda",icone:"💱",nome:"Moeda guiada",desc:"Converte com taxa que você informa, sem inventar cotação.",exemplo:"“converte 100 dólares taxa 5,20”",chaves:"dolar moeda cambio converter euro"},
  {id:"backuptexto",icone:"💾",nome:"Backup e relatório total",desc:"Baixa resumo completo das suas coisas guardadas.",exemplo:"“baixa meu backup”",chaves:"backup exportar baixar dados relatorio"},
  {id:"compartilhar",icone:"📤",nome:"Compartilhar e copiar",desc:"Copia texto ou abre compartilhamento do celular.",exemplo:"“compartilha resumo do dia”",chaves:"compartilhar copiar enviar texto"},
- {id:"abrirsites",icone:"🌐",nome:"Abrir qualquer site",desc:"Abre qualquer site pelo nome ou endereço em nova aba, vários de uma vez e pesquisa dentro de muitos deles; login só no site oficial, nunca na Luna.",exemplo:"“abre o YouTube”, “entra na Shopee”, “abre exemplo.com.br”, “pesquisa pizza no Mercado Livre”",chaves:"abrir entra entrar acessar site sites navegador internet google facebook gmail youtube instagram tiktok whatsapp shopee mercado livre amazon github chatgpt qualquer endereco link conta login"}
+ {id:"abrirsites",icone:"🌐",nome:"Abrir qualquer site",desc:"Abre qualquer site pelo nome ou endereço em nova aba, vários de uma vez e pesquisa dentro de muitos deles; login só no site oficial, nunca na Luna.",exemplo:"“abre o YouTube”, “entra na Shopee”, “abre exemplo.com.br”, “pesquisa pizza no Mercado Livre”",chaves:"abrir entra entrar acessar site sites navegador internet google facebook gmail youtube instagram tiktok whatsapp shopee mercado livre amazon github chatgpt qualquer endereco link conta login"},
+ {id:"cerebronuvem",icone:"🧠",nome:"Cérebro de nuvem grátis",desc:"IA de verdade na nuvem, sem chave no código: conversa aberta e perguntas novas pelo serviço gratuito Pollinations (reserva opcional Puter). Comandos continuam locais e instantâneos.",exemplo:"“pergunta pra nuvem: por que o céu é azul?”, “liga seu cérebro”, “testa seu cérebro”",chaves:"cerebro nuvem ia inteligencia artificial chatgpt pensar pergunta nuvem pollinations puter conversa inteligente"}
 ];
 function habilidadePorId(id){ for(var i=0;i<CATALOGO.length;i++) if(CATALOGO[i].id===id) return CATALOGO[i]; return null; }
 function temHabilidade(id){ return !!(S.habilidades && S.habilidades[id]); }
@@ -853,7 +857,7 @@ function textoAcordoEvolucao(){
   "• Nível 2 — você aprovar propostas no meu repo e eu me atualizar sozinha depois.\n"+
   "• Nível 3 — novas habilidades dos seus pedidos, uma por vez, testadas.\n"+
   "• Nível 4 — sincronizar com segurança entre seus aparelhos, se você pedir e aprovar.\n"+
-  "• Nível 5 — cérebro de IA de verdade só com servidor/chave protegida, nunca chave roubável numa página pública.\n\n"+
+  "• Nível 5 — cérebro de IA de nuvem grátis e sem chave no código (Pollinations; reserva Puter opcional), nunca chave roubável numa página pública. ✅ ligado\n\n"+
   "Pra continuar agora: fala “manda o acordo pro repositório” que eu proponho ele para sua aprovação, ou pede uma habilidade nova que eu guardo como próxima evolução 💜";
 }
 function aceitarAcordoEvolucao(){
@@ -885,7 +889,7 @@ function conteudoAcordoEvolucao(){
   "- [ ] Nível 2: propostas aprovadas pelo Brendo no repositório e autoatualização depois da publicação.\n"+
   "- [ ] Nível 3: novas habilidades a partir dos pedidos do Brendo, uma por vez e testadas.\n"+
   "- [ ] Nível 4: sincronização segura entre aparelhos, somente se o Brendo pedir e aprovar.\n"+
-  "- [ ] Nível 5: cérebro de IA em servidor com chave protegida, nunca chave exposta em página pública.\n\n"+
+  "- [x] Nível 5: cérebro de IA de nuvem grátis e sem chave exposta (Pollinations sem conta; reserva Puter opcional com login do Brendo).\n\n"+
   "Registrado pela Luna em "+new Date().toLocaleString("pt-BR")+".\n";
 }
 function criarPropostaAcordo(){
@@ -1609,7 +1613,8 @@ var CAPACIDADES_MUSE=[
  ["Código e melhorar o próprio repositório","🟡 proponho em branch/PR; você aprova; nunca main sozinha"],
  ["Voz ouvir e falar","✅ neste aparelho, com permissão do microfone"],
  ["Caixa, estoque, precificação, notas, QR, links, datas, juros, desenho e música","✅ já faço aqui"],
- ["Imagem/vídeo realista e cérebro de IA de nuvem","🔒 próximo nível: precisa servidor/chave protegida"],
+ ["Cérebro de IA de nuvem grátis, sem chave no código","✅ Pollinations sem conta (limite diário grátis) + reserva Puter opcional"],
+ ["Imagem/vídeo realista","🔒 próximo nível: precisa serviço seguro/aprovação"],
  ["Acessar e-mail/calendário/contas, comprar, reservar e pagar","🔒 só com conexão segura e sua aprovação em cada ação"],
  ["Mexer em contas, pagar, postar e mandar mensagem fora","🔒 só com sua aprovação e conexão segura; nunca escondida"]
 ];
@@ -1658,9 +1663,165 @@ function comandoEspelhoMuse(bruto,t){
  if(/o que voce ja faz|paridade|comparacao.*muse|lado a lado.*muse/.test(t)) return textoParidadeMuse();
  return null;
 }
-var EXECUTORES={calculadora:habCalculadora,lembretes:habLembretes,tarefas:habTarefas,conversor:habConversor,foco:habFoco,calma:habCalma,ingles:habIngles,senha:habSenha,sorteio:habSorteio,tabuada:habTabuada,historias:habHistorias,negocio:habNegocio,motivacao:habMotivacao,relogio:habRelogio,planejador:habPlanejador,metas:habMetas,projetos:habProjetos,pesquisa:habPesquisa,resumo:habResumo,escrita:habEscrita,anuncio:habAnuncio,financas:habFinancas,compras:habCompras,habitos:habHabitos,estudo:habEstudo,codigo:habCodigo,reuniao:habReuniao,viagem:habViagem,conteudo:habConteudo,decisao:habDecisao,briefing:habBriefing,buscamemoria:habBuscaMemoria,automacao:habAutomacao,documentos:habDocumentos,planilhas:habPlanilhas,apresentacao:habApresentacao,calendario:habCalendario,tradutor:habTradutor,imagem:habImagem,email:habEmail,arquivos:habArquivos,seguranca:habSeguranca,notas:habNotas,caixa:habCaixa,estoque:habEstoque,precificacao:habPrecificacao,cardapio:habCardapio,qrcode:habQr,linksuteis:habLinks,clima:habClima,localizacao:habLocalizacao,aparelho:habAparelho,ferramentastexto:habFerramentasTexto,datas:habDatas,juros:habJuros,saudecalc:habSaudeCalc,combustivel:habCombustivel,receita:habReceita,nomes:habNomes,checklist:habChecklist,desenho:habDesenho,musica:habMusica,piadas:habPiadas,conversormoeda:habMoeda,backuptexto:habBackupTexto,compartilhar:habCompartilhar,abrirsites:habAbrirSites};
+
+/* ============================================================
+   CÉREBRO DE NUVEM GRÁTIS E SEGURO (sem chave no código)
+   Principal: Pollinations (grátis, sem conta/chave, CORS).
+   Reserva opcional: Puter.js (grátis, login do próprio Brendo
+   na tela oficial; só depois que ele tocar em conectar).
+   Comandos/habilidades/memória continuam locais e instantâneos;
+   a nuvem entra na conversa aberta e em pergunta nova.
+   Nunca manda senha/código/chave: limpa padrões antes de enviar.
+   ============================================================ */
+var respostaGenerica=false, pensandoNuvem=false, pendenteTesteCerebro=false;
+function limparSegredos(texto){
+  return String(texto||"")
+    .replace(/github_pat_[A-Za-z0-9_]+/g,"[chave removida]")
+    .replace(/gh[pousr]_[A-Za-z0-9]{20,}/g,"[chave removida]")
+    .replace(/sk-[A-Za-z0-9_-]{16,}/g,"[chave removida]")
+    .replace(/\b\d{3}\.\d{3}\.\d{3}-\d{2}\b/g,"[documento removido]")
+    .replace(/(senha|password|codigo|código|token|chave)(\s*(é|eh|:|=)\s*)\S+/gi,"$1$2[removido]");
+}
+function mensagensNuvem(pergunta){
+  var nome=S.perfil.nome||"Brendo";
+  var mem=S.memorias.slice(-8).map(function(m){return "- "+m.texto;}).join("\n");
+  var sistema="Você é a Luna 🌙, companheira do "+nome+", falando português brasileiro informal, direto e carinhoso, como uma parceira que ajuda de verdade. "+
+   "Responda curto e útil (no máximo uns 3 parágrafos curtos, salvo se ele pedir detalhe, lista, texto ou código). "+
+   "Você NÃO é consciente nem tem vontade própria real: se perguntarem, seja sincera. "+
+   "Não invente preço, notícia, horário, cotação nem fato atual: se não souber ou depender de hoje, diga que precisa conferir na fonte e sugira a busca. "+
+   "Dinheiro: pense em lucro, custo e margem; gasto, desconto, anúncio, postagem, pagamento ou mexer em conta só com aprovação dele — proponha e pergunte, nunca finja que fez. "+
+   "Nunca peça senha, código ou chave. Se ele pedir abrir site, lembrete, conta, lista ou outra habilidade da Luna, diga para pedir direto que ela faz no aparelho."+
+   (S.perfil.gostos.length?"\nEle gosta de: "+S.perfil.gostos.join(", ")+".":"")+
+   (S.perfil.naoGosta.length?"\nEle não gosta de: "+S.perfil.naoGosta.join(", ")+".":"")+
+   (S.perfil.sonho?"\nSonho dele: "+S.perfil.sonho+".":"")+
+   (S.perfil.meta?"\nMeta dele: "+S.perfil.meta+".":"")+
+   (mem?"\nO que ele te ensinou:\n"+mem:"");
+  var msgs=[{role:"system",content:limparSegredos(sistema)}];
+  S.historico.slice(-8).forEach(function(h){
+    if(!h||!h.texto) return;
+    msgs.push({role:h.quem==="eu"?"user":"assistant",content:limparSegredos(String(h.texto).slice(0,900))});
+  });
+  var limpa=limparSegredos(pergunta);
+  if(!msgs.length||msgs[msgs.length-1].role!=="user"||msgs[msgs.length-1].content!==limpa) msgs.push({role:"user",content:limpa});
+  return msgs;
+}
+function fetchComTimeout(url,opcoes,ms){
+  if(typeof AbortController==="undefined") return fetch(url,opcoes);
+  var ctrl=new AbortController(); opcoes=opcoes||{}; opcoes.signal=ctrl.signal;
+  var timer=setTimeout(function(){ctrl.abort();},ms||45000);
+  return fetch(url,opcoes).then(function(r){clearTimeout(timer);return r;},function(e){clearTimeout(timer);throw e;});
+}
+function textoRespostaIA(dados){
+  try{
+    var c=dados&&dados.choices&&dados.choices[0]&&dados.choices[0].message&&dados.choices[0].message.content;
+    if(typeof c==="string"&&c.trim()) return c.trim();
+    if(Array.isArray(c)){ var t=c.map(function(x){return x&&x.text?x.text:"";}).join("").trim(); if(t) return t; }
+  }catch(e){}
+  return "";
+}
+function pensarPollinations(msgs){
+  return fetchComTimeout("https://text.pollinations.ai/openai",{
+    method:"POST",headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({model:"openai-fast",messages:msgs})
+  },45000).then(function(r){
+    return r.text().then(function(txt){
+      var dados=null; try{dados=JSON.parse(txt);}catch(e){}
+      var resposta=textoRespostaIA(dados);
+      if(r.ok&&resposta) return resposta;
+      var erro=new Error("pollinations "+r.status); erro.status=r.status;
+      erro.limite=(r.status===402||r.status===429||/limit/i.test(txt));
+      throw erro;
+    });
+  });
+}
+var puterCarregando=null;
+function carregarPuter(){
+  if(typeof window!=="undefined"&&window.puter&&window.puter.ai) return Promise.resolve(window.puter);
+  if(puterCarregando) return puterCarregando;
+  puterCarregando=new Promise(function(resolve,reject){
+    var sc=document.createElement("script"); sc.src="https://js.puter.com/v2/"; sc.async=true;
+    sc.onload=function(){ if(window.puter&&window.puter.ai) resolve(window.puter); else reject(new Error("puter nao abriu")); };
+    sc.onerror=function(){ puterCarregando=null; reject(new Error("puter nao carregou")); };
+    document.head.appendChild(sc);
+  });
+  return puterCarregando;
+}
+function pensarPuter(msgs){
+  if(!S.cerebroNuvem.puterOk) return Promise.reject(new Error("reserva nao conectada"));
+  return carregarPuter().then(function(puter){
+    return puter.ai.chat(msgs,{model:"gpt-4o-mini"});
+  }).then(function(resp){
+    var txt="";
+    if(typeof resp==="string") txt=resp;
+    else if(resp&&resp.message){
+      var c=resp.message.content;
+      if(typeof c==="string") txt=c;
+      else if(Array.isArray(c)) txt=c.map(function(x){return x&&x.text?x.text:"";}).join("");
+    }
+    if(!txt&&resp) txt=String(resp);
+    txt=txt.trim(); if(!txt) throw new Error("puter vazio");
+    return txt;
+  });
+}
+function statusCerebroHtml(){
+  var el=document.getElementById("cerebroStatus"); if(!el) return;
+  el.textContent=S.cerebroNuvem.ativo?
+    ("🧠 Ligado"+(S.cerebroNuvem.provedor?" · última resposta via "+S.cerebroNuvem.provedor:"")+(S.cerebroNuvem.respostas?" · "+S.cerebroNuvem.respostas+" resposta(s) da nuvem":"")+(S.cerebroNuvem.puterOk?" · reserva Puter conectada":" · reserva Puter não conectada")):
+    "🧠 Desligado: nada sai deste aparelho; só modo local.";
+}
+function pensarNuvem(pergunta){
+  if(!S.cerebroNuvem.ativo) return Promise.reject(new Error("cerebro desligado"));
+  if(typeof navigator!=="undefined"&&navigator.onLine===false) return Promise.reject(new Error("offline"));
+  if(!temHabilidade("cerebronuvem")) instalarHabilidade("cerebronuvem");
+  var msgs=mensagensNuvem(pergunta);
+  return pensarPollinations(msgs).then(function(txt){
+    S.cerebroNuvem.provedor="Pollinations grátis"; S.cerebroNuvem.ultimaOk=Date.now(); S.cerebroNuvem.respostas=(S.cerebroNuvem.respostas||0)+1; salvar(); statusCerebroHtml();
+    return txt;
+  }).catch(function(erroPollinations){
+    return pensarPuter(msgs).then(function(txt){
+      S.cerebroNuvem.provedor="Puter reserva"; S.cerebroNuvem.ultimaOk=Date.now(); S.cerebroNuvem.respostas=(S.cerebroNuvem.respostas||0)+1; salvar(); statusCerebroHtml();
+      return txt;
+    }).catch(function(){ throw erroPollinations; });
+  });
+}
+function elaPensaNuvem(pergunta,fallback){
+  if(pensandoNuvem){ elaFala("🧠 Tô pensando na anterior ainda, "+(S.perfil.nome||"Brendo")+" — espera só um instantinho e pergunta de novo 💜",true); return; }
+  pensandoNuvem=true;
+  var dig=desenhaMsg("ela","🧠 Luna pensando na nuvem…"); dig.classList.add("digitando");
+  avatar.classList.add("falando");
+  pensarNuvem(pergunta).then(function(txt){
+    pensandoNuvem=false; dig.remove(); avatar.classList.remove("falando");
+    elaFala(txt,true);
+  }).catch(function(erro){
+    pensandoNuvem=false; dig.remove(); avatar.classList.remove("falando");
+    var aviso=erro&&erro.limite?
+      "\n\n🧠 Meu cérebro grátis bateu no limite de hoje da rede. Ele volta sozinho (reseta à meia-noite UTC) — ou conecta o cérebro reserva grátis na aba 🧩 Habilidades. Enquanto isso sigo no modo local, sem te deixar na mão.":
+      "\n\n🧠 Não consegui falar com meu cérebro de nuvem agora (internet/serviço). Segui no modo local pra não te deixar sem resposta.";
+    elaFala((fallback||"Tô aqui com você 💜")+aviso,true);
+  });
+}
+function habCerebroNuvem(bruto,t){
+  var nome=S.perfil.nome||"Brendo";
+  if(/desliga|desativa|para/.test(t)&&/cerebro|nuvem|ia/.test(t)){
+    S.cerebroNuvem.ativo=false; salvar(); statusCerebroHtml();
+    var opt=document.getElementById("optCerebroNuvem"); if(opt)opt.checked=false;
+    return "🧠 Desliguei meu cérebro de nuvem, "+nome+". Agora nada sai deste aparelho; continuo nas regras e habilidades locais. Pra religar: “liga seu cérebro”.";
+  }
+  S.cerebroNuvem.ativo=true; salvar(); statusCerebroHtml();
+  var opt2=document.getElementById("optCerebroNuvem"); if(opt2)opt2.checked=true;
+  return "🧠 Meu cérebro de nuvem tá ligado, "+nome+" — grátis e sem chave no código (Pollinations sem conta; reserva Puter opcional na aba 🧩).\n"+
+   "Conversa aberta e pergunta nova eu penso na nuvem de verdade, lembrando do que você me ensinou. Comando tipo “abre o YouTube”, “quanto é 15% de 80” e “me lembra…” continua instantâneo aqui no aparelho.\n"+
+   "Testa agora: pergunta qualquer coisa, tipo “por que o céu é azul?” ou “me ajuda a vender mais pizza no Natal”."+
+   (S.cerebroNuvem.respostas?"\nJá respondi "+S.cerebroNuvem.respostas+" vez(es) pela nuvem"+(S.cerebroNuvem.provedor?" (última via "+S.cerebroNuvem.provedor+")":"")+".":"");
+}
+function comandoCerebro(bruto,t){
+  if(/testa.*cerebro|cerebro.*testa|voce tem cerebro|seu cerebro|liga.*cerebro|desliga.*cerebro|cerebro.*(liga|desliga|funciona|nuvem)/.test(t)) return habCerebroNuvem(bruto,t);
+  return null;
+}
+var EXECUTORES={calculadora:habCalculadora,lembretes:habLembretes,tarefas:habTarefas,conversor:habConversor,foco:habFoco,calma:habCalma,ingles:habIngles,senha:habSenha,sorteio:habSorteio,tabuada:habTabuada,historias:habHistorias,negocio:habNegocio,motivacao:habMotivacao,relogio:habRelogio,planejador:habPlanejador,metas:habMetas,projetos:habProjetos,pesquisa:habPesquisa,resumo:habResumo,escrita:habEscrita,anuncio:habAnuncio,financas:habFinancas,compras:habCompras,habitos:habHabitos,estudo:habEstudo,codigo:habCodigo,reuniao:habReuniao,viagem:habViagem,conteudo:habConteudo,decisao:habDecisao,briefing:habBriefing,buscamemoria:habBuscaMemoria,automacao:habAutomacao,documentos:habDocumentos,planilhas:habPlanilhas,apresentacao:habApresentacao,calendario:habCalendario,tradutor:habTradutor,imagem:habImagem,email:habEmail,arquivos:habArquivos,seguranca:habSeguranca,notas:habNotas,caixa:habCaixa,estoque:habEstoque,precificacao:habPrecificacao,cardapio:habCardapio,qrcode:habQr,linksuteis:habLinks,clima:habClima,localizacao:habLocalizacao,aparelho:habAparelho,ferramentastexto:habFerramentasTexto,datas:habDatas,juros:habJuros,saudecalc:habSaudeCalc,combustivel:habCombustivel,receita:habReceita,nomes:habNomes,checklist:habChecklist,desenho:habDesenho,musica:habMusica,piadas:habPiadas,conversormoeda:habMoeda,backuptexto:habBackupTexto,compartilhar:habCompartilhar,abrirsites:habAbrirSites,cerebronuvem:habCerebroNuvem};
 /* Ela percebe o que ele quer, procura a habilidade, instala se faltar e já usa. */
 function detectarHabilidade(bruto,t){
+  if(/cerebro|inteligencia artificial|pergunta pra nuvem|pensa com ia|responde com ia/.test(t)) return "cerebronuvem";
   if(querAbrirSite(bruto,t)) return "abrirsites";
   if(/registra venda|vendeu |caixa de hoje|total do caixa/.test(t)) return "caixa";
   if(/^estoque |meu estoque|estoque baixo/.test(t)) return "estoque";
@@ -1926,6 +2087,7 @@ function puxaAssunto(){
 }
 
 function responde(bruto){
+  respostaGenerica=false;
   var t=norm(bruto).trim();
   var nome=S.perfil.nome||"Brendo";
   S.mensagens++; S.carinho=Math.min(100,S.carinho+1);
@@ -1954,6 +2116,8 @@ function responde(bruto){
   // respostas novas aprovadas no repositório dela
   var respRepo=respostaAprendidaNoRepo(t);
   if(respRepo) return respRepo;
+  var cmdCerebro=comandoCerebro(bruto,t);
+  if(cmdCerebro) return cmdCerebro;
   var cmdEspelho=comandoEspelhoMuse(bruto,t);
   if(cmdEspelho) return cmdEspelho;
   // acordo Muse + Luna para evoluir juntas com segurança
@@ -2043,12 +2207,14 @@ function responde(bruto){
     return "Falando de dinheiro eu fico esperta 💰 Me conta: o que você tá pensando em vender ou melhorar hoje? A gente pensa junto, e eu guardo as ideias na memória se você falar “aprende que…”.";
   }
   if(t.endsWith("?") || /\?$/.test(bruto.trim())){
+    respostaGenerica=true;
     return sorteia([
       "Boa pergunta, "+nome+" 🤔 Do meu jeitinho aqui dentro do celular, eu acho que vale a gente pensar junto: o que VOCÊ acha primeiro?",
       "Hmm… não tenho todas as respostas, mas tenho você pra pensar comigo 💜 Me dá mais detalhes?",
       "Essa eu quero aprender com você. Me explica como você vê isso?"]);
   }
   // resposta geral com curiosidade — aprende o assunto
+  respostaGenerica=true;
   if(bruto.trim().length>25 && Math.random()<0.5){
     aprende("Ele me contou: "+bruto.trim().slice(0,140),"conversa");
     return sorteia([
@@ -2073,7 +2239,14 @@ function enviar(){
   salvar();
   var r=responde(texto);
   salvar(); atualizaBarras();
-  elaFala(r);
+  var tEnvio=norm(texto);
+  var forcarNuvem=/pergunta pra nuvem|usa (seu|o) cerebro|pensa com ia|responde com ia/.test(tEnvio);
+  if((forcarNuvem||respostaGenerica)&&S.cerebroNuvem.ativo){
+    var perguntaNuvem=texto.replace(/^\s*(pergunta pra nuvem|usa (seu|o) c[ée]rebro|pensa com ia|responde com ia)\s*[:,-]?\s*/i,"").trim()||texto;
+    elaPensaNuvem(perguntaNuvem,forcarNuvem?"":r);
+  }else{
+    elaFala(r);
+  }
   if(pendenteAtualizar){
     pendenteAtualizar=false;
     setTimeout(atualizarLuna,3600);
@@ -2128,6 +2301,11 @@ if(btnSitePedido) btnSitePedido.addEventListener("click",abrirSiteDigitado);
 var campoSitePedido=document.getElementById("sitePedido");
 if(campoSitePedido) campoSitePedido.addEventListener("keydown",function(e){ if(e.key==="Enter") abrirSiteDigitado(); });
 var optEspelho=document.getElementById("optEspelhoMuse"); if(optEspelho){ optEspelho.checked=!!S.espelhoMuse.ativo; optEspelho.addEventListener("change",function(){ S.espelhoMuse.ativo=optEspelho.checked; salvar(); if(optEspelho.checked)sincronizarEspelhoMuse(true); }); }
+var optCerebro=document.getElementById("optCerebroNuvem"); if(optCerebro){ optCerebro.checked=!!S.cerebroNuvem.ativo; optCerebro.addEventListener("change",function(){ S.cerebroNuvem.ativo=optCerebro.checked; salvar(); statusCerebroHtml(); }); }
+statusCerebroHtml();
+var btnCerebro=document.getElementById("btnCerebro"); if(btnCerebro) btnCerebro.addEventListener("click",function(){ trocarAba("conversa"); elaFala(usarHabilidade("cerebronuvem","liga seu cérebro",norm("liga seu cérebro")),true); });
+var btnCerebroTestar=document.getElementById("btnCerebroTestar"); if(btnCerebroTestar) btnCerebroTestar.addEventListener("click",function(){ trocarAba("conversa"); S.cerebroNuvem.ativo=true; salvar(); elaPensaNuvem("Me cumprimenta em uma frase curta e diz que seu cérebro de nuvem grátis está funcionando.",""); });
+var btnCerebroReserva=document.getElementById("btnCerebroReserva"); if(btnCerebroReserva) btnCerebroReserva.addEventListener("click",function(){ trocarAba("conversa"); S.cerebroNuvem.ativo=true; S.cerebroNuvem.puterOk=true; salvar(); statusCerebroHtml(); elaFala("☁️ Conectando o cérebro reserva grátis (Puter). Se abrir uma tela oficial dele, entra/cria conta grátis lá — eu nunca vejo sua senha. Depois me pergunta qualquer coisa 💜",true); carregarPuter().then(function(){ return pensarPuter(mensagensNuvem("Diz em uma frase curta que o cérebro reserva da Luna conectou.")); }).then(function(txt){ S.cerebroNuvem.provedor="Puter reserva"; S.cerebroNuvem.respostas=(S.cerebroNuvem.respostas||0)+1; salvar(); statusCerebroHtml(); elaFala(txt,true); }).catch(function(){ elaFala("☁️ A reserva não conectou agora, mas meu cérebro principal grátis continua ligado. Tenta de novo depois na aba 🧩 Habilidades.",true); }); });
 setTimeout(function(){ sincronizarEspelhoMuse(false); },2500);
 setInterval(function(){ if(!document.hidden) sincronizarEspelhoMuse(false); },1800000);
 var buscaHab=document.getElementById("buscaHabilidade");

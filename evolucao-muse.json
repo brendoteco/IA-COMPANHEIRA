@@ -1,6 +1,6 @@
 {
-  "versao": "2026-12-23-qualquer-site-1",
-  "versaoApp": "2026-12-23-luna-qualquer-site",
+  "versao": "2026-12-23-cerebro-nuvem-1",
+  "versaoApp": "2026-12-23-luna-cerebro-nuvem",
   "habilidades": [
     "calculadora",
     "lembretes",
@@ -68,7 +68,8 @@
     "conversormoeda",
     "backuptexto",
     "compartilhar",
-    "abrirsites"
+    "abrirsites",
+    "cerebronuvem"
   ],
   "regra": "Muse publica habilidade testada aqui; Luna confere ao abrir e a cada 30 min aberta, instala e se atualiza. Servidor/conta/chave protegida nunca fingidos.",
   "capacidades": [
@@ -89,7 +90,11 @@
       "estado": "branch-pr-aprovacao"
     },
     {
-      "nome": "cerebro nuvem imagem video contas pagamentos postagens",
+      "nome": "cerebro nuvem gratis sem chave (Pollinations, reserva Puter opcional)",
+      "estado": "nuvem-gratis-limite-diario"
+    },
+    {
+      "nome": "imagem video realista contas pagamentos postagens",
       "estado": "servidor-aprovacao"
     }
   ]

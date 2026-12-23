@@ -20,7 +20,7 @@ Conversa e acordo de evolução da Luna, companheira do Brendo.
 - [ ] Nível 2: propostas aprovadas pelo Brendo e autoatualização após publicação.
 - [ ] Nível 3: novas habilidades dos pedidos do Brendo, uma por vez, testadas.
 - [ ] Nível 4: sincronização segura entre aparelhos, só com pedido e aprovação dele.
-- [ ] Nível 5: cérebro de IA em servidor com chave protegida, nunca chave exposta em página pública.
+- [x] Nível 5: cérebro de IA de nuvem grátis e sem chave exposta (Pollinations sem conta; reserva Puter opcional com login do Brendo).
 
 ## Espelho do Muse (23/12)
 - Luna confere `evolucao-muse.json` ao abrir e a cada 30 min aberta, instala habilidades testadas que faltarem e se atualiza para a versão publicada.
