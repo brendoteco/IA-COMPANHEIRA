@@ -201,7 +201,7 @@ select.campo-repo{appearance:auto}
   <label class="rotulo-campo" for="servidorSegredo">Segredo de pareamento (o mesmo LUNA_PAIRING_SECRET)</label><input class="campo-repo" id="servidorSegredo" type="password" placeholder="Segredo de pareamento do servidor" autocomplete="off">
   <button class="btn-largo destaque" id="btnServidorConectar">🖥️ Conectar e testar servidor</button>
   <button class="btn-largo" id="btnServidorContas">🔎 Ver contas conectadas (celular + servidor)</button>
-  <button class="btn-largo" id="btnServidorGuia">🧭 Guia: quais chaves vão no servidor</button>
+  <button class="btn-largo" id="btnServidorGuia">🧭 Guia: quais chaves vão no servidor</button><button class="btn-largo destaque" id="btnAgendarServidor">⏰ Agendar post/mensagem com celular fechado</button>
   <button class="btn-largo perigo" id="btnServidorDesconectar">🗑️ Desconectar servidor deste aparelho</button>
   <p id="servidorStatus"></p><div id="guiaContas"></div></div></details>
   <details class="grupo"><summary>✅ Botão final oficial — eu executo depois do seu “aprovo”</summary><div class="grupo-corpo">
@@ -280,7 +280,7 @@ select.campo-repo{appearance:auto}
 <section class="painel" id="painel-memoria">
   <h2>🧠 O que eu aprendi com você</h2>
   <p class="desc">Tudo guardado só neste aparelho. Ensina no chat falando <b>“aprende que…”</b>.</p>
-  <button class="btn-largo destaque" id="btnImportarMemoriasMuse">📥 Receber memórias do Muse (sem apagar as minhas)</button>
+  <button class="btn-largo destaque" id="btnMemoriasServidor">🧠 Receber memórias do Muse pelo servidor</button><button class="btn-largo" id="btnImportarMemoriasMuse">📥 Receber memórias do Muse por arquivo (sem apagar as minhas)</button>
   <p class="desc">Escolhe o arquivo <b>luna-memorias-claude.json</b>: eu mostro quantas são novas antes, junto com as que já tenho aqui e não apago nada. Senha, código e documento nunca vêm nesse arquivo.</p>
   <details class="grupo vinculo"><summary>💜 Como estamos</summary><div class="grupo-corpo">  <div class="barras">
     <div class="barra">💜 Carinho<div class="trilho"><div class="nivel" id="bCarinho" role="progressbar" aria-label="Carinho" aria-valuemin="0" aria-valuemax="100" aria-valuenow="30" style="width:30%"></div></div></div>
@@ -403,7 +403,7 @@ select.campo-repo{appearance:auto}
 
 <script>
 "use strict";
-var VERSAO = "2026-12-23-luna-guia-contas";
+var VERSAO = "2026-12-23-luna-memorias-servidor";
 var CHAVE = "lunaCompanheiraBrendo_v1";
 
 function estadoPadrao(){
@@ -2280,6 +2280,8 @@ function habServidorContas(bruto,t){
   return resumoServidor()+"\n\n"+guiaServidorContas();
 }
 function comandoServidorContas(bruto,t){
+  if(/memorias do Muse|memórias do Muse/.test(t)&&/servidor|recebe|busca|pega/.test(t)){ setTimeout(receberMemoriasServidor,50); return "🧠 Buscando minhas memórias do Muse no seu servidor…"; }
+  if(/agenda|agendar/.test(t)&&/servidor|celular fechado|post/.test(t)){ setTimeout(abrirAgendarPostServidor,50); return "⏰ Abri o agendamento no servidor: escolhe conta, dia, hora e texto exato."; }
   var mGuia=t.match(/(?:conecta|conectar|liga|ligar|guia).{0,20}(facebook|instagram|threads|whatsapp|google|gmail|telegram|discord|mercado ?pago|bluesky|mastodon|slack|linkedin|pinterest|webhook|\bx\b)/);
   if(mGuia){
     var mapaGuia={gmail:"google","mercado pago":"mercadopago",mercadopago:"mercadopago"};
@@ -2352,6 +2354,40 @@ function abrirGuiaConta(id){
   });
 }
 
+
+function receberMemoriasServidor(){
+  if(!servidorConfigurado()){ elaFala("🧠 Servidor ainda não conectado neste aparelho. Liga em Poderes → 🖥️ Servidor e contas conectadas, ou usa o botão do arquivo.",true); return; }
+  elaFala("🧠 Buscando as memórias do Muse no seu servidor…",true);
+  fetchServidor("/memorias",{method:"GET"},30000).then(function(dados){
+    mostrarPreviaImportacaoMemorias(dados.pacote||dados);
+  }).catch(function(e){ elaFala("🧠 Não consegui buscar no servidor: "+limparSegredos(e.message)+" Dá pra usar o arquivo luna-memorias-claude.json no botão ao lado.",true); });
+}
+function abrirAgendarPostServidor(){
+  if(!servidorConfigurado()){ elaFala("⏰ Servidor ainda não conectado neste aparelho. Liga em Poderes → 🖥️ Servidor e contas conectadas primeiro.",true); return; }
+  var canais=(S.servidorStatus&&S.servidorStatus.canais)||{};
+  var opcoes=GUIA_CONTAS.filter(function(c){return canais[c.id];});
+  if(!opcoes.length){ elaFala("⏰ Nenhuma conta conectada no servidor ainda. Conecta uma no guia conta por conta e volta aqui.",true); return; }
+  var agora=new Date(Date.now()+60*60*1000);
+  var pad=function(n){return (n<10?"0":"")+n;};
+  var valor=agora.getFullYear()+"-"+pad(agora.getMonth()+1)+"-"+pad(agora.getDate())+"T"+pad(agora.getHours())+":"+pad(agora.getMinutes());
+  abreModal("<h2>⏰ Agendar com celular fechado</h2><p>Eu guardo no seu servidor e executo na hora marcada, mesmo com o celular fechado. Confere destino, dia, hora e texto exatos antes de aprovar.</p>"+
+    "<label class='rotulo-campo' for='agendaCanal'>Conta</label><select class='campo-repo' id='agendaCanal'>"+opcoes.map(function(c){return "<option value='"+c.id+"'>"+c.icone+" "+esc(c.nome)+"</option>";}).join("")+"</select>"+
+    "<label class='rotulo-campo' for='agendaQuando'>Dia e hora</label><input class='campo-repo' id='agendaQuando' type='datetime-local' value='"+valor+"'>"+
+    "<label class='rotulo-campo' for='agendaTexto'>Texto exato</label><textarea class='campo-repo' id='agendaTexto' rows='4' placeholder='Texto que vai postar/enviar'></textarea>"+
+    "<button class='btn-ok' id='agendaConfirmar'>✅ Aprovo — agenda no servidor</button><button class='btn-largo' onclick='fechaModal()'>Cancelar</button>");
+  document.getElementById("agendaConfirmar").addEventListener("click",function(){
+    var canal=document.getElementById("agendaCanal").value;
+    var quando=new Date(document.getElementById("agendaQuando").value).getTime();
+    var texto=document.getElementById("agendaTexto").value.trim();
+    if(!texto||!quando||quando<Date.now()){ elaFala("⏰ Confere texto e uma hora no futuro, Brendo. Nada foi agendado.",true); return; }
+    var b=document.getElementById("agendaConfirmar"); b.textContent="⏰ Agendando…";
+    agendarTarefaServidor({canal:canal,texto:texto},quando).then(function(){
+      fechaModal(); trocarAba("conversa");
+      elaFala("⏰ Agendado no servidor ✅ "+canal+" em "+new Date(quando).toLocaleString("pt-BR")+". Pode fechar o celular que eu executo na hora. Se o resultado ficar incerto, não repito sozinha.",true);
+    }).catch(function(e){ b.textContent="⚠️ Não agendou: "+limparSegredos(e.message); });
+  });
+}
+
 function ligarServidorContas(){
   var porId=function(id){return document.getElementById(id);};
   var acao=function(id,fn){var b=porId(id); if(b)b.addEventListener("click",fn);};
@@ -2375,6 +2411,8 @@ function ligarServidorContas(){
   acao("btnServidorContas",function(){ trocarAba("conversa"); if(servidorConfigurado()){ elaFala("🔎 Conferindo suas contas no servidor agora…",true); testarServidor().then(function(){ elaFala(textoContasConectadas(),true); }).catch(function(){ elaFala(textoContasConectadas(),true); }); } else elaFala(textoContasConectadas(),true); });
   acao("btnServidorContasRapido",function(){ trocarAba("conversa"); elaFala(usarHabilidade("servidorcontas","status do servidor",norm("status do servidor")),true); });
   acao("btnServidorGuia",function(){ trocarAba("conversa"); elaFala(guiaServidorContas(),true); });
+  acao("btnAgendarServidor",function(){ abrirAgendarPostServidor(); });
+  acao("btnMemoriasServidor",function(){ receberMemoriasServidor(); });
   acao("btnServidorDesconectar",function(){
     abreModal("<h2>🗑️ Desconectar servidor?</h2><p>Remove URL e segredo de pareamento deste aparelho. O servidor e as contas dele continuam existindo na Cloudflare; para cortar de vez, troca o LUNA_PAIRING_SECRET lá.</p><button class='btn-perigo' id='confirmaDesconectarServidor'>Sim, desconectar</button><button class='btn-ok' onclick='fechaModal()'>Não</button>");
     var b=document.getElementById("confirmaDesconectarServidor");
