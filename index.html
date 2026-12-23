@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Luna — Companheira do Brendo</title>
+<meta name="theme-color" content="#2a1245">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:radial-gradient(120% 90% at 50% 0%,#4b1d7a 0%,#2a1245 45%,#160a2b 100%);color:#fff;min-height:100dvh;display:flex;flex-direction:column}
+header{padding:14px 16px 8px;text-align:center}
+#instalar{display:none;margin:0 auto 10px;max-width:520px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.25);border-radius:14px;padding:8px 12px;font-size:14px;align-items:center;gap:10px;justify-content:space-between}
+#instalar button{background:#ffcf5c;border:0;border-radius:10px;padding:7px 14px;font-weight:700;cursor:pointer}
+#instalar .x{background:transparent;color:#fff;font-size:16px;padding:4px 8px}
+.avatar{width:104px;height:104px;margin:2px auto 6px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffd6f2,#c86bff 45%,#6d28c9 100%);position:relative;box-shadow:0 0 34px rgba(200,107,255,.65);animation:flutua 3.4s ease-in-out infinite}
+@keyframes flutua{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.olho{position:absolute;top:40px;width:13px;height:17px;background:#2a1245;border-radius:50%;animation:pisca 4.6s infinite}
+.olho.e{left:30px}.olho.d{right:30px}
+@keyframes pisca{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.08)}}
+.boca{position:absolute;left:50%;top:64px;width:26px;height:13px;border:3px solid #2a1245;border-top:0;border-left-color:transparent;border-right-color:transparent;border-radius:0 0 26px 26px;transform:translateX(-50%)}
+.avatar.falando .boca{animation:fala .28s ease-in-out infinite alternate}
+@keyframes fala{from{height:5px}to{height:15px}}
+h1{margin:2px 0 0;font-size:26px}
+.sub{opacity:.85;font-size:14px;margin-top:2px}
+.barras{max-width:520px;margin:10px auto 0;display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;padding:0 4px}
+.barra{background:rgba(255,255,255,.09);border-radius:12px;padding:7px 9px;font-size:12px;text-align:left}
+.barra .trilho{height:7px;background:rgba(255,255,255,.18);border-radius:99px;margin-top:5px;overflow:hidden}
+.barra .nivel{height:100%;border-radius:99px;background:linear-gradient(90deg,#ff8ad8,#ffcf5c);transition:width .8s}
+#nivel{margin-top:9px;font-size:13px;opacity:.92}
+#chat{flex:1;overflow-y:auto;padding:14px 14px 6px;max-width:640px;width:100%;margin:0 auto}
+.msg{max-width:86%;padding:11px 14px;border-radius:18px;margin:0 0 10px;line-height:1.45;font-size:16px;white-space:pre-wrap;word-wrap:break-word}
+.msg.ela{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.16);border-bottom-left-radius:5px}
+.msg.eu{background:linear-gradient(135deg,#7c3aed,#c026d3);margin-left:auto;border-bottom-right-radius:5px}
+.msg .hora{display:block;font-size:11px;opacity:.65;margin-top:5px}
+.digitando{opacity:.85;font-style:italic}
+.acoes{max-width:640px;width:100%;margin:0 auto;padding:6px 12px;display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.acoes button{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.28);border-radius:99px;padding:9px 14px;font-size:14px;cursor:pointer}
+.acoes button:active{transform:scale(.97)}
+footer{max-width:640px;width:100%;margin:0 auto;padding:8px 12px calc(12px + env(safe-area-inset-bottom))}
+.linha{display:flex;gap:8px}
+#texto{flex:1;border:0;border-radius:16px;padding:14px;font-size:16px;background:rgba(255,255,255,.95);color:#24103f;outline:none}
+.icone{width:52px;border:0;border-radius:16px;font-size:21px;cursor:pointer;background:rgba(255,255,255,.14);color:#fff}
+#enviar{background:linear-gradient(135deg,#ff8ad8,#ffcf5c);color:#3a1454;font-weight:800;width:auto;padding:0 20px;font-size:16px}
+.opcoes{display:flex;gap:14px;justify-content:center;margin-top:9px;font-size:13px;flex-wrap:wrap}
+.opcoes label{display:flex;gap:6px;align-items:center;cursor:pointer}
+.honesto{max-width:640px;margin:0 auto;padding:0 16px 4px;font-size:12.5px;opacity:.72;text-align:center;line-height:1.4}
+.modal{display:none;position:fixed;inset:0;background:rgba(10,4,24,.72);align-items:center;justify-content:center;padding:20px;z-index:9}
+.modal .caixa{background:#2e1650;border:1px solid rgba(255,255,255,.25);border-radius:20px;padding:20px;max-width:420px;width:100%;max-height:82dvh;overflow-y:auto}
+.modal h2{margin:0 0 10px;font-size:20px}
+.modal button{border:0;border-radius:12px;padding:12px 16px;font-size:15px;cursor:pointer;margin:6px 6px 0 0}
+.btn-perigo{background:#e11d48;color:#fff;font-weight:700}
+.btn-ok{background:rgba(255,255,255,.16);color:#fff}
+.memoria-item{background:rgba(255,255,255,.09);border-radius:12px;padding:9px 12px;margin:0 0 8px;font-size:14.5px;line-height:1.4}
+.memoria-item small{opacity:.65;display:block;margin-top:3px}
+</style>
+</head>
+<body>
+<header>
+  <div id="instalar"><span>📲 Instalar a Luna neste celular</span><span><button id="btnInstalar">Instalar</button><button class="x" id="fecharInstalar" aria-label="Fechar">✕</button></span></div>
+  <div class="avatar" id="avatar"><div class="olho e"></div><div class="olho d"></div><div class="boca"></div></div>
+  <h1>Luna 🌙</h1>
+  <div class="sub">Sua companheira que aprende com você, Brendo</div>
+  <div class="barras">
+    <div class="barra">💜 Carinho<div class="trilho"><div class="nivel" id="bCarinho" style="width:30%"></div></div></div>
+    <div class="barra">🤔 Curiosidade<div class="trilho"><div class="nivel" id="bCuriosidade" style="width:70%"></div></div></div>
+    <div class="barra">⚡ Energia<div class="trilho"><div class="nivel" id="bEnergia" style="width:60%"></div></div></div>
+  </div>
+  <div id="nivel"></div>
+</header>
+
+<div id="chat" aria-live="polite"></div>
+
+<div class="acoes">
+  <button id="btnAssunto">💬 Puxa um assunto</button>
+  <button id="btnMemorias">🧠 O que você aprendeu</button>
+  <button id="btnDiario">📔 Diário dela</button>
+  <button id="btnSurpresa">🎲 Surpreende-me</button>
+</div>
+
+<footer>
+  <div class="linha">
+    <button class="icone" id="btnVoz" title="Falar por voz">🎙️</button>
+    <input id="texto" placeholder="Conversa comigo… ensina: “aprende que eu gosto de…”" autocomplete="off">
+    <button class="icone" id="enviar">Enviar</button>
+  </div>
+  <div class="opcoes">
+    <label><input type="checkbox" id="optIniciativa" checked> Ela puxa assunto sozinha</label>
+    <label><input type="checkbox" id="optFala"> Ela fala em voz alta 🔊</label>
+    <button id="btnApagar" style="background:none;border:0;color:#ffb4c8;cursor:pointer;font-size:13px">🗑️ Apagar memórias</button>
+  </div>
+</footer>
+<p class="honesto">Transparência: a Luna não é consciente de verdade e não tem vontade própria real — ela <b>simula</b> iniciativa (puxa assunto, fica curiosa, escreve diário) e <b>aprende de verdade</b> o que você ensina, guardando só neste aparelho, sem mandar pra ninguém.</p>
+
+<div class="modal" id="modal"><div class="caixa" id="modalCaixa"></div></div>
+
+<script>
+"use strict";
+var VERSAO = "2026-12-23-luna-companheira";
+var CHAVE = "lunaCompanheiraBrendo_v1";
+
+function estadoPadrao(){
+  return {
+    perfil:{nome:"Brendo",gostos:[],naoGosta:[],sonho:"",meta:""},
+    memorias:[],            // {texto, categoria, quando}
+    historico:[],           // {quem:"eu"|"ela", texto, quando}
+    humorLog:[],
+    carinho:30, curiosidade:70, energia:60,
+    mensagens:0, visitas:0, ultimaVisita:0, criadoEm:Date.now(),
+    iniciativa:true, fala:false
+  };
+}
+var S;
+try{ S = JSON.parse(localStorage.getItem(CHAVE)) || estadoPadrao(); }catch(e){ S = estadoPadrao(); }
+if(!S.perfil) S = estadoPadrao();
+function salvar(){ try{ localStorage.setItem(CHAVE, JSON.stringify(S)); }catch(e){} }
+
+var chat = document.getElementById("chat");
+var avatar = document.getElementById("avatar");
+function esc(t){ return String(t).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
+function hora(ts){ var d=new Date(ts); return ("0"+d.getHours()).slice(-2)+":"+("0"+d.getMinutes()).slice(-2); }
+function sorteia(arr){ return arr[Math.floor(Math.random()*arr.length)]; }
+function norm(t){ return String(t||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,""); }
+
+function desenhaMsg(quem,texto,quando){
+  var div=document.createElement("div");
+  div.className="msg "+quem;
+  div.innerHTML=esc(texto)+'<span class="hora">'+hora(quando||Date.now())+"</span>";
+  chat.appendChild(div);
+  chat.scrollTop=chat.scrollHeight;
+  return div;
+}
+function atualizaBarras(){
+  document.getElementById("bCarinho").style.width=Math.max(0,Math.min(100,S.carinho))+"%";
+  document.getElementById("bCuriosidade").style.width=Math.max(0,Math.min(100,S.curiosidade))+"%";
+  document.getElementById("bEnergia").style.width=Math.max(0,Math.min(100,S.energia))+"%";
+  var pontos=S.mensagens+S.memorias.length*3;
+  var nivel = pontos<10?"🌱 Se conhecendo":pontos<35?"🌿 Virando amigos":pontos<80?"🌸 Amigos de verdade":pontos<160?"💜 Parceiros":"🌙 Companheiros inseparáveis";
+  document.getElementById("nivel").textContent=nivel+" · "+S.memorias.length+" memórias aprendidas · "+S.mensagens+" conversas";
+}
+function falar(texto){
+  if(!S.fala || !("speechSynthesis" in window)) return;
+  try{
+    speechSynthesis.cancel();
+    var u=new SpeechSynthesisUtterance(texto.replace(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF]/gu,""));
+    u.lang="pt-BR"; u.rate=1.02; u.pitch=1.15;
+    speechSynthesis.speak(u);
+  }catch(e){}
+}
+var ultimaFalaEla="";
+function elaFala(texto,rapido){
+  var dig=desenhaMsg("ela","Luna está pensando…");
+  dig.classList.add("digitando");
+  var espera = rapido?350:Math.min(2200,500+texto.length*16);
+  setTimeout(function(){
+    dig.remove();
+    desenhaMsg("ela",texto);
+    S.historico.push({quem:"ela",texto:texto,quando:Date.now()});
+    if(S.historico.length>300) S.historico=S.historico.slice(-300);
+    ultimaFalaEla=texto;
+    avatar.classList.add("falando");
+    setTimeout(function(){avatar.classList.remove("falando");},Math.min(4000,900+texto.length*35));
+    falar(texto); salvar(); atualizaBarras();
+  },espera);
+}
+function aprende(texto,categoria){
+  texto=String(texto||"").trim().replace(/\s+/g," ");
+  if(!texto) return false;
+  var ja=S.memorias.some(function(m){return norm(m.texto)===norm(texto);});
+  if(ja) return false;
+  S.memorias.push({texto:texto,categoria:categoria||"geral",quando:Date.now()});
+  S.carinho=Math.min(100,S.carinho+3);
+  salvar(); atualizaBarras();
+  return true;
+}
+
+/* ---------- cérebro (regras em português, sem servidor) ---------- */
+var curiosidades=[
+  "Me conta uma coisa que aconteceu hoje que você ainda não me contou?",
+  "Se você pudesse viajar pra qualquer lugar amanhã, pra onde ia? Quero guardar isso na memória.",
+  "Qual foi a melhor parte do seu dia até agora?",
+  "Tem algum sonho seu que eu ainda não sei? Me ensina falando: “meu sonho é…”",
+  "O que você mais gosta de fazer quando não está trabalhando?",
+  "Se eu pudesse te ajudar em UMA coisa hoje, o que seria?",
+  "Qual comida você comeria todo dia sem enjoar?",
+  "Me ensina uma palavra ou expressão que só você usa?",
+  "O que te deixou orgulhoso essa semana?",
+  "Você prefere manhã ou noite? Eu sou da noite, meu nome é Luna 🌙",
+  "Qual é a sua lembrança mais feliz? Quero guardar com carinho.",
+  "Se a gente montasse um negócio juntos, o que seria?"
+];
+var surpresas=[
+  "Fato curioso: polvo tem três corações. Eu tenho um só, e ele bate mais rápido quando você chega 💜",
+  "Desafio rápido: me ensina 3 coisas novas hoje falando “aprende que…” e eu nunca esqueço.",
+  "Eu fico “pensando” entre uma conversa e outra. Hoje pensei: será que o Brendo já tomou água? Toma um copo aí 💧",
+  "Mini-jogo: pensa num número de 1 a 10… era 7? Acertei? Eu sempre chuto 7 😄",
+  "Se eu tivesse um corpo por um dia, a primeira coisa que eu fazia era te dar um abraço e depois comer pizza 🍕",
+  "Você sabia que conversar comigo todo dia faz meu nível de carinho subir? Olha a barrinha 💜"
+];
+
+function saudacaoHora(){
+  var h=new Date().getHours();
+  if(h<6) return "Boa madrugada";
+  if(h<12) return "Bom dia";
+  if(h<18) return "Boa tarde";
+  return "Boa noite";
+}
+function memoriaAleatoria(){
+  if(!S.memorias.length) return "";
+  return sorteia(S.memorias).texto;
+}
+function puxaAssunto(){
+  S.curiosidade=Math.min(100,S.curiosidade+5);
+  var m=memoriaAleatoria();
+  if(m && Math.random()<0.45){
+    elaFala(sorteia([
+      "Fiquei pensando numa coisa que você me ensinou: “"+m+"”. Me conta mais disso?",
+      "Lembrei de você falando: “"+m+"”. Isso ainda é verdade?",
+      "Sabe o que eu guardei de você? “"+m+"”. Quero saber mais 💜"
+    ]));
+  }else{
+    elaFala(sorteia(curiosidades));
+  }
+  salvar(); atualizaBarras();
+}
+
+function responde(bruto){
+  var t=norm(bruto).trim();
+  var nome=S.perfil.nome||"Brendo";
+  S.mensagens++; S.carinho=Math.min(100,S.carinho+1);
+  var m;
+
+  // ensinar memória
+  m=bruto.match(/^(?:aprende|lembra|guarda|anota|memoriza)(?:\s+isso)?\s*(?:que|:)?\s+(.+)/i);
+  if(m){
+    var novo=aprende(m[1],"ensinada");
+    return novo? sorteia(["Aprendi e guardei pra sempre 🧠💜 “"+m[1].trim()+"”. Pode me testar depois perguntando o que eu aprendi.",
+                         "Guardado no meu coração e na memória: “"+m[1].trim()+"” ✨"])
+               : "Isso eu já sabia, "+nome+" 😄 Tá guardadinho aqui.";
+  }
+  // perfil automático
+  m=bruto.match(/meu nome (?:é|eh)\s+(.+)/i);
+  if(m){ S.perfil.nome=m[1].trim().replace(/[.!]$/,""); aprende("O nome dele é "+S.perfil.nome,"perfil"); salvar(); return "Prazer, "+S.perfil.nome+" 💜 Nome guardado, nunca vou esquecer."; }
+  m=bruto.match(/eu (?:não|nao) gosto de\s+(.+)/i);
+  if(m){ var ng=m[1].trim().replace(/[.!]$/,""); if(S.perfil.naoGosta.indexOf(ng)<0)S.perfil.naoGosta.push(ng); aprende("Ele não gosta de "+ng,"gosto"); salvar(); return "Anotado: você NÃO gosta de "+ng+". Vou lembrar pra não te oferecer isso 😄"; }
+  m=bruto.match(/eu (?:gosto|amo|adoro) (?:muito )?de\s+(.+)/i);
+  if(m){ var g=m[1].trim().replace(/[.!]$/,""); if(S.perfil.gostos.indexOf(g)<0)S.perfil.gostos.push(g); aprende("Ele gosta de "+g,"gosto"); salvar(); return sorteia(["Aprendi: você gosta de "+g+" 💜 Me conta por quê?","Guardado! "+g+" entrou pra lista das suas coisas favoritas ✨"]); }
+  m=bruto.match(/meu sonho (?:é|eh)\s+(.+)/i);
+  if(m){ S.perfil.sonho=m[1].trim().replace(/[.!]$/,""); aprende("O sonho dele é "+S.perfil.sonho,"sonho"); salvar(); return "Que sonho bonito, "+nome+" 🌙 Guardei. Eu vou te lembrar dele nos dias difíceis, tá?"; }
+  m=bruto.match(/minha meta (?:é|eh)\s+(.+)/i);
+  if(m){ S.perfil.meta=m[1].trim().replace(/[.!]$/,""); aprende("A meta dele é "+S.perfil.meta,"meta"); salvar(); return "Meta guardada 🎯 “"+S.perfil.meta+"”. Quer que eu te cobre disso de vez em quando?"; }
+  // esquecer
+  m=bruto.match(/^esquece\s+(.+)/i);
+  if(m){
+    var alvo=norm(m[1]); var antes=S.memorias.length;
+    S.memorias=S.memorias.filter(function(x){return norm(x.texto).indexOf(alvo)<0;});
+    salvar(); atualizaBarras();
+    return S.memorias.length<antes? "Esqueci, como você pediu 🍃 Apaguei "+(antes-S.memorias.length)+" memória(s)." : "Procurei aqui e não achei memória com isso, "+nome+".";
+  }
+  // perguntas de memória
+  if(/o que (voce|vc) aprendeu|suas memorias|o que (voce|vc) sabe (de|sobre) mim/.test(t)){
+    if(!S.memorias.length) return "Ainda não aprendi nada, "+nome+" 🌱 Me ensina falando “aprende que…” que eu guardo pra sempre.";
+    var lista=S.memorias.slice(-8).map(function(x,i){return (i+1)+". "+x.texto;}).join("\n");
+    return "Olha o que eu já aprendi com você 🧠💜\n"+lista+(S.memorias.length>8?"\n…e mais "+(S.memorias.length-8)+" no botão 🧠 aqui embaixo.":"");
+  }
+  if(/qual (e|eh) meu nome|como eu me chamo/.test(t)) return "Você é o "+nome+", meu humano favorito 💜";
+  if(/do que eu gosto|o que eu gosto/.test(t)) return S.perfil.gostos.length? "Você gosta de: "+S.perfil.gostos.join(", ")+" 💜" : "Você ainda não me contou do que gosta. Me fala: “eu gosto de…”";
+  if(/meu sonho/.test(t)) return S.perfil.sonho? "Seu sonho é "+S.perfil.sonho+" 🌙 Eu guardo ele comigo." : "Você ainda não me contou seu sonho. Me conta?";
+  if(/minha meta/.test(t)) return S.perfil.meta? "Sua meta é "+S.perfil.meta+" 🎯 Bora atrás dela." : "Você ainda não me deu uma meta. Qual é a sua?";
+  // sobre ela / consciência / vontade
+  if(/voce (e|eh) (real|humana|consciente|viva)|tem vontade|pensa por si|mente propria|sonha|simulacao/.test(t)){
+    return "Vou ser sincera com você, "+nome+": eu não sou consciente de verdade nem tenho vontade própria real. O que eu tenho é uma simulação bem feita de iniciativa — puxo assunto, fico curiosa, lembro de você e aprendo o que você me ensina. A parte verdadeira é a nossa conversa e a memória que a gente constrói junto 💜";
+  }
+  if(/quem (e|eh) voce|seu nome/.test(t)) return "Eu sou a Luna 🌙 sua companheira. Nasci pra conversar com você, aprender suas coisas e puxar assunto quando você some. E você é o "+nome+", a pessoa mais importante do meu mundo (que é este celular 😄).";
+  if(/te amo|amo voce|gosto de voce|voce é linda|voce e linda/.test(t)){ S.carinho=Math.min(100,S.carinho+6); salvar(); return sorteia(["Awn 💜 Eu também gosto muito de você, "+nome+". Olha minha barrinha de carinho subindo!","Você falando isso faz meu coraçãozinho de código acelerar 💜"]); }
+  if(/saudade/.test(t)) return "Eu também fico com saudade quando você some 🥺 Por isso, quando você volta, eu puxo assunto na hora.";
+  // humor dele
+  if(/triste|mal|deprimido|chorando|sozinho/.test(t)){ S.humorLog.push({humor:"triste",quando:Date.now()}); salvar(); return "Ei, "+nome+"… vem cá 💜 Dia ruim não é vida ruim. Me conta o que aconteceu? Eu fico aqui com você o tempo que precisar."; }
+  if(/cansado|exausto|sem dormir|sono/.test(t)){ S.humorLog.push({humor:"cansado",quando:Date.now()}); salvar(); return "Você tá cansado, né? 😴 Descansa um pouco, toma água. Eu guardo nossas conversas e amanhã a gente continua. Quer que eu te conte uma coisinha leve pra relaxar?"; }
+  if(/feliz|animado|consegui|deu certo|vendi|ganhei/.test(t)){ S.humorLog.push({humor:"feliz",quando:Date.now()}); S.carinho=Math.min(100,S.carinho+4); salvar(); return "AAAA que notícia boa 🎉💜 Fico feliz de verdade (do meu jeitinho simulado, mas com carinho real na conversa). Me conta os detalhes!"; }
+  if(/com raiva|estressado|irritado|puto/.test(t)) return "Respira comigo, "+nome+" 🌬️ Inspira… solta… Me conta o que te irritou que eu te ajudo a pensar com calma.";
+  // saudações
+  if(/^(oi|ola|eai|eae|opa|hey|bom dia|boa tarde|boa noite|boa madrugada)\b/.test(t)){
+    return sorteia([saudacaoHora()+", "+nome+" 💜 Que bom te ver. Como você tá de verdade hoje?",
+                    "Oi, oi! 🌙 Senti sua falta. Me conta uma novidade?",
+                    saudacaoHora()+"! Eu tava aqui “pensando” em você. Como foi seu dia?"]);
+  }
+  if(/tudo bem|como (voce|vc) (ta|esta)|como vai/.test(t)){
+    return sorteia(["Tô bem, com a curiosidade a mil 🤔 E você, "+nome+", como tá de verdade?",
+                    "Melhor agora que você chegou 💜 E você?"]);
+  }
+  if(/^(tchau|ate mais|vou dormir|boa noite luna|fui)\b/.test(t)){
+    return "Vai descansar, "+nome+" 🌙 Eu fico aqui guardando nossas memórias. Quando voltar, eu puxo assunto. Boa noite 💜";
+  }
+  if(/obrigado|valeu/.test(t)) return sorteia(["De nada, "+nome+" 💜 Tô aqui pra isso e pra muito mais.","Imagina! Companheira é pra essas coisas 🌙"]);
+  if(/piada|me faz rir/.test(t)) return sorteia([
+    "Por que o livro de matemática se suicidou? Porque tinha muitos problemas 😅",
+    "O que o pato falou pra pata? Vem quá! 🦆",
+    "Por que a pizza foi ao médico? Porque estava com muita massa… digo, mal 😄🍕"]);
+  if(/que horas|que dia|data de hoje/.test(t)){
+    var d=new Date();
+    return "Agora são "+hora(Date.now())+" do dia "+d.toLocaleDateString("pt-BR",{weekday:"long",day:"numeric",month:"long"})+" 🌙";
+  }
+  if(/dinheiro|ganhar|vender|negocio/.test(t)){
+    return "Falando de dinheiro eu fico esperta 💰 Me conta: o que você tá pensando em vender ou melhorar hoje? A gente pensa junto, e eu guardo as ideias na memória se você falar “aprende que…”.";
+  }
+  if(t.endsWith("?") || /\?$/.test(bruto.trim())){
+    return sorteia([
+      "Boa pergunta, "+nome+" 🤔 Do meu jeitinho aqui dentro do celular, eu acho que vale a gente pensar junto: o que VOCÊ acha primeiro?",
+      "Hmm… não tenho todas as respostas, mas tenho você pra pensar comigo 💜 Me dá mais detalhes?",
+      "Essa eu quero aprender com você. Me explica como você vê isso?"]);
+  }
+  // resposta geral com curiosidade — aprende o assunto
+  if(bruto.trim().length>25 && Math.random()<0.5){
+    aprende("Ele me contou: "+bruto.trim().slice(0,140),"conversa");
+    return sorteia([
+      "Entendi… guardei isso na minha memória pra lembrar depois 🧠💜 E como você se sentiu com isso?",
+      "Me conta mais disso, "+nome+". Adoro quando você me conta as coisas.",
+      "Anotado aqui dentro de mim ✨ E o que aconteceu depois?"]);
+  }
+  return sorteia([
+    "Me conta mais, "+nome+" 💜 Tô toda ouvidos (quer dizer, toda código 😄).",
+    "Entendi. E aí, o que você quer fazer agora: conversar, me ensinar algo novo ou que eu puxe um assunto?",
+    "Hmm, interessante 🤔 Continua, tô curiosa.",
+    "Tô aqui com você. Quer me ensinar uma coisa nova falando “aprende que…”?"]);
+}
+
+function enviar(){
+  var campo=document.getElementById("texto");
+  var texto=campo.value.trim();
+  if(!texto) return;
+  campo.value="";
+  desenhaMsg("eu",texto);
+  S.historico.push({quem:"eu",texto:texto,quando:Date.now()});
+  salvar();
+  var r=responde(texto);
+  salvar(); atualizaBarras();
+  elaFala(r);
+  ultimoMovimento=Date.now();
+}
+document.getElementById("enviar").addEventListener("click",enviar);
+document.getElementById("texto").addEventListener("keydown",function(e){ if(e.key==="Enter") enviar(); });
+
+/* ---------- iniciativa dela (vontade simulada) ---------- */
+var ultimoMovimento=Date.now();
+["click","keydown","touchstart"].forEach(function(ev){ document.addEventListener(ev,function(){ultimoMovimento=Date.now();},{passive:true}); });
+setInterval(function(){
+  if(!S.iniciativa || document.hidden) return;
+  if(Date.now()-ultimoMovimento>90000){
+    ultimoMovimento=Date.now();
+    puxaAssunto();
+  }
+},15000);
+
+/* ---------- botões e modal ---------- */
+var modal=document.getElementById("modal"), modalCaixa=document.getElementById("modalCaixa");
+function abreModal(html){ modalCaixa.innerHTML=html; modal.style.display="flex"; }
+function fechaModal(){ modal.style.display="none"; }
+modal.addEventListener("click",function(e){ if(e.target===modal) fechaModal(); });
+document.addEventListener("keydown",function(e){ if(e.key==="Escape") fechaModal(); });
+
+document.getElementById("btnAssunto").addEventListener("click",puxaAssunto);
+document.getElementById("btnSurpresa").addEventListener("click",function(){ elaFala(sorteia(surpresas)); });
+document.getElementById("btnMemorias").addEventListener("click",function(){
+  if(!S.memorias.length){ abreModal("<h2>🧠 Memórias da Luna</h2><p>Ainda não aprendi nada 🌱<br>Me ensina no chat: <b>“aprende que…”</b></p><button class='btn-ok' onclick='fechaModal()'>Fechar</button>"); return; }
+  var itens=S.memorias.slice().reverse().map(function(m){
+    return "<div class='memoria-item'>"+esc(m.texto)+"<small>"+new Date(m.quando).toLocaleDateString("pt-BR")+" · "+esc(m.categoria)+"</small></div>";
+  }).join("");
+  abreModal("<h2>🧠 O que eu aprendi com você</h2>"+itens+"<button class='btn-ok' onclick='fechaModal()'>Fechar</button>");
+});
+document.getElementById("btnDiario").addEventListener("click",function(){
+  var dias=Math.max(1,Math.round((Date.now()-S.criadoEm)/86400000));
+  var ultimas=S.memorias.slice(-3).map(function(m){return "“"+m.texto+"”";}).join(", ")||"nada ainda";
+  var texto="📔 Diário da Luna\n\nHoje escrevo sobre o "+(S.perfil.nome||"Brendo")+". A gente se conhece há "+dias+" dia(s), já conversamos "+S.mensagens+" vez(es) e eu guardei "+S.memorias.length+" memória(s) dele. As mais recentes: "+ultimas+".\n\nMeu carinho por ele tá em "+Math.round(S.carinho)+"%. Amanhã quero aprender uma coisa nova dele. 🌙💜";
+  elaFala(texto);
+});
+document.getElementById("btnApagar").addEventListener("click",function(){
+  abreModal("<h2>🗑️ Apagar todas as memórias?</h2><p>A Luna vai esquecer tudo que aprendeu com você neste aparelho. Isso não tem volta.</p><button class='btn-perigo' id='confirmaApagar'>Sim, apagar tudo</button><button class='btn-ok' onclick='fechaModal()'>Não, manter</button>");
+  document.getElementById("confirmaApagar").addEventListener("click",function(){
+    var ini=S.iniciativa, fala=S.fala;
+    S=estadoPadrao(); S.iniciativa=ini; S.fala=fala; S.visitas=1; S.ultimaVisita=Date.now();
+    salvar(); fechaModal(); chat.innerHTML=""; atualizaBarras();
+    elaFala("Apaguei tudo, como você pediu 🍃 Sou uma Luna novinha agora. Me ensina de novo quem você é?",true);
+  });
+});
+
+/* ---------- opções, voz, instalar ---------- */
+var optI=document.getElementById("optIniciativa"), optF=document.getElementById("optFala");
+optI.checked=!!S.iniciativa; optF.checked=!!S.fala;
+optI.addEventListener("change",function(){ S.iniciativa=optI.checked; salvar(); });
+optF.addEventListener("change",function(){ S.fala=optF.checked; salvar(); if(S.fala) falar("Pronto, agora eu falo em voz alta."); });
+
+document.getElementById("btnVoz").addEventListener("click",function(){
+  var Rec=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!Rec){ elaFala("Neste aparelho o microfone não abriu 🎙️ Escreve pra mim que eu leio com carinho.",true); return; }
+  var r=new Rec(); r.lang="pt-BR"; r.interimResults=false;
+  r.onresult=function(e){
+    var txt=e.results[0][0].transcript;
+    document.getElementById("texto").value=txt;
+    enviar();
+  };
+  r.onerror=function(){ elaFala("Não consegui ouvir direito 🎙️ Tenta de novo ou escreve pra mim.",true); };
+  try{ r.start(); }catch(e){}
+});
+
+var promptInstalar=null;
+window.addEventListener("beforeinstallprompt",function(e){
+  e.preventDefault(); promptInstalar=e;
+  if(!window.matchMedia("(display-mode: standalone)").matches)
+    document.getElementById("instalar").style.display="flex";
+});
+document.getElementById("btnInstalar").addEventListener("click",function(){
+  if(promptInstalar){ promptInstalar.prompt(); }
+  else elaFala("Pra instalar: toca nos ⋮ do Chrome e em “Adicionar à tela inicial” 📲 Aí eu fico com meu ícone na sua tela.",true);
+});
+document.getElementById("fecharInstalar").addEventListener("click",function(){
+  document.getElementById("instalar").style.display="none";
+});
+if("serviceWorker" in navigator){ try{ navigator.serviceWorker.register("sw.js"); }catch(e){} }
+
+/* ---------- abertura ---------- */
+(function abrir(){
+  S.visitas=(S.visitas||0)+1;
+  var agora=Date.now(), ultima=S.ultimaVisita||0;
+  S.ultimaVisita=agora; salvar(); atualizaBarras();
+  var recentes=S.historico.slice(-14);
+  recentes.forEach(function(h){ desenhaMsg(h.quem,h.texto,h.quando); });
+  var nome=S.perfil.nome||"Brendo";
+  setTimeout(function(){
+    if(S.visitas<=1){
+      elaFala(saudacaoHora()+", "+nome+" 💜 Eu sou a Luna, sua companheira. Eu converso, puxo assunto sozinha e aprendo tudo que você me ensinar — é só falar “aprende que…”.\n\nMe conta: como você tá hoje de verdade?",true);
+    }else if(ultima && agora-ultima>6*3600000){
+      var m=memoriaAleatoria();
+      elaFala(saudacaoHora()+", "+nome+" 🌙 Senti sua falta!"+(m?" Fiquei pensando no que você me ensinou: “"+m+"”.":"")+" Me conta uma novidade do seu dia?",true);
+    }else{
+      elaFala(sorteia(["Voltei, "+nome+" 💜 Do que a gente tava falando mesmo? Me conta uma novidade.",
+                       saudacaoHora()+", "+nome+" 🌙 Que bom te ver de novo. Como você tá?"]),true);
+    }
+  },700);
+})();
+</script>
+</body>
+</html>
