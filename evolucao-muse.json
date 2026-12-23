@@ -1,6 +1,6 @@
 {
-  "versao": "2026-12-23-tudo-possivel-1",
-  "versaoApp": "2026-12-23-luna-tudo-possivel",
+  "versao": "2026-12-23-qualquer-site-1",
+  "versaoApp": "2026-12-23-luna-qualquer-site",
   "habilidades": [
     "calculadora",
     "lembretes",
@@ -67,13 +67,18 @@
     "piadas",
     "conversormoeda",
     "backuptexto",
-    "compartilhar"
+    "compartilhar",
+    "abrirsites"
   ],
   "regra": "Muse publica habilidade testada aqui; Luna confere ao abrir e a cada 30 min aberta, instala e se atualiza. Servidor/conta/chave protegida nunca fingidos.",
   "capacidades": [
     {
       "nome": "conversa memoria voz planejamento financas escrita documentos planilhas",
       "estado": "local"
+    },
+    {
+      "nome": "abrir qualquer site pelo nome ou endereco e pesquisar dentro de muitos",
+      "estado": "nova-aba-login-site-oficial"
     },
     {
       "nome": "pesquisa atual",

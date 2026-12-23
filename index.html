@@ -35,6 +35,7 @@ h1{margin:2px 0 0;font-size:26px}
 .msg.ela{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.16);border-bottom-left-radius:5px}
 .msg.eu{background:linear-gradient(135deg,#7c3aed,#c026d3);margin-left:auto;border-bottom-right-radius:5px}
 .msg .hora{display:block;font-size:11px;opacity:.65;margin-top:5px}
+.msg a{color:#ffdf8e;font-weight:800;word-break:break-all}
 .digitando{opacity:.85;font-style:italic}
 .acoes{max-width:640px;width:100%;margin:0 auto;padding:6px 12px;display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
 .acoes button{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.28);border-radius:99px;padding:9px 14px;font-size:14px;cursor:pointer}
@@ -130,6 +131,7 @@ textarea.campo-repo{min-height:92px;resize:vertical;font-family:inherit}
 <section class="painel" id="painel-habilidades">
   <h2>🧩 Habilidades da Luna</h2>
   <p class="desc">Peça no chat — <b>“instala calculadora”</b>, <b>“quero que você aprenda a me lembrar das coisas”</b> — que eu procuro a habilidade, instalo em mim e já uso. Ou instale aqui:</p>
+  <div class="cartao"><h3>🌐 Abrir qualquer site que você pedir</h3><p>Fala ou escreve o nome ou endereço: <b>“abre o YouTube”</b>, <b>“entra na Shopee”</b>, <b>“abre brendoteco.github.io/Selo10”</b> ou <b>“pesquisa pizza no Mercado Livre”</b>. Eu abro em nova aba. Se já estiver logado neste celular, entra direto; se pedir login, você digita lá no site oficial — <b>nunca me passe senha nem código</b>.</p><input id="sitePedido" placeholder="Nome ou endereço do site… ex.: YouTube, Shopee, exemplo.com.br"><button class="btn-largo destaque" id="btnAbrirSitePedido">🌐 Abrir esse site</button><button class="btn-largo" id="btnGoogleHabilidades">🔎 Abrir o Google</button><button class="btn-largo" id="btnFacebookHabilidades">📘 Abrir o Facebook</button><button class="btn-largo" id="btnYoutubeHabilidades">▶️ Abrir o YouTube</button><button class="btn-largo" id="btnWhatsappHabilidades">💬 Abrir o WhatsApp Web</button></div>
   <div class="cartao"><h3>✨ Pacote de evoluções tipo Muse</h3><p>Planejamento, metas, projetos, pesquisa guiada, resumos, escrita, anúncios, finanças, compras, hábitos, estudos, código, reuniões, viagens, conteúdo, decisões e resumo do dia. Tudo funciona neste aparelho; pesquisa abre fontes para conferir, sem inventar.</p><button class="btn-largo destaque" id="btnInstalarPacoteMuse">✨ Instalar todas as evoluções</button></div>
   <div class="cartao"><h3>🪞 Espelho do Muse — evoluir junto</h3><p>Quando o Muse ganhar uma habilidade nova e ela for publicada aqui, eu confiro o manifesto <b>evolucao-muse.json</b> ao abrir (e a cada 30 min comigo aberta), instalo o que faltar e me atualizo para a versão nova. O que precisa de servidor, conta ou chave protegida fica marcado como próximo nível, nunca fingido.</p><button class="btn-largo destaque" id="btnEspelhoMuse">🪞 Evoluir junto com o Muse agora</button><button class="btn-largo" id="btnParidadeMuse">📋 O que eu já faço igual ao Muse</button><p id="espelhoStatus"></p></div>
   <div class="cartao" id="cartaoEvolucao"></div>
@@ -221,6 +223,9 @@ textarea.campo-repo{min-height:92px;resize:vertical;font-family:inherit}
   <button id="btnEvolucoesMuse">✨ Evoluções Muse</button>
   <button id="btnAcordo">🤝 Acordo Muse + Luna</button>
   <button id="btnEspelho">🪞 Evoluir junto Muse</button>
+  <button id="btnAbrirGoogle">🔎 Abrir Google</button>
+  <button id="btnAbrirFacebook">📘 Abrir Facebook</button>
+  <button id="btnAbrirQualquerSite">🌐 Abrir qualquer site</button>
 </div>
 
 <footer>
@@ -235,7 +240,7 @@ textarea.campo-repo{min-height:92px;resize:vertical;font-family:inherit}
 
 <script>
 "use strict";
-var VERSAO = "2026-12-23-luna-tudo-possivel";
+var VERSAO = "2026-12-23-luna-qualquer-site";
 var CHAVE = "lunaCompanheiraBrendo_v1";
 
 function estadoPadrao(){
@@ -247,7 +252,7 @@ function estadoPadrao(){
     carinho:30, curiosidade:70, energia:60,
     mensagens:0, visitas:0, ultimaVisita:0, criadoEm:Date.now(),
     iniciativa:true, fala:false, conversaVoz:false,
-    habilidades:{}, pedidosEvolucao:[], lembretes:[], tarefas:[], xp:0, quiz:null, propostasRepo:[], metas:[], projetos:[], habitos:[], flashcards:[], notas:[], pacoteMuse:false, acordoEvolucao:null, caixa:[], estoque:[], espelhoMuse:{ativo:true,ultimaSync:0,versaoManifest:"",habilidadesManifest:[]}
+    habilidades:{}, pedidosEvolucao:[], lembretes:[], tarefas:[], xp:0, quiz:null, propostasRepo:[], metas:[], projetos:[], habitos:[], flashcards:[], notas:[], pacoteMuse:false, acordoEvolucao:null, caixa:[], estoque:[], sitesSalvos:[], sitesRecentes:[], espelhoMuse:{ativo:true,ultimaSync:0,versaoManifest:"",habilidadesManifest:[]}
   };
 }
 var S;
@@ -261,7 +266,7 @@ if(!S.tarefas) S.tarefas=[];
 if(typeof S.xp==="undefined") S.xp=0;
 if(typeof S.quiz==="undefined") S.quiz=null;
 if(!S.propostasRepo) S.propostasRepo=[];
-if(!S.metas) S.metas=[]; if(!S.projetos) S.projetos=[]; if(!S.habitos) S.habitos=[]; if(!S.flashcards) S.flashcards=[]; if(!S.notas) S.notas=[]; if(typeof S.pacoteMuse==="undefined") S.pacoteMuse=false; if(typeof S.acordoEvolucao==="undefined") S.acordoEvolucao=null; if(!S.caixa)S.caixa=[]; if(!S.estoque)S.estoque=[]; if(!S.espelhoMuse) S.espelhoMuse={ativo:true,ultimaSync:0,versaoManifest:"",habilidadesManifest:[]}; if(typeof S.espelhoMuse.ativo==="undefined") S.espelhoMuse.ativo=true;
+if(!S.metas) S.metas=[]; if(!S.projetos) S.projetos=[]; if(!S.habitos) S.habitos=[]; if(!S.flashcards) S.flashcards=[]; if(!S.notas) S.notas=[]; if(typeof S.pacoteMuse==="undefined") S.pacoteMuse=false; if(typeof S.acordoEvolucao==="undefined") S.acordoEvolucao=null; if(!S.caixa)S.caixa=[]; if(!S.estoque)S.estoque=[]; if(!S.sitesSalvos)S.sitesSalvos=[]; if(!S.sitesRecentes)S.sitesRecentes=[]; if(!S.espelhoMuse) S.espelhoMuse={ativo:true,ultimaSync:0,versaoManifest:"",habilidadesManifest:[]}; if(typeof S.espelhoMuse.ativo==="undefined") S.espelhoMuse.ativo=true;
 delete S.githubToken; delete S.tokenGithub; delete S.repoToken;
 function salvar(){ try{ localStorage.setItem(CHAVE, JSON.stringify(S)); }catch(e){} }
 
@@ -275,7 +280,7 @@ function norm(t){ return String(t||"").toLowerCase().normalize("NFD").replace(/[
 function desenhaMsg(quem,texto,quando){
   var div=document.createElement("div");
   div.className="msg "+quem;
-  div.innerHTML=esc(texto)+'<span class="hora">'+hora(quando||Date.now())+"</span>";
+  div.innerHTML=esc(texto).replace(/https?:\/\/[^\s<]+/g,function(url){ return '<a href="'+url+'" target="_blank" rel="noopener noreferrer">'+url+'</a>'; })+'<span class="hora">'+hora(quando||Date.now())+"</span>";
   chat.appendChild(div);
   chat.scrollTop=chat.scrollHeight;
   return div;
@@ -514,7 +519,8 @@ var CATALOGO=[
  {id:"piadas",icone:"😂",nome:"Piadas e curiosidades",desc:"Piada e fato curioso para animar.",exemplo:"“conta uma piada”",chaves:"piada curiosidade engracado rir"},
  {id:"conversormoeda",icone:"💱",nome:"Moeda guiada",desc:"Converte com taxa que você informa, sem inventar cotação.",exemplo:"“converte 100 dólares taxa 5,20”",chaves:"dolar moeda cambio converter euro"},
  {id:"backuptexto",icone:"💾",nome:"Backup e relatório total",desc:"Baixa resumo completo das suas coisas guardadas.",exemplo:"“baixa meu backup”",chaves:"backup exportar baixar dados relatorio"},
- {id:"compartilhar",icone:"📤",nome:"Compartilhar e copiar",desc:"Copia texto ou abre compartilhamento do celular.",exemplo:"“compartilha resumo do dia”",chaves:"compartilhar copiar enviar texto"}
+ {id:"compartilhar",icone:"📤",nome:"Compartilhar e copiar",desc:"Copia texto ou abre compartilhamento do celular.",exemplo:"“compartilha resumo do dia”",chaves:"compartilhar copiar enviar texto"},
+ {id:"abrirsites",icone:"🌐",nome:"Abrir qualquer site",desc:"Abre qualquer site pelo nome ou endereço em nova aba, vários de uma vez e pesquisa dentro de muitos deles; login só no site oficial, nunca na Luna.",exemplo:"“abre o YouTube”, “entra na Shopee”, “abre exemplo.com.br”, “pesquisa pizza no Mercado Livre”",chaves:"abrir entra entrar acessar site sites navegador internet google facebook gmail youtube instagram tiktok whatsapp shopee mercado livre amazon github chatgpt qualquer endereco link conta login"}
 ];
 function habilidadePorId(id){ for(var i=0;i<CATALOGO.length;i++) if(CATALOGO[i].id===id) return CATALOGO[i]; return null; }
 function temHabilidade(id){ return !!(S.habilidades && S.habilidades[id]); }
@@ -1358,6 +1364,239 @@ function habMoeda(bruto,t){var nums=t.match(/\d+(?:[.,]\d+)?/g);if(nums&&nums.le
  return "💱 Me fala valor e taxa: “converte 100 dólares taxa 5,20”.";}
 function habBackupTexto(){var txt="LUNA — BACKUP RESUMO\nMemórias: "+S.memorias.length+"\nHabilidades: "+qtdHabilidades()+"\nMetas: "+S.metas.map(function(x){return x.texto;}).join("; ")+"\nProjetos: "+S.projetos.map(function(x){return x.texto;}).join("; ")+"\nNotas: "+S.notas.map(function(x){return x.texto;}).join("; ")+"\nCaixa total: "+moeda(S.caixa.reduce(function(a,x){return a+x.valor;},0))+"\nEstoque: "+S.estoque.map(function(x){return x.nome+"="+x.qtd;}).join("; ")+"\n";var b=baixarTexto("backup-luna.txt",txt);return "💾 Resumo completo montado"+(b?" e baixado como backup-luna.txt":"")+":\n"+txt;}
 function habCompartilhar(bruto,t){var txt=temaDepois(bruto,/compartilha(?:r)?\s+(.+)/i,"resumo do dia");try{if(navigator.share){navigator.share({title:"Luna",text:txt});return "📤 Abri o compartilhamento do celular. Você escolhe pra quem vai.";}if(navigator.clipboard){navigator.clipboard.writeText(txt);return "📋 Copiei: "+txt;}}catch(e){}return "📤 Texto pronto para copiar:\n"+txt;}
+/* ---------- abrir qualquer site pedido (nome, endereço, vários, busca) ---------- */
+var SITES_LUNA=[
+ {nome:"Google Maps",icone:"🗺️",url:"https://www.google.com/maps",busca:"https://www.google.com/maps/search/?api=1&query={q}",apelidos:["google maps","maps","mapa do google"]},
+ {nome:"Google Drive",icone:"📁",url:"https://drive.google.com/",apelidos:["google drive","drive"]},
+ {nome:"Google Agenda",icone:"📅",url:"https://calendar.google.com/",apelidos:["google agenda","google calendar","minha agenda"]},
+ {nome:"Google Fotos",icone:"🖼️",url:"https://photos.google.com/",apelidos:["google fotos","google photos","minhas fotos"]},
+ {nome:"Google Tradutor",icone:"🌐",url:"https://translate.google.com/",apelidos:["google tradutor","tradutor do google"]},
+ {nome:"Google Documentos",icone:"📄",url:"https://docs.google.com/",apelidos:["google documentos","google docs"]},
+ {nome:"Google Planilhas",icone:"📊",url:"https://sheets.google.com/",apelidos:["google planilhas","google sheets"]},
+ {nome:"Google Meet",icone:"🎥",url:"https://meet.google.com/",apelidos:["google meet","meet"]},
+ {nome:"Conta do Google",icone:"👤",url:"https://myaccount.google.com/",apelidos:["minha conta do google","conta do google","conta google"]},
+ {nome:"Gmail",icone:"✉️",url:"https://mail.google.com/",busca:"https://mail.google.com/mail/u/0/#search/{q}",apelidos:["gmail","meu email","meu e-mail","email do google"]},
+ {nome:"Google",icone:"🔎",url:"https://www.google.com/",busca:"https://www.google.com/search?q={q}",apelidos:["google","gugol","gugo"]},
+ {nome:"YouTube",icone:"▶️",url:"https://www.youtube.com/",busca:"https://www.youtube.com/results?search_query={q}",apelidos:["youtube","you tube","iutube","iutubi"]},
+ {nome:"Facebook",icone:"📘",url:"https://www.facebook.com/",busca:"https://www.facebook.com/search/top/?q={q}",apelidos:["facebook","face book","facebuque","feicebuque","face","feice"]},
+ {nome:"Messenger",icone:"💬",url:"https://www.messenger.com/",apelidos:["messenger","mensenger"]},
+ {nome:"Instagram",icone:"📸",url:"https://www.instagram.com/",busca:"https://www.instagram.com/explore/search/keyword/?q={q}",apelidos:["instagram","insta"]},
+ {nome:"Threads",icone:"🧵",url:"https://www.threads.net/",busca:"https://www.threads.net/search?q={q}",apelidos:["threads"]},
+ {nome:"TikTok",icone:"🎵",url:"https://www.tiktok.com/",busca:"https://www.tiktok.com/search?q={q}",apelidos:["tiktok","tik tok","tictoc"]},
+ {nome:"Kwai",icone:"🎬",url:"https://www.kwai.com/",apelidos:["kwai"]},
+ {nome:"WhatsApp Web",icone:"💬",url:"https://web.whatsapp.com/",apelidos:["whatsapp web","whatsapp","whats","zap"]},
+ {nome:"Telegram Web",icone:"✈️",url:"https://web.telegram.org/",apelidos:["telegram"]},
+ {nome:"X (Twitter)",icone:"𝕏",url:"https://x.com/",busca:"https://x.com/search?q={q}&src=typed_query",apelidos:["twitter"]},
+ {nome:"LinkedIn",icone:"💼",url:"https://www.linkedin.com/",busca:"https://www.linkedin.com/search/results/all/?keywords={q}",apelidos:["linkedin","linkdin"]},
+ {nome:"Pinterest",icone:"📌",url:"https://br.pinterest.com/",busca:"https://br.pinterest.com/search/pins/?q={q}",apelidos:["pinterest"]},
+ {nome:"Shopee",icone:"🛍️",url:"https://shopee.com.br/",busca:"https://shopee.com.br/search?keyword={q}",apelidos:["shopee","shopi","xopi"]},
+ {nome:"Mercado Livre",icone:"🤝",url:"https://www.mercadolivre.com.br/",busca:"https://lista.mercadolivre.com.br/{q}",apelidos:["mercado livre","mercadolivre"]},
+ {nome:"Mercado Pago",icone:"💳",url:"https://www.mercadopago.com.br/",apelidos:["mercado pago","mercadopago"]},
+ {nome:"Amazon",icone:"📦",url:"https://www.amazon.com.br/",busca:"https://www.amazon.com.br/s?k={q}",apelidos:["amazon"]},
+ {nome:"AliExpress",icone:"🛒",url:"https://pt.aliexpress.com/",busca:"https://pt.aliexpress.com/wholesale?SearchText={q}",apelidos:["aliexpress","ali express"]},
+ {nome:"Shein",icone:"👗",url:"https://br.shein.com/",busca:"https://br.shein.com/pdsearch/{q}",apelidos:["shein"]},
+ {nome:"Magazine Luiza",icone:"🛍️",url:"https://www.magazineluiza.com.br/",busca:"https://www.magazineluiza.com.br/busca/{q}",apelidos:["magazine luiza","magalu"]},
+ {nome:"Americanas",icone:"🛒",url:"https://www.americanas.com.br/",busca:"https://www.americanas.com.br/busca/{q}",apelidos:["americanas"]},
+ {nome:"Casas Bahia",icone:"🏠",url:"https://www.casasbahia.com.br/",busca:"https://www.casasbahia.com.br/busca/{q}",apelidos:["casas bahia"]},
+ {nome:"Hotmart",icone:"🔥",url:"https://hotmart.com/pt-br",apelidos:["hotmart"]},
+ {nome:"Kiwify",icone:"🥝",url:"https://kiwify.com.br/",apelidos:["kiwify"]},
+ {nome:"Eduzz",icone:"🎓",url:"https://www.eduzz.com/",apelidos:["eduzz"]},
+ {nome:"GitHub",icone:"🐙",url:"https://github.com/",busca:"https://github.com/search?q={q}&type=repositories",apelidos:["github","git hub"]},
+ {nome:"ChatGPT",icone:"🤖",url:"https://chatgpt.com/",apelidos:["chatgpt","chat gpt"]},
+ {nome:"Gemini",icone:"✨",url:"https://gemini.google.com/",apelidos:["gemini"]},
+ {nome:"Claude",icone:"🤖",url:"https://claude.ai/",apelidos:["claude"]},
+ {nome:"Copilot",icone:"🤖",url:"https://copilot.microsoft.com/",apelidos:["copilot"]},
+ {nome:"Perplexity",icone:"🔎",url:"https://www.perplexity.ai/",busca:"https://www.perplexity.ai/search?q={q}",apelidos:["perplexity"]},
+ {nome:"Wikipédia",icone:"📚",url:"https://pt.wikipedia.org/",busca:"https://pt.wikipedia.org/wiki/Especial:Pesquisar?search={q}",apelidos:["wikipedia"]},
+ {nome:"Netflix",icone:"🎬",url:"https://www.netflix.com/",busca:"https://www.netflix.com/search?q={q}",apelidos:["netflix"]},
+ {nome:"Spotify",icone:"🎧",url:"https://open.spotify.com/",busca:"https://open.spotify.com/search/{q}",apelidos:["spotify"]},
+ {nome:"Prime Video",icone:"🎬",url:"https://www.primevideo.com/",busca:"https://www.primevideo.com/search/ref=atv_nb_sr?phrase={q}",apelidos:["prime video"]},
+ {nome:"Disney+",icone:"🏰",url:"https://www.disneyplus.com/",apelidos:["disney plus","disney+"]},
+ {nome:"Globoplay",icone:"📺",url:"https://globoplay.globo.com/",apelidos:["globoplay"]},
+ {nome:"iFood",icone:"🍔",url:"https://www.ifood.com.br/",busca:"https://www.ifood.com.br/busca?q={q}",apelidos:["ifood","i food"]},
+ {nome:"Uber",icone:"🚗",url:"https://www.uber.com/br/pt-br/",apelidos:["uber"]},
+ {nome:"99",icone:"🚕",url:"https://99app.com/",apelidos:["99app","noventa e nove"]},
+ {nome:"Waze",icone:"🧭",url:"https://www.waze.com/live-map/",apelidos:["waze"]},
+ {nome:"Gov.br",icone:"🏛️",url:"https://www.gov.br/",apelidos:["gov.br","gov br","governo"]},
+ {nome:"Receita Federal",icone:"🏛️",url:"https://www.gov.br/receitafederal/pt-br",apelidos:["receita federal"]},
+ {nome:"Correios",icone:"📬",url:"https://www.correios.com.br/",apelidos:["correios"]},
+ {nome:"Caixa",icone:"🏦",url:"https://www.caixa.gov.br/",apelidos:["caixa economica","banco caixa"]},
+ {nome:"Banco do Brasil",icone:"🏦",url:"https://www.bb.com.br/",apelidos:["banco do brasil"]},
+ {nome:"Nubank",icone:"💜",url:"https://nubank.com.br/",apelidos:["nubank","nu bank"]},
+ {nome:"Banco Inter",icone:"🏦",url:"https://www.bancointer.com.br/",apelidos:["banco inter"]},
+ {nome:"Bradesco",icone:"🏦",url:"https://banco.bradesco/",apelidos:["bradesco"]},
+ {nome:"Itaú",icone:"🏦",url:"https://www.itau.com.br/",apelidos:["itau"]},
+ {nome:"Santander",icone:"🏦",url:"https://www.santander.com.br/",apelidos:["santander"]},
+ {nome:"PicPay",icone:"💚",url:"https://picpay.com/",apelidos:["picpay","pic pay"]}
+];
+function abrirEnderecoLuna(url){
+  try{
+    if(typeof window!=="undefined" && window.open){
+      var janela=window.open(url,"_blank");
+      if(janela){ try{ janela.opener=null; }catch(e){} return true; }
+    }
+  }catch(e){}
+  return false;
+}
+function escaparRegexSite(txt){ return String(txt).replace(/[.*+?^${}()|[\]\\]/g,"\\$&"); }
+function consultaSite(bruto,t){
+  var texto=String(bruto||"").trim(), q="";
+  var m=texto.match(/(?:pesquisa|pesquisar|procura|procurar|busca|buscar)(?:\s+por)?\s+(.+?)\s+(?:no|na|pelo|pela|dentro do|dentro da)\s+.+$/i);
+  if(m) q=m[1];
+  if(!q){
+    m=texto.match(/(?:pesquisa|pesquisar|procura|procurar|busca|buscar)(?:\s+no|\s+na|\s+pelo|\s+pela)?\s+(?:google|facebook|youtube|instagram|tiktok|shopee|mercado livre|amazon|github|spotify|netflix|ifood|pinterest|linkedin|twitter|wikipedia|gmail|maps)\s+(.+)$/i);
+    if(m) q=m[1];
+  }
+  if(!q && /(pesquisa|pesquisar|procura|procurar|busca|buscar)/.test(t)){
+    m=texto.match(/(?:pesquisa|pesquisar|procura|procurar|busca|buscar)(?:\s+por)?\s+(.+)$/i);
+    if(m) q=m[1];
+  }
+  q=q.replace(/^por\s+/i,"").replace(/\s+(?:no|na|pelo|pela)\s+(?:google|facebook|face|youtube|instagram|insta|tiktok|shopee|mercado livre|amazon|github|spotify|netflix|ifood|pinterest|linkedin|twitter|wikipedia|gmail|maps)\s*$/i,"")
+     .replace(/\s+(?:pra|para)\s+mim\s*$/i,"").replace(/[.!?]+$/,"").trim();
+  if(/^(o\s+|a\s+)?(google|facebook|gmail|youtube|instagram|tiktok|shopee|amazon|github)$/i.test(q)) q="";
+  return q;
+}
+function enderecosDigitados(bruto){
+  var texto=String(bruto||""), achados=[], re=/(https?:\/\/[^\s<>"']+|www\.[^\s<>"']+|[a-z0-9](?:[a-z0-9-]*[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]*[a-z0-9])?)+(?:\/[^\s<>"']*)?)/gi, m;
+  var fins={com:1,br:1,net:1,org:1,io:1,app:1,site:1,online:1,store:1,shop:1,me:1,co:1,ai:1,dev:1,info:1,blog:1,tech:1,delivery:1,video:1,music:1,cloud:1,pro:1,xyz:1};
+  while((m=re.exec(texto))){
+    var cru=m[1].replace(/[),.;!?]+$/,"");
+    var semProtocolo=cru.replace(/^https?:\/\//i,"");
+    var host=semProtocolo.split("/")[0].split("?")[0].split("#")[0];
+    if(host.indexOf("@")>=0) continue;
+    var partes=host.toLowerCase().split(".");
+    var fim=partes[partes.length-1];
+    if(!/^https?:\/\//i.test(cru) && !fins[fim]) continue;
+    if(/\.(html|htm|js|json|png|jpg|jpeg|gif|css|txt|pdf)$/i.test(host)) continue;
+    var url=/^https?:\/\//i.test(cru)? cru.replace(/^http:\/\//i,"https://") : "https://"+cru;
+    achados.push({nome:host.replace(/^www\./i,""),icone:"🌐",url:url,pos:m.index,len:cru.length,endereco:true});
+  }
+  return achados;
+}
+function sitesConhecidosPedidos(t){
+  var achados=[];
+  SITES_LUNA.forEach(function(site){
+    var melhor=null;
+    site.apelidos.forEach(function(ap){
+      var re=new RegExp("(^|[^a-z0-9])("+escaparRegexSite(norm(ap))+")(?=$|[^a-z0-9])");
+      var m=t.match(re);
+      if(m){
+        var pos=m.index+m[1].length;
+        if(!melhor || ap.length>melhor.len) melhor={site:site,pos:pos,len:ap.length};
+      }
+    });
+    if(melhor) achados.push(melhor);
+  });
+  var mx=t.match(/(?:abre|abrir|entra|entrar|acessa|acessar|vai|leva|coloca)[^.]*\bo x\b/);
+  if(mx){
+    var siteX=SITES_LUNA.filter(function(x){return x.nome==="X (Twitter)";})[0];
+    achados.push({site:siteX,pos:t.indexOf("o x",mx.index),len:3});
+  }
+  achados.sort(function(a,b){return b.len-a.len || a.pos-b.pos;});
+  var aceitos=[];
+  achados.forEach(function(a){
+    var sobrepoe=aceitos.some(function(b){return a.pos<b.pos+b.len && b.pos<a.pos+a.len;});
+    if(!sobrepoe) aceitos.push(a);
+  });
+  aceitos.sort(function(a,b){return a.pos-b.pos;});
+  return aceitos;
+}
+function alvoSiteDesconhecido(bruto,t){
+  if(/(calculadora|habilidade|memoria|repositorio|ajustes|conversa|diario|lista|metas|projetos|backup|foco|musica|lembrete|tarefa|estoque|caixa|cardapio|planilha|documento)/.test(t)) return "";
+  var m=String(bruto||"").match(/(?:abre|abrir|entra|entrar|acessa|acessar|vai|ir|leva|coloca|quero entrar|quero acessar|quero abrir)(?:\s+(?:pra|para|pro|no|na|em|ao|a|o))?\s+(.+)$/i);
+  if(!m) return "";
+  var alvo=m[1].replace(/[.!?]+$/,"").trim()
+    .replace(/^(?:o|a|um|uma)\s+/i,"")
+    .replace(/^site\s+(?:do|da|de)?\s*/i,"")
+    .replace(/^minha conta\s+(?:no|na|do|da|em)?\s*/i,"")
+    .replace(/\s+(?:pra|para)\s+mim$/i,"").trim();
+  if(!alvo || alvo.split(/\s+/).length>6 || /^(isso|ai|aí|agora|la|lá)$/i.test(alvo)) return "";
+  return alvo;
+}
+function destinosSite(bruto,t){
+  var q=consultaSite(bruto,t), destinos=[];
+  var salvos=(S.sitesSalvos||[]).filter(function(x){return x && x.nome && x.url && t.indexOf(norm(x.nome))>=0;});
+  salvos.forEach(function(x){ destinos.push({nome:x.nome,icone:"⭐",url:x.url,pos:t.indexOf(norm(x.nome))}); });
+  var enderecos=enderecosDigitados(bruto);
+  enderecos.forEach(function(d){ destinos.push(d); });
+  sitesConhecidosPedidos(t).filter(function(a){ return !enderecos.some(function(d){ return a.pos>=d.pos && a.pos<d.pos+(d.len||0); }); }).forEach(function(a){
+    var site=a.site, url=site.url, consulta="";
+    if(q && site.busca){ url=site.busca.replace("{q}",encodeURIComponent(q)); consulta=q; }
+    destinos.push({nome:site.nome,icone:site.icone,url:url,pos:a.pos,consulta:consulta,semBusca:!!(q&&!site.busca)});
+  });
+  destinos.sort(function(a,b){return (a.pos||0)-(b.pos||0);});
+  var vistos={}, unicos=[];
+  destinos.forEach(function(d){ if(!vistos[d.url]){ vistos[d.url]=1; unicos.push(d); } });
+  if(q && unicos.length && unicos.some(function(d){return d.semBusca;}) && !unicos.some(function(d){return d.nome==="Google";})){
+    unicos.push({nome:"Google",icone:"🔎",url:"https://www.google.com/search?q="+encodeURIComponent(q),consulta:q,pos:9999});
+  }
+  if(!unicos.length && q){
+    unicos.push({nome:"Google",icone:"🔎",url:"https://www.google.com/search?q="+encodeURIComponent(q),consulta:q});
+  }
+  if(!unicos.length){
+    var alvo=alvoSiteDesconhecido(bruto,t);
+    if(alvo){
+      unicos.push({nome:"procurar o site oficial de "+alvo,icone:"🔎",url:"https://www.google.com/search?q="+encodeURIComponent(alvo+" site oficial"),consulta:alvo+" site oficial",desconhecido:alvo});
+    }
+  }
+  return unicos;
+}
+function querAbrirSite(bruto,t){
+  if(/^(meus sites|sites salvos|ultimo site|último site)/.test(t)) return true;
+  if(/(guarda|salva|aprende que).*(site).*(https?:\/\/|www\.|[a-z0-9-]+\.[a-z]{2,})/.test(t)) return true;
+  if(enderecosDigitados(bruto).length && /(abre|abrir|entra|entrar|acessa|acessar|vai|leva|coloca|quero|site|link)/.test(t)) return true;
+  var conhecidos=sitesConhecidosPedidos(t);
+  if(conhecidos.length && (/(abre|abrir|entra|entrar|acessa|acessar|vai|ir|leva|coloca|pesquisa|pesquisar|procura|procurar|busca|buscar|quero|consegue|site)/.test(t) || conhecidos.some(function(a){return t.replace(/[.!?]/g,"").trim()===norm(a.site.nome) || a.site.apelidos.some(function(ap){return t.replace(/[.!?]/g,"").trim()===norm(ap);});}))) return true;
+  if(/(pesquisa|pesquisar|procura|procurar|busca|buscar)/.test(t) && !/(pesquisa sobre|pesquisar sobre|como|o que|por que|porque)/.test(t)) return true;
+  return !!alvoSiteDesconhecido(bruto,t);
+}
+function registrarSiteRecente(d){
+  if(!S.sitesRecentes) S.sitesRecentes=[];
+  S.sitesRecentes=S.sitesRecentes.filter(function(x){return x.url!==d.url;});
+  S.sitesRecentes.unshift({nome:d.nome,url:d.url,quando:Date.now()});
+  S.sitesRecentes=S.sitesRecentes.slice(0,10);
+}
+function habAbrirSites(bruto,t){
+  if(/^(meus sites|sites salvos)/.test(t)){
+    var salvos=S.sitesSalvos||[], recentes=S.sitesRecentes||[];
+    return "🌐 Seus sites, "+(S.perfil.nome||"Brendo")+":\n"+
+      (salvos.length? "⭐ Salvos:\n"+salvos.map(function(x){return "• "+x.nome+": "+x.url;}).join("\n") : "⭐ Nenhum salvo ainda. Fala: “guarda esse site como pizzaria: brendoteco.github.io/Selo10”.")+
+      (recentes.length? "\n\n🕘 Últimos que abri:\n"+recentes.slice(0,5).map(function(x){return "• "+x.nome+": "+x.url;}).join("\n") : "");
+  }
+  if(/^(ultimo site|último site)/.test(t)){
+    var ultimo=(S.sitesRecentes||[])[0];
+    if(!ultimo) return "🌐 Ainda não abri nenhum site pra você nesta Luna. Fala o nome ou endereço que eu abro.";
+    var abriuUltimo=abrirEnderecoLuna(ultimo.url);
+    return (abriuUltimo?"✅ Abri de novo ":"👆 Toca no link para abrir de novo ")+ultimo.nome+" em nova aba:\n"+ultimo.url;
+  }
+  var guardar=String(bruto||"").match(/(?:guarda|salva|aprende que)(?:\s+esse|\s+o)?\s+site\s+(?:como\s+)?(.+?)(?::|\s+é|\s+eh|\s+em)?\s+(https?:\/\/[^\s]+|www\.[^\s]+|[a-z0-9-]+(?:\.[a-z0-9-]+)+(?:\/[^\s]*)?)/i);
+  if(guardar){
+    var nomeSalvo=guardar[1].replace(/[.!?]+$/,"").trim();
+    var endereco=enderecosDigitados(guardar[2])[0];
+    if(nomeSalvo && endereco){
+      if(!S.sitesSalvos) S.sitesSalvos=[];
+      S.sitesSalvos=S.sitesSalvos.filter(function(x){return norm(x.nome)!==norm(nomeSalvo);});
+      S.sitesSalvos.push({nome:nomeSalvo,url:endereco.url});
+      salvar();
+      var abriuSalvo=abrirEnderecoLuna(endereco.url);
+      registrarSiteRecente({nome:nomeSalvo,url:endereco.url}); salvar();
+      return "⭐ Guardei o site “"+nomeSalvo+"” pra você. "+(abriuSalvo?"Já abri em nova aba":"Toca no link para abrir")+":\n"+endereco.url+"\n\nDepois é só falar “abre "+nomeSalvo+"”.";
+    }
+  }
+  var destinos=destinosSite(bruto,t);
+  if(!destinos.length){
+    return "🌐 Consigo abrir qualquer site que você pedir, "+(S.perfil.nome||"Brendo")+"!\n• “abre o YouTube”\n• “entra na Shopee”\n• “abre o WhatsApp”\n• “abre exemplo.com.br”\n• “pesquisa pizza no Mercado Livre”\n• Vários juntos: “abre YouTube, Instagram e Shopee”\n\nSe já estiver logado neste celular, entra direto. Se pedir login, digita só lá no site oficial — nunca me passe senha nem código.";
+  }
+  var linhas=destinos.map(function(d){
+    var abriu=abrirEnderecoLuna(d.url);
+    registrarSiteRecente(d);
+    return (abriu?"✅ Abri ":"👆 Toca no link para abrir ")+d.icone+" "+d.nome+(d.consulta?" pesquisando “"+d.consulta+"”":"")+" em nova aba:\n"+d.url;
+  });
+  salvar();
+  var aviso=destinos.some(function(d){return d.desconhecido;})? "\n\nEsse nome eu ainda não conhecia como site direto, então abri a busca pelo site oficial pra você conferir e tocar no certo — não vou te mandar pra endereço inventado." : "";
+  return linhas.join("\n\n")+aviso+"\n\nSe você já estiver logado neste celular, entra direto na sua conta. Se o site pedir login, digita lá no site oficial — nunca me passe senha nem código. Se alguma aba não abriu, toca no link aqui da conversa.";
+}
+
 /* ---------- espelho do Muse: evoluir junto, automaticamente ---------- */
 var CAPACIDADES_MUSE=[
  ["Conversar, lembrar e aprender com você","✅ já faço aqui"],
@@ -1366,6 +1605,7 @@ var CAPACIDADES_MUSE=[
  ["Escrever mensagens, anúncios, e-mails e documentos","✅ já faço aqui"],
  ["Planilhas, apresentações, calendário e organização","✅ já faço aqui"],
  ["Pesquisa com fontes para conferir","🟡 guiada: abro fontes, você confere; não invento fato atual"],
+ ["Abrir qualquer site pelo nome ou endereço e pesquisar dentro de muitos","✅ abro em nova aba; login só no site oficial, nunca na Luna"],
  ["Código e melhorar o próprio repositório","🟡 proponho em branch/PR; você aprova; nunca main sozinha"],
  ["Voz ouvir e falar","✅ neste aparelho, com permissão do microfone"],
  ["Caixa, estoque, precificação, notas, QR, links, datas, juros, desenho e música","✅ já faço aqui"],
@@ -1418,9 +1658,10 @@ function comandoEspelhoMuse(bruto,t){
  if(/o que voce ja faz|paridade|comparacao.*muse|lado a lado.*muse/.test(t)) return textoParidadeMuse();
  return null;
 }
-var EXECUTORES={calculadora:habCalculadora,lembretes:habLembretes,tarefas:habTarefas,conversor:habConversor,foco:habFoco,calma:habCalma,ingles:habIngles,senha:habSenha,sorteio:habSorteio,tabuada:habTabuada,historias:habHistorias,negocio:habNegocio,motivacao:habMotivacao,relogio:habRelogio,planejador:habPlanejador,metas:habMetas,projetos:habProjetos,pesquisa:habPesquisa,resumo:habResumo,escrita:habEscrita,anuncio:habAnuncio,financas:habFinancas,compras:habCompras,habitos:habHabitos,estudo:habEstudo,codigo:habCodigo,reuniao:habReuniao,viagem:habViagem,conteudo:habConteudo,decisao:habDecisao,briefing:habBriefing,buscamemoria:habBuscaMemoria,automacao:habAutomacao,documentos:habDocumentos,planilhas:habPlanilhas,apresentacao:habApresentacao,calendario:habCalendario,tradutor:habTradutor,imagem:habImagem,email:habEmail,arquivos:habArquivos,seguranca:habSeguranca,notas:habNotas,caixa:habCaixa,estoque:habEstoque,precificacao:habPrecificacao,cardapio:habCardapio,qrcode:habQr,linksuteis:habLinks,clima:habClima,localizacao:habLocalizacao,aparelho:habAparelho,ferramentastexto:habFerramentasTexto,datas:habDatas,juros:habJuros,saudecalc:habSaudeCalc,combustivel:habCombustivel,receita:habReceita,nomes:habNomes,checklist:habChecklist,desenho:habDesenho,musica:habMusica,piadas:habPiadas,conversormoeda:habMoeda,backuptexto:habBackupTexto,compartilhar:habCompartilhar};
+var EXECUTORES={calculadora:habCalculadora,lembretes:habLembretes,tarefas:habTarefas,conversor:habConversor,foco:habFoco,calma:habCalma,ingles:habIngles,senha:habSenha,sorteio:habSorteio,tabuada:habTabuada,historias:habHistorias,negocio:habNegocio,motivacao:habMotivacao,relogio:habRelogio,planejador:habPlanejador,metas:habMetas,projetos:habProjetos,pesquisa:habPesquisa,resumo:habResumo,escrita:habEscrita,anuncio:habAnuncio,financas:habFinancas,compras:habCompras,habitos:habHabitos,estudo:habEstudo,codigo:habCodigo,reuniao:habReuniao,viagem:habViagem,conteudo:habConteudo,decisao:habDecisao,briefing:habBriefing,buscamemoria:habBuscaMemoria,automacao:habAutomacao,documentos:habDocumentos,planilhas:habPlanilhas,apresentacao:habApresentacao,calendario:habCalendario,tradutor:habTradutor,imagem:habImagem,email:habEmail,arquivos:habArquivos,seguranca:habSeguranca,notas:habNotas,caixa:habCaixa,estoque:habEstoque,precificacao:habPrecificacao,cardapio:habCardapio,qrcode:habQr,linksuteis:habLinks,clima:habClima,localizacao:habLocalizacao,aparelho:habAparelho,ferramentastexto:habFerramentasTexto,datas:habDatas,juros:habJuros,saudecalc:habSaudeCalc,combustivel:habCombustivel,receita:habReceita,nomes:habNomes,checklist:habChecklist,desenho:habDesenho,musica:habMusica,piadas:habPiadas,conversormoeda:habMoeda,backuptexto:habBackupTexto,compartilhar:habCompartilhar,abrirsites:habAbrirSites};
 /* Ela percebe o que ele quer, procura a habilidade, instala se faltar e já usa. */
 function detectarHabilidade(bruto,t){
+  if(querAbrirSite(bruto,t)) return "abrirsites";
   if(/registra venda|vendeu |caixa de hoje|total do caixa/.test(t)) return "caixa";
   if(/^estoque |meu estoque|estoque baixo/.test(t)) return "estoque";
   if(/precifica|preco certo.*custo/.test(t)) return "precificacao";
@@ -1872,6 +2113,20 @@ var btnPacote=document.getElementById("btnInstalarPacoteMuse"); if(btnPacote) bt
 var btnEspelho=document.getElementById("btnEspelho"); if(btnEspelho) btnEspelho.addEventListener("click",function(){ trocarAba("conversa"); elaFala(ativarEspelhoMuse().texto,true); sincronizarEspelhoMuse(true); });
 var btnEspelhoMuse=document.getElementById("btnEspelhoMuse"); if(btnEspelhoMuse) btnEspelhoMuse.addEventListener("click",function(){ trocarAba("conversa"); elaFala(ativarEspelhoMuse().texto,true); sincronizarEspelhoMuse(true); });
 var btnParidade=document.getElementById("btnParidadeMuse"); if(btnParidade) btnParidade.addEventListener("click",function(){ trocarAba("conversa"); elaFala(textoParidadeMuse(),true); });
+function ligarBotaoSite(id,comando){ var b=document.getElementById(id); if(b) b.addEventListener("click",function(){ trocarAba("conversa"); elaFala(usarHabilidade("abrirsites",comando,norm(comando)),true); }); }
+ligarBotaoSite("btnAbrirGoogle","abre o Google");
+ligarBotaoSite("btnAbrirFacebook","entra no Facebook");
+ligarBotaoSite("btnGoogleHabilidades","abre o Google");
+ligarBotaoSite("btnFacebookHabilidades","entra no Facebook");
+ligarBotaoSite("btnYoutubeHabilidades","abre o YouTube");
+ligarBotaoSite("btnWhatsappHabilidades","abre o WhatsApp");
+var btnQualquerSite=document.getElementById("btnAbrirQualquerSite");
+if(btnQualquerSite) btnQualquerSite.addEventListener("click",function(){ trocarAba("conversa"); var campoSite=document.getElementById("texto"); if(campoSite){ campoSite.placeholder="Qual site? Ex.: YouTube, Shopee, exemplo.com.br"; if(campoSite.focus)campoSite.focus(); } elaFala("🌐 Qual site você quer, "+(S.perfil.nome||"Brendo")+"? Escreve ou fala o nome ou endereço: YouTube, Instagram, Shopee, WhatsApp, exemplo.com.br… que eu abro pra você.",true); });
+var btnSitePedido=document.getElementById("btnAbrirSitePedido");
+function abrirSiteDigitado(){ var campo=document.getElementById("sitePedido"); var valor=campo?String(campo.value||"").trim():""; if(!valor){ elaFala("🌐 Escreve o nome ou endereço do site que eu abro pra você.",true); return; } var comando=/^(abre|abrir|entra|entrar|acessa|acessar|pesquisa|procura|busca)\b/i.test(valor)? valor : "abre "+valor; trocarAba("conversa"); elaFala(usarHabilidade("abrirsites",comando,norm(comando)),true); }
+if(btnSitePedido) btnSitePedido.addEventListener("click",abrirSiteDigitado);
+var campoSitePedido=document.getElementById("sitePedido");
+if(campoSitePedido) campoSitePedido.addEventListener("keydown",function(e){ if(e.key==="Enter") abrirSiteDigitado(); });
 var optEspelho=document.getElementById("optEspelhoMuse"); if(optEspelho){ optEspelho.checked=!!S.espelhoMuse.ativo; optEspelho.addEventListener("change",function(){ S.espelhoMuse.ativo=optEspelho.checked; salvar(); if(optEspelho.checked)sincronizarEspelhoMuse(true); }); }
 setTimeout(function(){ sincronizarEspelhoMuse(false); },2500);
 setInterval(function(){ if(!document.hidden) sincronizarEspelhoMuse(false); },1800000);
