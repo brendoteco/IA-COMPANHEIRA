@@ -1,7 +1,7 @@
 // Luna — servidor próprio (Cloudflare Worker, plano grátis)
 // Chaves ficam SÓ nos Secrets do Worker. Nunca coloque chave neste arquivo,
 // no GitHub, no chat ou na Luna. Veja README.md nesta pasta.
-const VERSAO_SERVIDOR = "2026-12-23-luna-servidor-1";
+const VERSAO_SERVIDOR = "2026-12-23-luna-servidor-2";
 const executadasMemoria = new Map(); // idempotência quando não há KV
 const limiteMemoria = new Map();
 
@@ -511,6 +511,11 @@ export default {
       if (!autorizado(req, env)) return json(req, env, { ok: false, erro: "segredo de pareamento inválido" }, 401);
 
       if (url.pathname === "/status" && req.method === "GET") return json(req, env, status(env));
+      if (url.pathname === "/memorias" && req.method === "GET") {
+        const v = env.LUNA_KV ? await env.LUNA_KV.get("memorias-claude") : null;
+        if (!v) return json(req, env, { ok: false, erro: "nenhum pacote de memórias guardado no servidor ainda" }, 404);
+        return json(req, env, { ok: true, pacote: JSON.parse(v) });
+      }
       if (url.pathname === "/chat" && req.method === "POST") return json(req, env, await chat(env, await corpoJson(req)));
       if (url.pathname === "/acao" && req.method === "POST") return json(req, env, await acaoAprovada(env, await corpoJson(req)));
       if (url.pathname === "/tarefa" && req.method === "POST") return json(req, env, await criarTarefa(env, await corpoJson(req)));
