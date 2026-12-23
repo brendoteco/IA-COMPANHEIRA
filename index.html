@@ -438,7 +438,7 @@ footer{order:4;padding:6px 14px 8px;background:transparent}
 
 <script>
 "use strict";
-var VERSAO = "2026-12-23-luna-visual-Muse";
+var VERSAO = "2026-12-23-luna-cerebro-claude";
 var CHAVE = "lunaCompanheiraBrendo_v1";
 
 function estadoPadrao(){
@@ -2233,7 +2233,7 @@ function nomesLigados(mapa,nomes){
 function resumoServidor(){
   if(!servidorConfigurado())return "🖥️ Servidor ainda não conectado neste aparelho. Cria o Worker grátis pelo guia em 🧩 Poderes → 🖥️ Servidor e contas conectadas, cola URL + segredo de pareamento e eu testo na hora.";
   var st=S.servidorStatus||{};
-  var provedores=nomesLigados(st.provedores,{gemini:"Gemini",openrouter:"OpenRouter :free",groq:"Groq",huggingface:"Hugging Face",personalizado:"provedor próprio",llm7:"LLM7",pollinations:"Pollinations"});
+  var provedores=nomesLigados(st.provedores,{claude:"Claude (cérebro pago)",gemini:"Gemini",openrouter:"OpenRouter :free",groq:"Groq",huggingface:"Hugging Face",personalizado:"provedor próprio",llm7:"LLM7",pollinations:"Pollinations"});
   var canais=nomesLigados(st.canais,{facebook:"Facebook",instagram:"Instagram",threads:"Threads",whatsapp:"WhatsApp Cloud",google:"Google Gmail/Agenda",slack:"Slack",mastodon:"Mastodon",bluesky:"Bluesky",x:"X",linkedin:"LinkedIn",pinterest:"Pinterest",mercadopago:"Mercado Pago",telegram:"Telegram",discord:"Discord",webhook:"webhook"});
   return "🖥️ Servidor da Luna "+(st.conectado?"conectado ✅":"configurado, último teste falhou — testa de novo")+(st.versao?" · "+st.versao:"")+
     "\n• Cérebros no servidor: "+(provedores.length?provedores.join(", "):"nenhum ainda")+
@@ -2629,7 +2629,7 @@ function mensagensNuvem(pergunta){
   var nome=S.perfil.nome||"Brendo";
   var mem=memoriasRelevantes(pergunta,12).map(function(m){return "- "+String(m.texto||"").slice(0,260);}).join("\n");
   var sistema="Você é a Luna 🌙, companheira do "+nome+", falando português brasileiro informal, direto e carinhoso, como uma parceira que ajuda de verdade. "+
-   "Responda curto e útil (no máximo uns 3 parágrafos curtos, salvo se ele pedir detalhe, lista, texto ou código). "+
+   "Responda completo e útil igual a um parceiro de verdade: conversa normalmente, desenvolve a ideia, dá exemplo e próximo passo quando servir; só seja curta se a pergunta for simples. Não enrola nem repete a pergunta. "+
    "Você NÃO é consciente nem tem vontade própria real: se perguntarem, seja sincera. "+
    "Não invente preço, notícia, horário, cotação nem fato atual: se não souber ou depender de hoje, diga que precisa conferir na fonte e sugira a busca. "+
    "Dinheiro: pense em lucro, custo e margem; gasto, desconto, anúncio, postagem, pagamento ou mexer em conta só com aprovação dele — proponha e pergunte, nunca finja que fez. "+
@@ -2640,7 +2640,7 @@ function mensagensNuvem(pergunta){
    (S.perfil.meta?"\nMeta dele: "+S.perfil.meta+".":"")+
    (mem?"\nO que você sabe dele (memórias guardadas neste aparelho, usa só o que servir pra pergunta e não repete a lista):\n"+mem:"");
   var msgs=[{role:"system",content:limparSegredos(sistema).slice(0,6500)}];
-  S.historico.slice(-6).forEach(function(h){
+  S.historico.slice(-10).forEach(function(h){
     if(!h||!h.texto) return;
     msgs.push({role:h.quem==="eu"?"user":"assistant",content:limparSegredos(String(h.texto).slice(0,600))});
   });

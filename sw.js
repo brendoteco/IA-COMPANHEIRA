@@ -1,4 +1,4 @@
-const CACHE="luna-2026-12-23-visual-Muse";
+const CACHE="luna-2026-12-23-cerebro-claude";
 const CORE=["./","index.html","icon-192.png","icon-512.png","manifest.json","evolucao-muse.json","respostas-da-luna.json"];
 self.addEventListener("install",e=>{
   e.waitUntil(caches.open(CACHE).then(c=>Promise.all(CORE.map(url=>c.add(url).catch(()=>null)))).then(()=>self.skipWaiting()));
