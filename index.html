@@ -188,6 +188,22 @@ select.campo-repo{appearance:auto}
   <button class="btn-largo perigo" id="btnCerebroChavesApagar">🗑️ Apagar chaves de cérebro deste aparelho</button></div></details>
   <details class="grupo"><summary>🎨🎬 Imagem e vídeo de IA</summary><div class="grupo-corpo"><p>Descreva o que quer. <b>Imagem:</b> gero de verdade pelo Pollinations grátis, sem conta/chave (limite de 1 por vez/intervalo da rede; pode vir com marca do serviço). <b>Vídeo:</b> gero pelo Puter na sua conta — primeiro peço sua aprovação porque pode usar créditos da conta; login só na tela oficial, nunca me passe senha.</p><label class="rotulo-campo" for="midiaPedido">Ex.: pizza grande saindo do forno a lenha, foto realista</label><input class="campo-repo" id="midiaPedido" placeholder="Ex.: pizza grande saindo do forno a lenha, foto realista"><button class="btn-largo destaque" id="btnGerarImagem">🎨 Gerar imagem agora</button><button class="btn-largo" id="btnGerarVideo">🎬 Gerar vídeo (pede aprovação)</button><p id="midiaStatus"></p></div></details>
   <details class="grupo"><summary>🤖 Modo agente nas contas</summary><div class="grupo-corpo"><p>Você pede, eu monto o <b>plano numerado</b>, você fala <b>“aprovo”</b> uma vez e eu <b>executo os passos sozinha</b>: copio o rascunho, abro o destino já preenchido onde o site permite (WhatsApp, e-mail, X, Telegram, calendário) e, quando o canal oficial estiver conectado no cartão <b>✅ Botão final oficial</b>, eu mesma executo enviar/postar pela API oficial depois do seu “aprovo”. Sem conector oficial, deixo o destino preenchido e o último toque é seu. Eu nunca finjo que enviei. <b>Nunca me passe senha/código.</b></p><label class="permissao"><input type="checkbox" id="permAgenteAbrir" checked> 🤖 Pode abrir o site/app do destino</label><label class="permissao"><input type="checkbox" id="permAgenteCopiar" checked> 📋 Pode copiar o rascunho pra você colar</label><label class="permissao"><input type="checkbox" id="permAgenteCompartilhar"> 📤 Pode abrir o compartilhar do celular</label><button class="btn-largo destaque" id="btnModoAgente">🤖 Ver meu modo agente</button><button class="btn-largo" id="btnPararAgente">⏹️ Parar agente agora</button><button class="btn-largo" id="btnRevogarAgente">🚫 Revogar permissões do agente</button><p id="agenteStatus"></p></div></details>
+  <details class="grupo"><summary>🖥️ Servidor da Luna e contas conectadas</summary><div class="grupo-corpo">
+  <p>Este é o pedaço que faltava pra eu ficar mais perto do Muse: um <b>servidor seu</b> (Cloudflare grátis) guarda as chaves fora do celular, pensa pelas suas contas de IA, executa o botão final pelas APIs oficiais e roda tarefa agendada <b>mesmo com o celular fechado</b>. Ele <b>não cria cota infinita</b> — cada provedor mantém a cota/regra dele — e conta nenhuma conecta sozinha: você cria o servidor uma vez e adiciona cada chave lá nos <b>Secrets</b> dele. <b>Nunca cole senha de conta aqui nem no servidor.</b></p>
+  <ol class="passos-repo">
+    <li>Entre em <a href="https://dash.cloudflare.com" target="_blank" rel="noopener noreferrer">dash.cloudflare.com</a> (grátis) → <b>Workers &amp; Pages → Create Worker</b> (nome: <b>luna-servidor</b>) → Deploy.</li>
+    <li><b>Edit code</b>: cole o arquivo <a href="https://github.com/brendoteco/IA-COMPANHEIRA/blob/main/servidor/worker.js" target="_blank" rel="noopener noreferrer">servidor/worker.js</a> do meu repositório e Deploy de novo. Guia completo: <a href="https://github.com/brendoteco/IA-COMPANHEIRA/blob/main/servidor/README.md" target="_blank" rel="noopener noreferrer">servidor/README.md</a>.</li>
+    <li>No Worker: <b>Settings → Variables and Secrets → Add Secret</b> <b>LUNA_PAIRING_SECRET</b> com um segredo forte inventado por você (32+ caracteres).</li>
+    <li>Recomendado: crie um <b>KV namespace</b> e ligue no Worker com o nome <b>LUNA_KV</b>; em <b>Triggers → Cron</b> adicione <b>*/5 * * * *</b> (tarefa com celular fechado).</li>
+    <li>Adicione nos Secrets só as contas que usa (Gemini, Facebook, WhatsApp, Google, Telegram… a lista exata tá no guia). Depois cole aqui a URL do Worker e o mesmo segredo:</li>
+  </ol>
+  <label class="rotulo-campo" for="servidorUrl">URL do seu servidor (https://luna-servidor.…workers.dev)</label><input class="campo-repo" id="servidorUrl" placeholder="https://luna-servidor.seu-usuario.workers.dev" autocomplete="off" autocapitalize="none" spellcheck="false">
+  <label class="rotulo-campo" for="servidorSegredo">Segredo de pareamento (o mesmo LUNA_PAIRING_SECRET)</label><input class="campo-repo" id="servidorSegredo" type="password" placeholder="Segredo de pareamento do servidor" autocomplete="off">
+  <button class="btn-largo destaque" id="btnServidorConectar">🖥️ Conectar e testar servidor</button>
+  <button class="btn-largo" id="btnServidorContas">🔎 Ver contas conectadas (celular + servidor)</button>
+  <button class="btn-largo" id="btnServidorGuia">🧭 Guia: quais chaves vão no servidor</button>
+  <button class="btn-largo perigo" id="btnServidorDesconectar">🗑️ Desconectar servidor deste aparelho</button>
+  <p id="servidorStatus"></p></div></details>
   <details class="grupo"><summary>✅ Botão final oficial — eu executo depois do seu “aprovo”</summary><div class="grupo-corpo">
   <p>Conecte só os canais que você usa. Depois eu mostro <b>destino + texto/valor exatos</b>; você toca em <b>Executar agora</b> ou fala <b>“aprovo”</b>, e eu faço a chamada oficial de enviar/postar/criar cobrança. <b>Nunca cole senha da conta aqui.</b> Cole só token/chave oficial do canal; fica só neste aparelho, fora do backup/sincronização, some da tela ao salvar e pode ser apagado/revogado. Facebook/Instagram/Threads/WhatsApp usam app/permissões da Meta; X pode cobrar créditos por post; WhatsApp Cloud pode cobrar e texto livre exige janela de 24h do cliente. Banco/Pix: eu gero cobrança/link oficial, mas quem confirma pagamento é a pessoa no banco.</p>
   <h4>Meta oficial</h4>
@@ -343,7 +359,7 @@ select.campo-repo{appearance:auto}
   <input type="file" id="arquivoMemoriasMuse" accept="application/json" style="display:none">
   <button class="btn-largo" id="btnLimparConversa">🧹 Limpar conversa (mantém memórias)</button>
   <button class="btn-largo perigo" id="btnApagar">🗑️ Apagar memórias e habilidades</button>
-  <details class="grupo" style="margin-top:14px"><summary>Transparência e limites reais</summary><div class="grupo-corpo"><p class="honesto">Transparência: a Luna não é consciente de verdade e não tem vontade própria real — ela <b>simula</b> iniciativa (puxa assunto, fica curiosa, escreve diário) e <b>aprende de verdade</b> o que você ensina, guardando neste aparelho. Com o <b>acesso máximo</b> ligado, conversa aberta tenta IA do Chrome, cérebro local WebLLM se baixado/acordado, chaves gratuitas próprias se o Brendo conectar, LLM7/Pollinations sem conta, Puter só depois que você conectar/autorizar e Wikipédia, junto de um resumo das memórias — nunca senha da conta, código ou chave dentro da conversa, que são limpos antes do envio; chaves de API ficam separadas só neste aparelho, fora de backup/sincronização, e só vão no cabeçalho do provedor delas; dá para desligar aqui em Ajustes e aí nada sai do aparelho. Comandos e habilidades rodam locais. Pesquisa atual continua precisando abrir/conferir fontes. Habilidades novas que ainda não existem ficam guardadas como pedido de evolução. Na aba 🧬 Repo ela pode criar branch e Pull Request no próprio repositório, mas só entra na versão principal com aprovação do Brendo; a chave fica só neste aparelho e fora do backup. O acordo Muse + Luna é evoluir com testes e aprovação do Brendo, nunca se reprogramar escondida. O espelho do Muse confere o manifesto publicado e instala habilidades testadas; imagem de IA usa Pollinations grátis sem chave (limite da rede); vídeo usa Puter na conta do Brendo, só depois de aprovação dele porque pode usar créditos; no modo agente ela monta plano numerado, executa os passos depois do “aprovo” (copiar rascunho, abrir destino preenchido onde o site permite, compartilhar só se autorizado), com permissões revogáveis, fila, parar e histórico; login é sempre no site oficial e ela nunca pede senha da conta; com conector oficial conectado e aprovação exata do Brendo, ela executa enviar/postar/criar cobrança pela API oficial, sem repetir automaticamente se a resposta ficar incerta; sem conector, deixa preenchido para o toque final dele; pagamento em banco continua confirmado pela pessoa no banco; cada serviço grátis de nuvem tem sua própria cota; a Luna soma rotas, fila, cache e espera de vaga, e o cérebro local baixado não gasta cota de nuvem, mas depende do aparelho. Dados ao vivo vêm de fontes gratuitas (Open-Meteo, Frankfurter, ViaCEP, BrasilAPI, Wikipédia, MyMemory, OSRM) e são mostrados com a fonte. Sincronização entre celulares manda só pacote criptografado AES-GCM com senha que nunca sai do aparelho. Conectores e botão final oficial (Meta, Google, Slack, Mastodon, Bluesky, X, LinkedIn, Pinterest, Mercado Pago, Telegram/Discord/webhook) guardam token só neste aparelho, fora do backup/sincronização, e só executam depois do “aprovo”; Google usa OAuth oficial e token só na memória. Câmera, microfone, lanterna, NFC, Bluetooth e contatos só com permissão do aparelho. Ferramentas de terceiros (Puter, WebLLM, OCR/PDF e login Google) só carregam depois de uma ação explícita sua; mesmo assim, script de terceiro na mesma página é um risco residual, por isso a Luna limita a página com CSP, não guarda segredo em backup/sincronização e nunca pede senha da conta.</p></div></details>
+  <details class="grupo" style="margin-top:14px"><summary>Transparência e limites reais</summary><div class="grupo-corpo"><p class="honesto">Transparência: a Luna não é consciente de verdade e não tem vontade própria real — ela <b>simula</b> iniciativa (puxa assunto, fica curiosa, escreve diário) e <b>aprende de verdade</b> o que você ensina, guardando neste aparelho. Com o <b>acesso máximo</b> ligado, conversa aberta tenta IA do Chrome, cérebro local WebLLM se baixado/acordado, chaves gratuitas próprias se o Brendo conectar, LLM7/Pollinations sem conta, Puter só depois que você conectar/autorizar e Wikipédia, junto de um resumo das memórias — nunca senha da conta, código ou chave dentro da conversa, que são limpos antes do envio; chaves de API ficam separadas só neste aparelho, fora de backup/sincronização, e só vão no cabeçalho do provedor delas; dá para desligar aqui em Ajustes e aí nada sai do aparelho. Comandos e habilidades rodam locais. Pesquisa atual continua precisando abrir/conferir fontes. Habilidades novas que ainda não existem ficam guardadas como pedido de evolução. Na aba 🧬 Repo ela pode criar branch e Pull Request no próprio repositório, mas só entra na versão principal com aprovação do Brendo; a chave fica só neste aparelho e fora do backup. O acordo Muse + Luna é evoluir com testes e aprovação do Brendo, nunca se reprogramar escondida. O espelho do Muse confere o manifesto publicado e instala habilidades testadas; imagem de IA usa Pollinations grátis sem chave (limite da rede); vídeo usa Puter na conta do Brendo, só depois de aprovação dele porque pode usar créditos; no modo agente ela monta plano numerado, executa os passos depois do “aprovo” (copiar rascunho, abrir destino preenchido onde o site permite, compartilhar só se autorizado), com permissões revogáveis, fila, parar e histórico; login é sempre no site oficial e ela nunca pede senha da conta; com conector oficial conectado e aprovação exata do Brendo, ela executa enviar/postar/criar cobrança pela API oficial, sem repetir automaticamente se a resposta ficar incerta; sem conector, deixa preenchido para o toque final dele; pagamento em banco continua confirmado pela pessoa no banco; cada serviço grátis de nuvem tem sua própria cota; a Luna soma rotas, fila, cache e espera de vaga, e o cérebro local baixado não gasta cota de nuvem, mas depende do aparelho. Dados ao vivo vêm de fontes gratuitas (Open-Meteo, Frankfurter, ViaCEP, BrasilAPI, Wikipédia, MyMemory, OSRM) e são mostrados com a fonte. Sincronização entre celulares manda só pacote criptografado AES-GCM com senha que nunca sai do aparelho. Conectores e botão final oficial (Meta, Google, Slack, Mastodon, Bluesky, X, LinkedIn, Pinterest, Mercado Pago, Telegram/Discord/webhook) guardam token neste aparelho ou nos Secrets do servidor próprio do Brendo, fora do backup/sincronização, e só executam depois do “aprovo”; Google no celular usa OAuth oficial e token só na memória, no servidor usa refresh token guardado como Secret. O servidor (Cloudflare grátis) só aceita pedido com o segredo de pareamento, ação aprovada válida por 10 minutos e idempotência para não duplicar; tarefa agendada com KV+Cron roda com o celular fechado e resultado incerto não repete. Câmera, microfone, lanterna, NFC, Bluetooth e contatos só com permissão do aparelho. Ferramentas de terceiros (Puter, WebLLM, OCR/PDF e login Google) só carregam depois de uma ação explícita sua; mesmo assim, script de terceiro na mesma página é um risco residual, por isso a Luna limita a página com CSP, não guarda segredo em backup/sincronização e nunca pede senha da conta.</p></div></details>
 </section>
 
 <button id="btnNovasMensagens" type="button">↓ Novas mensagens</button>
@@ -361,6 +377,7 @@ select.campo-repo{appearance:auto}
   <button id="btnLerArquivo">📂 Ler arquivo/foto</button>
   <button id="btnEnviarVerdade">🔌 Enviar de verdade</button>
   <button id="btnBotaoFinal">✅ Botão final oficial</button>
+  <button id="btnServidorContasRapido">🖥️ Servidor e contas</button>
   <button id="btnCerebro">🧠 Cérebro nuvem</button>
   <button id="btnAbrirGoogle">🔎 Abrir Google</button>
   <button id="btnAbrirFacebook">📘 Abrir Facebook</button>
@@ -386,7 +403,7 @@ select.campo-repo{appearance:auto}
 
 <script>
 "use strict";
-var VERSAO = "2026-12-23-luna-memorias-claude";
+var VERSAO = "2026-12-23-luna-servidor-contas";
 var CHAVE = "lunaCompanheiraBrendo_v1";
 
 function estadoPadrao(){
@@ -398,7 +415,7 @@ function estadoPadrao(){
     carinho:30, curiosidade:70, energia:60,
     mensagens:0, visitas:0, ultimaVisita:0, criadoEm:Date.now(),
     iniciativa:true, fala:false, conversaVoz:false,
-    habilidades:{}, pedidosEvolucao:[], lembretes:[], tarefas:[], xp:0, quiz:null, propostasRepo:[], metas:[], projetos:[], habitos:[], flashcards:[], notas:[], pacoteMuse:false, acordoEvolucao:null, caixa:[], estoque:[], sitesSalvos:[], sitesRecentes:[], espelhoMuse:{ativo:true,ultimaSync:0,versaoManifest:"",habilidadesManifest:[]}, cerebroNuvem:{ativo:true,puterOk:false,puterAutorizado:false,ultimaOk:0,provedor:"",respostas:0,provedores:{},cacheMapa:{},localInstalado:false,localModelo:""}, pendenteAprovacao:null, filaAprovacoes:[], focoAte:0, atualizadoEm:Date.now(), midiasGeradas:0, agente:{ativo:true,permissoes:{abrir:true,copiar:true,compartilhar:false},fila:[],historico:[],executando:false,parar:false}, sync:{codigo:"",ultimaSync:0,ultimoRecebido:0}, conectoresStatus:{telegram:false,discord:false,webhook:false,facebook:false,instagram:false,threads:false,whatsapp:false,slack:false,mastodon:false,bluesky:false,x:false,linkedin:false,pinterest:false,google:false,mercadopago:false}
+    habilidades:{}, pedidosEvolucao:[], lembretes:[], tarefas:[], xp:0, quiz:null, propostasRepo:[], metas:[], projetos:[], habitos:[], flashcards:[], notas:[], pacoteMuse:false, acordoEvolucao:null, caixa:[], estoque:[], sitesSalvos:[], sitesRecentes:[], espelhoMuse:{ativo:true,ultimaSync:0,versaoManifest:"",habilidadesManifest:[]}, cerebroNuvem:{ativo:true,puterOk:false,puterAutorizado:false,ultimaOk:0,provedor:"",respostas:0,provedores:{},cacheMapa:{},localInstalado:false,localModelo:""}, pendenteAprovacao:null, filaAprovacoes:[], focoAte:0, atualizadoEm:Date.now(), midiasGeradas:0, agente:{ativo:true,permissoes:{abrir:true,copiar:true,compartilhar:false},fila:[],historico:[],executando:false,parar:false}, sync:{codigo:"",ultimaSync:0,ultimoRecebido:0}, conectoresStatus:{telegram:false,discord:false,webhook:false,facebook:false,instagram:false,threads:false,whatsapp:false,slack:false,mastodon:false,bluesky:false,x:false,linkedin:false,pinterest:false,google:false,mercadopago:false}, servidorStatus:{conectado:false,ultimoTeste:0,versao:"",provedores:{},canais:{},kv:false,cron:false}
   };
 }
 function ehObjetoLuna(v){ return !!v&&typeof v==="object"&&!Array.isArray(v); }
@@ -479,11 +496,20 @@ function normalizarEstado(entrada){
   out.sync=Object.assign({},base.sync,ehObjetoLuna(bruto.sync)?bruto.sync:{});
   out.conectoresStatus=Object.assign({},base.conectoresStatus,ehObjetoLuna(bruto.conectoresStatus)?bruto.conectoresStatus:{});
   Object.keys(out.conectoresStatus).forEach(function(k){ out.conectoresStatus[k]=!!out.conectoresStatus[k]; });
+  out.servidorStatus=Object.assign({},base.servidorStatus,ehObjetoLuna(bruto.servidorStatus)?bruto.servidorStatus:{});
+  out.servidorStatus.conectado=!!out.servidorStatus.conectado; out.servidorStatus.kv=!!out.servidorStatus.kv; out.servidorStatus.cron=!!out.servidorStatus.cron;
+  out.servidorStatus.ultimoTeste=numeroLuna(out.servidorStatus.ultimoTeste,0);
+  out.servidorStatus.versao=String(out.servidorStatus.versao||"").slice(0,80);
+  ["provedores","canais"].forEach(function(campo){
+    var brutoMapa=ehObjetoLuna(out.servidorStatus[campo])?out.servidorStatus[campo]:{}, mapa={};
+    Object.keys(brutoMapa).slice(0,30).forEach(function(k){ mapa[String(k).slice(0,40)]=!!brutoMapa[k]; });
+    out.servidorStatus[campo]=mapa;
+  });
   out.pendenteAprovacao=sanitizarAprovacaoLuna(out.pendenteAprovacao);
   out.filaAprovacoes=listaLuna(out.filaAprovacoes).map(sanitizarAprovacaoLuna).filter(Boolean).slice(0,5);
   ["carinho","curiosidade","energia"].forEach(function(k){out[k]=Math.max(0,Math.min(100,numeroLuna(out[k],base[k])));});
   ["mensagens","visitas","ultimaVisita","criadoEm","xp","midiasGeradas","focoAte","atualizadoEm"].forEach(function(k){out[k]=numeroLuna(out[k],base[k]||0);});
-  delete out.githubToken; delete out.tokenGithub; delete out.repoToken; delete out.conectores; delete out.cerebros; delete out.chavesCerebro; delete out.syncSenha;
+  delete out.githubToken; delete out.tokenGithub; delete out.repoToken; delete out.conectores; delete out.cerebros; delete out.chavesCerebro; delete out.syncSenha; delete out.servidor; delete out.servidorSegredo; delete out.servidorUrl;
   return out;
 }
 var S;
@@ -866,7 +892,8 @@ var CATALOGO=[
  {id:"conectoresoficiais",icone:"🔌",nome:"Enviar de verdade (conectores)",desc:"Envia de verdade por Telegram, Discord ou webhook (Make/n8n/Zapier) depois do seu “aprovo”; tokens só neste aparelho.",exemplo:"“manda no telegram: hoje tem pizza grande”",chaves:"conector conectores telegram discord webhook enviar de verdade make n8n zapier bot automacao externa"},
  {id:"aparelhoavancado",icone:"📱",nome:"Aparelho avançado",desc:"Lanterna, tela acesa, tela cheia, vibrar, área de transferência, contatos, NFC, Bluetooth e armazenamento — o que o aparelho permitir.",exemplo:"“liga a lanterna”, “o que meu aparelho deixa você fazer?”",chaves:"lanterna tela acesa tela cheia vibrar nfc bluetooth contatos clipboard armazenamento aparelho avancado"},
  {id:"botaofinaloficial",icone:"✅",nome:"Botão final oficial",desc:"Depois do seu aprovo, executa enviar/postar/criar cobrança pelas APIs oficiais conectadas: Facebook Página, Instagram, Threads, WhatsApp Cloud, Gmail/Agenda Google, Slack, Mastodon, Bluesky, X, LinkedIn, Pinterest, Mercado Pago e Pix copia e cola. Token só neste aparelho.",exemplo:"“posta no Facebook: hoje tem pizza grande”",chaves:"botao final oficial executar aprovo facebook instagram threads whatsapp gmail google agenda slack mastodon bluesky x linkedin pinterest mercado pago pix postar enviar pagar cobranca"},
- {id:"notificacoes",icone:"🔔",nome:"Notificações e aplicativo",desc:"Notificação de verdade, selo no ícone, instalar como aplicativo, receber compartilhamentos e atalhos na tela inicial.",exemplo:"“liga notificações”, “testa notificação”",chaves:"notificacao notificacoes aviso aplicativo instalar pwa selo badge compartilhar atalho"}
+ {id:"notificacoes",icone:"🔔",nome:"Notificações e aplicativo",desc:"Notificação de verdade, selo no ícone, instalar como aplicativo, receber compartilhamentos e atalhos na tela inicial.",exemplo:"“liga notificações”, “testa notificação”",chaves:"notificacao notificacoes aviso aplicativo instalar pwa selo badge compartilhar atalho"},
+ {id:"servidorcontas",icone:"🖥️",nome:"Servidor próprio e contas conectadas",desc:"Servidor seu na Cloudflare grátis: chaves fora do celular, cérebro pelas suas contas, botão final pelas APIs oficiais e tarefas com o celular fechado. Conecta uma vez com URL + segredo de pareamento; cota de cada provedor continua existindo.",exemplo:"“status do servidor”, “quais contas estão conectadas?”, “conecta meu servidor”",chaves:"servidor contas conectadas cloudflare worker pareamento segredo servidor proprio backend nuvem minha conta conectar contas"}
 ];
 function habilidadePorId(id){ for(var i=0;i<CATALOGO.length;i++) if(CATALOGO[i].id===id) return CATALOGO[i]; return null; }
 function temHabilidade(id){ return !!(S.habilidades && S.habilidades[id]); }
@@ -1255,7 +1282,8 @@ function textoAcordoEvolucao(){
   "• Nível 7 — modo agente com plano, fila, permissões e histórico. ✅ ligado\n"+
   "• Nível 8 — dados ao vivo, arquivos/foto/PDF, câmera/QR, sync criptografado e conectores que enviam. ✅ ligado\n"+
   "• Nível 9 — botão final oficial: com canal conectado e aprovação exata, eu executo enviar/postar/criar cobrança pela API oficial; sem canal, deixo preenchido. ✅ ligado\n"+
-  "• Nível 12 — design profissional tipo Muse + funcionamento auditado: conversa primeiro, Poderes com busca no topo, aprovações com prazo/fila, segredos fora de histórico/backup/sync, Puter só autorizado, cérebro com prazo total e diagnóstico sem gastar cota. ✅ ligado\n\n"+
+  "• Nível 12 — design profissional tipo Muse + funcionamento auditado: conversa primeiro, Poderes com busca no topo, aprovações com prazo/fila, segredos fora de histórico/backup/sync, Puter só autorizado, cérebro com prazo total e diagnóstico sem gastar cota. ✅ ligado\n"+
+  "• Nível 14 — servidor próprio + contas conectadas: Worker do Brendo na Cloudflare grátis guarda chaves nos Secrets, pensa/executa pelas APIs oficiais depois do aprovo e roda tarefa com celular fechado (KV+Cron). Conta nenhuma conecta sozinha e cota de provedor não é fingida infinita. ✅ pronto para conectar\n\n"+
   "Pra continuar agora: fala “manda o acordo pro repositório” que eu proponho ele para sua aprovação, ou pede uma habilidade nova que eu guardo como próxima evolução 💜";
 }
 function aceitarAcordoEvolucao(){
@@ -1295,7 +1323,8 @@ function conteudoAcordoEvolucao(){
   "- [x] Nível 10: destravar — “entre no Facebook” abre local sem depender do cérebro; Pollinations espera a vaga de ~45s e refaz; reservas IA do Chrome, Puter só depois de conectar/autorizar e Wikipédia com fonte.\n"+
   "- [x] Nível 11: acesso máximo — todas as habilidades e soma de cérebros (local WebLLM opcional sem cota de nuvem, IA do Chrome, chaves gratuitas próprias só no aparelho fora de backup/sync, LLM7/Pollinations sem conta, Puter só depois de conectar/autorizar, Wikipédia), com fila, cache, cooldown por provedor e espera automática de vaga. Cota de provedor grátis não é fingida como infinita.\n"+
   "- [x] Nível 13: memórias do Muse recebidas por arquivo privado importado no celular, mescladas sem apagar o que o Brendo já ensinou, com prévia e sim dele; senha, código e documento nunca vêm no pacote nem vão para o repositório.\n"+
-  "- [x] Nível 12: design profissional tipo Muse + funcionamento auditado — conversa primeiro, Poderes organizado, aprovações com prazo/fila, segredos fora de histórico/backup/sync, Puter só autorizado, cérebro com prazo total e diagnóstico sem gastar cota.\n\n"+
+  "- [x] Nível 12: design profissional tipo Muse + funcionamento auditado — conversa primeiro, Poderes organizado, aprovações com prazo/fila, segredos fora de histórico/backup/sync, Puter só autorizado, cérebro com prazo total e diagnóstico sem gastar cota.\n"+
+  "- [x] Nível 14: servidor próprio + contas conectadas — Worker do Brendo (Cloudflare grátis) com chaves só nos Secrets, pareamento por segredo fora de backup/sync, ação externa só com aprovação exata e idempotência, tarefa agendada com KV+Cron mesmo com celular fechado. Nenhuma conta conecta sozinha; cota/permissão de cada provedor continua valendo.\n\n"+
   "Registrado pela Luna em "+new Date().toLocaleString("pt-BR")+".\n";
 }
 function criarPropostaAcordo(){
@@ -2044,7 +2073,8 @@ var CAPACIDADES_MUSE=[
  ["Memória em outro celular","✅ sincronização criptografada com código + senha sua; senha nunca sai do aparelho"],
  ["Enviar de verdade por Telegram/Discord/webhook (Make/n8n/Zapier)","✅ envio depois do seu “aprovo”, com token só neste aparelho"],
  ["Lanterna, tela acesa, notificações, NFC/Bluetooth/contatos","🟡 o que o aparelho e a permissão deixarem; eu testo e conto a verdade"],
- ["Botão final oficial: Facebook Página, Instagram, Threads, WhatsApp Cloud, Gmail/Agenda, Slack, Mastodon, Bluesky, X, LinkedIn, Pinterest","✅ com canal conectado e seu “aprovo” na ação exata, eu envio/posto pela API oficial; token só neste aparelho"],
+ ["Botão final oficial: Facebook Página, Instagram, Threads, WhatsApp Cloud, Gmail/Agenda, Slack, Mastodon, Bluesky, X, LinkedIn, Pinterest","✅ com canal conectado e seu “aprovo” na ação exata, eu envio/posto pela API oficial; token neste aparelho ou nos Secrets do seu servidor"],
+ ["Servidor próprio trabalhando com celular fechado","🖥️ Worker seu na Cloudflare grátis: chaves fora do celular, cérebro/contas pelo servidor e tarefa agendada com KV+Cron; conecta uma vez com URL + segredo, cota de cada provedor continua"],
  ["Cobrança Pix e link Mercado Pago","✅ gero Pix copia e cola e link oficial depois do aprovo; quem paga confirma no banco/checkout"],
  ["Apertar dentro de conta sem API/conector","🟡 navegador não deixa página clicar em outro site; deixo preenchido para seu toque, sem fingir"]
 ];
@@ -2092,6 +2122,191 @@ function comandoEspelhoMuse(bruto,t){
  }
  if(/o que voce ja faz|paridade|comparacao.*muse|lado a lado.*muse/.test(t)) return textoParidadeMuse();
  return null;
+}
+
+
+/* ---------- 🖥️ servidor próprio + contas conectadas ----------
+   URL + segredo de pareamento ficam separados (lunaServidor_v1), fora do
+   estado/backup/sync/repo. As chaves das contas ficam só nos Secrets do
+   servidor do Brendo. Ação externa continua exigindo aprovação exata. */
+var CHAVE_SERVIDOR="lunaServidor_v1";
+function servidorGuardado(){ try{ return JSON.parse(localStorage.getItem(CHAVE_SERVIDOR))||{}; }catch(e){ return {}; } }
+function servidorConfigurado(){ var c=servidorGuardado(); return !!(c.url&&c.segredo); }
+function normalizarUrlServidor(url){
+  var u=String(url||"").trim().replace(/\/+$/,"");
+  if(u&&!/^https:\/\//i.test(u))u="https://"+u;
+  try{ var parsed=new URL(u); return parsed.protocol==="https:"?parsed.origin+parsed.pathname.replace(/\/+$/,""):""; }catch(e){ return ""; }
+}
+function salvarServidor(url,segredo){
+  var limpa=normalizarUrlServidor(url);
+  if(!limpa)throw new Error("URL do servidor inválida — tem que ser https://…workers.dev");
+  if(String(segredo||"").length<16)throw new Error("segredo de pareamento curto demais — usa o mesmo LUNA_PAIRING_SECRET forte do servidor (16+ caracteres)");
+  localStorage.setItem(CHAVE_SERVIDOR,JSON.stringify({url:limpa,segredo:String(segredo)}));
+  return limpa;
+}
+function apagarServidor(){
+  try{ localStorage.removeItem(CHAVE_SERVIDOR); }catch(e){}
+  S.servidorStatus={conectado:false,ultimoTeste:0,versao:"",provedores:{},canais:{},kv:false,cron:false};
+  salvar(); statusServidorHtml(); statusBotaoFinalHtml();
+}
+function canalNoServidor(canal){
+  if(canal==="gmail"||canal==="agenda")canal="google";
+  return !!(servidorConfigurado()&&S.servidorStatus&&S.servidorStatus.canais&&S.servidorStatus.canais[canal]);
+}
+function fetchServidor(caminho,opcoes,ms){
+  var c=servidorGuardado();
+  if(!c.url||!c.segredo)return Promise.reject(new Error("servidor ainda não conectado neste aparelho"));
+  opcoes=opcoes||{};
+  var headers=Object.assign({"Authorization":"Bearer "+c.segredo},opcoes.headers||{});
+  if(opcoes.body)headers["Content-Type"]="application/json";
+  return fetchComTimeout(c.url+caminho,Object.assign({},opcoes,{headers:headers}),ms||30000).then(function(r){
+    return r.text().then(function(txt){
+      var dados=null; try{dados=txt?JSON.parse(txt):null;}catch(e){}
+      if(!r.ok){
+        var e=new Error(limparSegredos((dados&&dados.erro)||("servidor respondeu "+r.status)).slice(0,300));
+        e.status=r.status; e.ambiguo=!!(dados&&dados.ambiguo); e.limite=!!(dados&&dados.limite);
+        e.retrySegundos=(dados&&dados.retrySegundos)||0;
+        throw e;
+      }
+      return dados||{};
+    });
+  });
+}
+function aplicarStatusServidor(dados){
+  S.servidorStatus={conectado:true,ultimoTeste:Date.now(),versao:String(dados.versao||"").slice(0,80),
+    provedores:ehObjetoLuna(dados.provedores)?dados.provedores:{},
+    canais:ehObjetoLuna(dados.canais)?dados.canais:{},
+    kv:!!dados.kv,cron:!!dados.tarefasAgendadas};
+  Object.keys(S.servidorStatus.provedores).forEach(function(k){S.servidorStatus.provedores[k]=!!S.servidorStatus.provedores[k];});
+  Object.keys(S.servidorStatus.canais).forEach(function(k){S.servidorStatus.canais[k]=!!S.servidorStatus.canais[k];});
+  salvar(); statusServidorHtml(); statusBotaoFinalHtml(); statusCerebroHtml();
+  return S.servidorStatus;
+}
+function testarServidor(){
+  return fetchServidor("/status",{method:"GET"},20000).then(function(dados){
+    aplicarStatusServidor(dados);
+    return dados;
+  }).catch(function(e){
+    if(S.servidorStatus)S.servidorStatus.conectado=false;
+    salvar(); statusServidorHtml();
+    throw e;
+  });
+}
+function nomesLigados(mapa,nomes){
+  return Object.keys(nomes).filter(function(k){return mapa&&mapa[k];}).map(function(k){return nomes[k];});
+}
+function resumoServidor(){
+  if(!servidorConfigurado())return "🖥️ Servidor ainda não conectado neste aparelho. Cria o Worker grátis pelo guia em 🧩 Poderes → 🖥️ Servidor e contas conectadas, cola URL + segredo de pareamento e eu testo na hora.";
+  var st=S.servidorStatus||{};
+  var provedores=nomesLigados(st.provedores,{gemini:"Gemini",openrouter:"OpenRouter :free",groq:"Groq",huggingface:"Hugging Face",personalizado:"provedor próprio",llm7:"LLM7",pollinations:"Pollinations"});
+  var canais=nomesLigados(st.canais,{facebook:"Facebook",instagram:"Instagram",threads:"Threads",whatsapp:"WhatsApp Cloud",google:"Google Gmail/Agenda",slack:"Slack",mastodon:"Mastodon",bluesky:"Bluesky",x:"X",linkedin:"LinkedIn",pinterest:"Pinterest",mercadopago:"Mercado Pago",telegram:"Telegram",discord:"Discord",webhook:"webhook"});
+  return "🖥️ Servidor da Luna "+(st.conectado?"conectado ✅":"configurado, último teste falhou — testa de novo")+(st.versao?" · "+st.versao:"")+
+    "\n• Cérebros no servidor: "+(provedores.length?provedores.join(", "):"nenhum ainda")+
+    "\n• Contas/canais no servidor: "+(canais.length?canais.join(", "):"nenhum ainda — adiciona os Secrets da conta no Worker")+
+    "\n• Tarefa com celular fechado (KV): "+(st.kv?"✅ ligado":"— falta ligar o KV LUNA_KV e o Cron no Worker")+
+    "\nChaves ficam nos Secrets do servidor, fora do celular/backup. Cota de cada provedor continua existindo; eu pulo quem travar, sem fingir infinito.";
+}
+function statusServidorHtml(){
+  var el=document.getElementById("servidorStatus"); if(!el)return;
+  el.textContent=resumoServidor().replace(/\n/g," · ");
+  var campo=document.getElementById("servidorUrl");
+  var c=servidorGuardado();
+  if(campo&&c.url&&!campo.value)campo.value=c.url;
+}
+function pensarServidor(msgs){
+  return fetchServidor("/chat",{method:"POST",body:JSON.stringify({messages:msgs})},45000).then(function(dados){
+    if(!dados.texto)throw new Error("servidor respondeu sem texto");
+    return String(dados.texto).trim();
+  });
+}
+function executarViaServidor(acao){
+  acao=normalizarAcaoFinal(acao);
+  return fetchServidor("/acao",{method:"POST",body:JSON.stringify({
+    aprovado:true,expiraEm:Date.now()+10*60*1000,
+    idempotencyKey:acao.id||("luna-"+Date.now()),acao:acao
+  })},60000).then(function(dados){
+    if(!dados.mensagem)throw erroFinal("servidor executou sem confirmar a mensagem; confere no destino antes de repetir",0,true);
+    return dados.mensagem;
+  });
+}
+function agendarTarefaServidor(acao,quando){
+  return fetchServidor("/tarefa",{method:"POST",body:JSON.stringify({aprovado:true,quando:quando,acao:acao})},30000);
+}
+function guiaServidorContas(){
+  return "🧭 Servidor + contas, um passo por vez, "+(S.perfil.nome||"Brendo")+":\n"+
+  "1) Cloudflare grátis → Workers & Pages → Create Worker (luna-servidor) → Deploy.\n"+
+  "2) Edit code → cola servidor/worker.js do meu repositório → Deploy.\n"+
+  "3) Settings → Variables and Secrets → Secret LUNA_PAIRING_SECRET (segredo forte inventado por você).\n"+
+  "4) KV namespace ligado como LUNA_KV + Cron */5 * * * * (tarefa com celular fechado).\n"+
+  "5) Secrets das contas que usa: GEMINI_API_KEY, FACEBOOK_PAGE_ID+FACEBOOK_PAGE_TOKEN, INSTAGRAM_USER_ID+INSTAGRAM_ACCESS_TOKEN, WHATSAPP_PHONE_NUMBER_ID+WHATSAPP_ACCESS_TOKEN, GOOGLE_CLIENT_ID+GOOGLE_CLIENT_SECRET+GOOGLE_REFRESH_TOKEN, TELEGRAM_BOT_TOKEN+TELEGRAM_CHAT_ID, MERCADOPAGO_ACCESS_TOKEN… lista completa no servidor/README.md do repositório.\n"+
+  "6) Aqui na Luna: 🧩 Poderes → 🖥️ Servidor e contas conectadas → cola URL + mesmo segredo → Conectar e testar.\n\n"+
+  "Nunca senha de conta, nunca chave no chat/GitHub. Conta com revisão/permissão da plataforma (Meta/Google/X) continua precisando da aprovação dela; eu não burlo login nem fingjo conectado.";
+}
+function textoContasConectadas(){
+  var local=statusBotaoFinal(), st=S.servidorStatus||{};
+  var nomes={facebook:"Facebook Página",instagram:"Instagram",threads:"Threads",whatsapp:"WhatsApp Cloud",google:"Google Gmail/Agenda",slack:"Slack",mastodon:"Mastodon",bluesky:"Bluesky",x:"X",linkedin:"LinkedIn",pinterest:"Pinterest",mercadopago:"Mercado Pago",telegram:"Telegram",discord:"Discord",webhook:"webhook"};
+  var linhas=Object.keys(nomes).map(function(k){
+    var onde=[];
+    if(local[k])onde.push("celular");
+    if(st.canais&&st.canais[k])onde.push("servidor");
+    return (onde.length?"✅ ":"— ")+nomes[k]+(onde.length?" ("+onde.join(" + ")+")":"");
+  });
+  return "🔎 Contas conectadas, "+(S.perfil.nome||"Brendo")+":\n"+linhas.join("\n")+
+    "\n• Puter: "+(estadoCerebro().puterAutorizado?"✅ autorizado":"— não autorizado")+
+    "\n• GitHub da Luna: "+(tokenRepo()?"✅ conectado":"— não conectado")+
+    "\n\n"+resumoServidor()+
+    "\n\nCom canal conectado, pede direto (“posta no Facebook: …”) que eu mostro a ação exata e só executo depois do seu “aprovo”.";
+}
+function habServidorContas(bruto,t){
+  if(!temHabilidade("servidorcontas"))instalarHabilidade("servidorcontas");
+  if(/guia|como|passo|instala|cria.*servidor|cloudflare/.test(t)&&!/status|quais contas/.test(t)){
+    trocarAba("habilidades");
+    return guiaServidorContas();
+  }
+  if(/conta|canal|conectad/.test(t))return textoContasConectadas();
+  if(/testa|confere|status/.test(t)&&servidorConfigurado()){
+    testarServidor().then(function(){ elaFala(resumoServidor()+"\n\n"+textoContasConectadas(),true); })
+      .catch(function(e){ elaFala("🖥️ Testei o servidor e não respondeu direito: "+limparSegredos(e.message)+"\nConfere se o Worker tá publicado e se o segredo aqui é igual ao LUNA_PAIRING_SECRET dele. Não fingi conectado.",true); });
+    return "🖥️ Testando seu servidor agora, sem postar nada…";
+  }
+  trocarAba("habilidades");
+  return resumoServidor()+"\n\n"+guiaServidorContas();
+}
+function comandoServidorContas(bruto,t){
+  if(/servidor|quais contas|contas conectadas|conta conectada|canais conectados/.test(t)){
+    return usarHabilidade("servidorcontas",bruto,t);
+  }
+  return null;
+}
+function ligarServidorContas(){
+  var porId=function(id){return document.getElementById(id);};
+  var acao=function(id,fn){var b=porId(id); if(b)b.addEventListener("click",fn);};
+  acao("btnServidorConectar",function(){
+    var url=porId("servidorUrl")?porId("servidorUrl").value:"";
+    var segredo=porId("servidorSegredo")?porId("servidorSegredo").value:"";
+    var atual=servidorGuardado();
+    try{
+      salvarServidor(url||atual.url,segredo||atual.segredo);
+    }catch(e){ elaFala("🖥️ Não conectei: "+e.message,true); return; }
+    if(porId("servidorSegredo"))porId("servidorSegredo").value="";
+    if(!temHabilidade("servidorcontas"))instalarHabilidade("servidorcontas");
+    trocarAba("conversa");
+    elaFala("🖥️ Conectando no seu servidor e testando sem postar nada…",true);
+    testarServidor().then(function(){
+      elaFala(resumoServidor()+"\n\nAgora eu penso pelo servidor quando ele responder, executo conta conectada nele depois do seu “aprovo” e, com KV+Cron, rodo tarefa mesmo com o celular fechado 💜",true);
+    }).catch(function(e){
+      elaFala("🖥️ Salvei URL/segredo só neste aparelho, mas o teste falhou: "+limparSegredos(e.message)+"\nConfere Worker publicado + Secret LUNA_PAIRING_SECRET igual. Não marquei como conectado sem responder.",true);
+    });
+  });
+  acao("btnServidorContas",function(){ trocarAba("conversa"); elaFala(textoContasConectadas(),true); });
+  acao("btnServidorContasRapido",function(){ trocarAba("conversa"); elaFala(usarHabilidade("servidorcontas","status do servidor",norm("status do servidor")),true); });
+  acao("btnServidorGuia",function(){ trocarAba("conversa"); elaFala(guiaServidorContas(),true); });
+  acao("btnServidorDesconectar",function(){
+    abreModal("<h2>🗑️ Desconectar servidor?</h2><p>Remove URL e segredo de pareamento deste aparelho. O servidor e as contas dele continuam existindo na Cloudflare; para cortar de vez, troca o LUNA_PAIRING_SECRET lá.</p><button class='btn-perigo' id='confirmaDesconectarServidor'>Sim, desconectar</button><button class='btn-ok' onclick='fechaModal()'>Não</button>");
+    var b=document.getElementById("confirmaDesconectarServidor");
+    if(b)b.addEventListener("click",function(){ apagarServidor(); fechaModal(); trocarAba("conversa"); elaFala("🗑️ Servidor desconectado deste aparelho. Continuo com os cérebros e canais locais.",true); });
+  });
+  statusServidorHtml();
 }
 
 /* ============================================================
@@ -2550,6 +2765,7 @@ function rotasCerebro(pergunta,msgs){
     {id:"chrome",nome:"IA do Chrome neste aparelho",fn:function(){return pensarChromeLocal(msgs);}},
     {id:"webllm",nome:"Cérebro local WebLLM (sem cota de nuvem)",fn:function(){return pensarLocalWebLLM(msgs);}}
   ];
+  if(servidorConfigurado())rotas.push({id:"servidor",nome:"Servidor próprio da Luna",fn:function(){return pensarServidor(msgs);}});
   configuracoesCerebrosProprios().forEach(function(cfg){
     rotas.push({id:cfg.id,nome:cfg.nome,fn:function(){return pensarOpenAICompativel(cfg,msgs);}});
   });
@@ -2571,6 +2787,7 @@ function statusAcessoMaximo(){
     linha(true,"Comandos e "+qtdHabilidades()+" habilidade(s) locais"),
     linha(!!(typeof window!=="undefined"&&(window.LanguageModel||(window.ai&&window.ai.languageModel))),"IA do Chrome neste aparelho"),
     linha(!!motorLocalLuna,"Cérebro local WebLLM acordado (sem cota de nuvem)"+(c.localInstalado&&!motorLocalLuna?" — baixado, toca em baixar/acordar":"")),
+    linha(servidorConfigurado()&&!!(S.servidorStatus&&S.servidorStatus.conectado),"Servidor próprio da Luna"+(servidorConfigurado()?"":" — conecta em Poderes → 🖥️ Servidor e contas")),
     linha(chaves.gemini,"Gemini grátis com sua chave"),
     linha(chaves.openrouter,"OpenRouter :free com sua chave"),
     linha(chaves.llm7,"LLM7 com seu token"),
@@ -2608,7 +2825,8 @@ function diagnosticoLuna(){
   linha("serviceWorker" in navigator,"Aplicativo/offline (service worker)");
   linha(!!tokenRepo(),"Repositório próprio conectado");
   var conectores=Object.keys(S.conectoresStatus||{}).filter(function(k){return S.conectoresStatus[k];});
-  linha(conectores.length>0,"Canais oficiais conectados: "+(conectores.length?conectores.join(", "):"nenhum ainda"));
+  linha(conectores.length>0,"Canais oficiais neste celular: "+(conectores.length?conectores.join(", "):"nenhum ainda"));
+  linha(servidorConfigurado()&&!!(S.servidorStatus&&S.servidorStatus.conectado),"Servidor próprio: "+(servidorConfigurado()?(S.servidorStatus&&S.servidorStatus.conectado?"conectado ✅ · canais "+Object.keys(S.servidorStatus.canais||{}).filter(function(k){return S.servidorStatus.canais[k];}).join(", "):"configurado, testa de novo"):"não conectado — Poderes → 🖥️ Servidor e contas"));
   linhas.push("\n🚀 Rotas de cérebro:\n"+statusAcessoMaximo());
   var base="🩺 Diagnóstico da Luna, "+(S.perfil.nome||"Brendo")+"\n\n"+linhas.join("\n");
   if(typeof fetch!=="function")return Promise.resolve(base+"\n— Não consegui conferir o manifesto sem internet.");
@@ -3816,17 +4034,20 @@ function statusConectoresHtml(){
 }
 function resumoBotaoFinal(){
  var s=statusBotaoFinal(), nomes={facebook:"Facebook",instagram:"Instagram",threads:"Threads",whatsapp:"WhatsApp Cloud",google:"Google",slack:"Slack",mastodon:"Mastodon",bluesky:"Bluesky",x:"X",linkedin:"LinkedIn",pinterest:"Pinterest",mercadopago:"Mercado Pago",telegram:"Telegram",discord:"Discord",webhook:"webhook"};
- var ligados=Object.keys(nomes).filter(function(k){return s[k];}).map(function(k){return nomes[k]+" ✅";});
- return ligados.length?ligados.join(" · "):"nenhum canal conectado ainda — abre 🧩 Habilidades → ✅ Botão final oficial";
+ var ligados=Object.keys(nomes).filter(function(k){return s[k]||canalNoServidor(k);}).map(function(k){return nomes[k]+" ✅"+(!s[k]&&canalNoServidor(k)?" (servidor)":"");});
+ return ligados.length?ligados.join(" · "):"nenhum canal conectado ainda — abre 🧩 Poderes → 🖥️ Servidor e contas ou ✅ Botão final oficial";
 }
 function statusBotaoFinalHtml(){
  var el=document.getElementById("botaoFinalStatus"); if(!el)return;
- el.textContent="✅ Botão final oficial: "+resumoBotaoFinal()+". Pix copia e cola funciona sem conector. Tokens só neste aparelho, fora do backup/sync.";
+ el.textContent="✅ Botão final oficial: "+resumoBotaoFinal()+". Pix copia e cola funciona sem conector. Token neste aparelho ou nos Secrets do servidor, fora do backup/sync.";
 }
 function enviarConector(tipo,texto){
   texto=limparSegredos(String(texto||"")).slice(0,3500);
   if(!texto) return Promise.reject(new Error("texto vazio"));
   var c=conectoresGuardados();
+  if(!statusBotaoFinal()[tipo]&&canalNoServidor(tipo)){
+    return executarViaServidor({canal:tipo,texto:texto,id:"luna-"+Date.now()+"-"+Math.random().toString(36).slice(2,8)});
+  }
   if(tipo==="telegram"){
     if(!c.telegramToken||!c.telegramChat) return Promise.reject(new Error("Telegram ainda não conectado na aba 🧩"));
     return fetchJsonLuna("https://api.telegram.org/bot"+c.telegramToken+"/sendMessage",{
@@ -3866,8 +4087,8 @@ function comandoTudoFaltante(bruto,t){
   if(m){
     var tipo=norm(m[1]), texto=limparSegredos(m[2].trim());
     if(!temHabilidade("conectoresoficiais"))instalarHabilidade("conectoresoficiais");
-    var conectado=(S.conectoresStatus||{})[tipo];
-    if(!conectado){ trocarAba("habilidades"); return "🔌 O "+tipo+" ainda não está conectado neste aparelho. Conecta na aba 🧩 → cartão 🚀 → 🔌 Enviar de verdade, e pede de novo. Token fica só aqui, fora do backup."; }
+    var conectado=(S.conectoresStatus||{})[tipo]||canalNoServidor(tipo);
+    if(!conectado){ trocarAba("habilidades"); return "🔌 O "+tipo+" ainda não está conectado neste aparelho nem no servidor. Conecta em 🧩 Poderes → 🖥️ Servidor e contas ou 🔌 Enviar de verdade, e pede de novo."; }
     var pendCon=criarPendenteAprovacao("conector","Enviar de verdade pelo "+tipo,texto,"","",{conector:tipo});
     if(pendCon.filaCheia)return "⏳ A fila de aprovações está cheia, então não guardei esse envio. Aprova ou recusa as ações atuais primeiro.";
     if(pendCon.naFila)return "🔌 Guardei na fila de aprovações ("+pendCon.posicaoFila+") o envio pelo "+tipo+":\n“"+texto+"”\n\nQuando chegar a vez, eu mostro de novo para você aprovar. Vale por 10 minutos.";
@@ -3883,7 +4104,7 @@ function canalFinalNome(canal){ return {facebook:"Facebook Página",instagram:"I
 function canalFinalConectado(canal){
  if(canal==="pix")return true;
  if(canal==="gmail"||canal==="agenda")canal="google";
- return !!statusBotaoFinal()[canal];
+ return !!statusBotaoFinal()[canal]||canalNoServidor(canal);
 }
 function urlHttpsFinal(url){
  try{ var u=new URL(String(url||"")); return u.protocol==="https:"?u.href:""; }catch(e){ return ""; }
@@ -4006,7 +4227,9 @@ function normalizarAcaoFinal(acao){
 }
 function executarBotaoFinal(acao){
  acao=normalizarAcaoFinal(acao);
- if(!canalFinalConectado(acao.canal))return Promise.reject(erroFinal("canal "+canalFinalNome(acao.canal)+" não está conectado neste aparelho; nada foi executado",0,false));
+ if(!canalFinalConectado(acao.canal))return Promise.reject(erroFinal("canal "+canalFinalNome(acao.canal)+" não está conectado neste aparelho nem no servidor; nada foi executado",0,false));
+ var chaveLocal=(acao.canal==="gmail"||acao.canal==="agenda")?"google":acao.canal;
+ if(acao.canal!=="pix"&&!statusBotaoFinal()[chaveLocal]&&canalNoServidor(acao.canal))return executarViaServidor(acao);
  var c=conectoresGuardados(), texto=acao.texto;
  if(acao.canal==="facebook"){
   var dadosFb={message:texto}; if(acao.link)dadosFb.link=acao.link;
@@ -4123,7 +4346,11 @@ function testarBotaoFinal(){
  if(c.slackWebhook)formatos.push("Slack "+(/^https:\/\/hooks\.slack\.com\/services\//.test(c.slackWebhook)?"formato ✅ (não enviei teste)":"formato ❌"));
  if(c.xToken)formatos.push("X salvo ✅ (não testei para não gastar crédito)");
  if(c.googleClientId)formatos.push("Google Client ID "+(/\.apps\.googleusercontent\.com$/.test(c.googleClientId)?"formato ✅ (login só ao executar)":"formato ❌"));
- if(!testes.length&&!formatos.length)return Promise.resolve("✅ Nenhum canal do botão final conectado ainda. Salva um canal no cartão e testa de novo — testar não posta nada.");
+ if(servidorConfigurado()){
+   testes.push(testarServidor().then(function(){return "Servidor próprio ✅ ("+resumoServidor().split("\n")[2].replace("• ","")+")";})
+     .catch(function(e){return "Servidor próprio ❌ "+limparSegredos(e.message).slice(0,120);}));
+ }
+ if(!testes.length&&!formatos.length)return Promise.resolve("✅ Nenhum canal do botão final conectado ainda. Conecta o servidor ou salva um canal no cartão e testa de novo — testar não posta nada.");
  return Promise.all(testes).then(function(linhas){ return "🧪 Teste do botão final, sem postar/enviar:\n"+linhas.concat(formatos).join("\n"); });
 }
 function guiaBotaoFinal(){
@@ -4486,7 +4713,7 @@ function ligarTudoFaltante(){
   acao("btnTudoLanterna",function(){ trocarAba("conversa"); elaFala(usarHabilidade("aparelhoavancado","lanterna",norm("lanterna")),true); });
   acao("btnTudoTela",function(){ trocarAba("conversa"); elaFala(usarHabilidade("aparelhoavancado","tela acesa",norm("tela acesa")),true); });
   acao("btnTudoAparelho",function(){ trocarAba("conversa"); elaFala(usarHabilidade("aparelhoavancado","o que meu aparelho deixa você fazer?",norm("o que meu aparelho deixa você fazer?")),true); });
-  statusSyncHtml(); statusConectoresHtml(); ligarBotaoFinal();
+  statusSyncHtml(); statusConectoresHtml(); ligarBotaoFinal(); ligarServidorContas();
   /* compartilhamento recebido de outro aplicativo (share target) */
   try{
     if(typeof location!=="undefined"&&location.search){
@@ -4504,7 +4731,7 @@ function ligarTudoFaltante(){
 ligarTudoFaltante();
 
 
-var EXECUTORES={calculadora:habCalculadora,lembretes:habLembretes,tarefas:habTarefas,conversor:habConversor,foco:habFoco,calma:habCalma,ingles:habIngles,senha:habSenha,sorteio:habSorteio,tabuada:habTabuada,historias:habHistorias,negocio:habNegocio,motivacao:habMotivacao,relogio:habRelogio,planejador:habPlanejador,metas:habMetas,projetos:habProjetos,pesquisa:habPesquisa,resumo:habResumo,escrita:habEscrita,anuncio:habAnuncio,financas:habFinancas,compras:habCompras,habitos:habHabitos,estudo:habEstudo,codigo:habCodigo,reuniao:habReuniao,viagem:habViagem,conteudo:habConteudo,decisao:habDecisao,briefing:habBriefing,buscamemoria:habBuscaMemoria,automacao:habAutomacao,documentos:habDocumentos,planilhas:habPlanilhas,apresentacao:habApresentacao,calendario:habCalendario,tradutor:habTradutor,imagem:habImagem,email:habEmail,arquivos:habArquivos,seguranca:habSeguranca,notas:habNotas,caixa:habCaixa,estoque:habEstoque,precificacao:habPrecificacao,cardapio:habCardapio,qrcode:habQr,linksuteis:habLinks,clima:habClima,localizacao:habLocalizacao,aparelho:habAparelho,ferramentastexto:habFerramentasTexto,datas:habDatas,juros:habJuros,saudecalc:habSaudeCalc,combustivel:habCombustivel,receita:habReceita,nomes:habNomes,checklist:habChecklist,desenho:habDesenho,musica:habMusica,piadas:habPiadas,conversormoeda:habMoeda,backuptexto:habBackupTexto,compartilhar:habCompartilhar,abrirsites:habAbrirSites,cerebronuvem:habCerebroNuvem,acessomaximo:habAcessoMaximo,imagemia:habImagemIA,videoia:habVideoIA,contasseguras:habContasSeguras,agentecontas:habAgenteContas,internetviva:habInternetViva,arquivosreais:habArquivosReais,cameraeditor:habCameraEditor,gravador:habGravador,graficos:habGraficos,codigoexecuta:habCodigoExecuta,sincroniza:habSincroniza,conectoresoficiais:habConectores,aparelhoavancado:habAparelhoAvancado,notificacoes:habNotificacoes,botaofinaloficial:habBotaoFinal};
+var EXECUTORES={calculadora:habCalculadora,lembretes:habLembretes,tarefas:habTarefas,conversor:habConversor,foco:habFoco,calma:habCalma,ingles:habIngles,senha:habSenha,sorteio:habSorteio,tabuada:habTabuada,historias:habHistorias,negocio:habNegocio,motivacao:habMotivacao,relogio:habRelogio,planejador:habPlanejador,metas:habMetas,projetos:habProjetos,pesquisa:habPesquisa,resumo:habResumo,escrita:habEscrita,anuncio:habAnuncio,financas:habFinancas,compras:habCompras,habitos:habHabitos,estudo:habEstudo,codigo:habCodigo,reuniao:habReuniao,viagem:habViagem,conteudo:habConteudo,decisao:habDecisao,briefing:habBriefing,buscamemoria:habBuscaMemoria,automacao:habAutomacao,documentos:habDocumentos,planilhas:habPlanilhas,apresentacao:habApresentacao,calendario:habCalendario,tradutor:habTradutor,imagem:habImagem,email:habEmail,arquivos:habArquivos,seguranca:habSeguranca,notas:habNotas,caixa:habCaixa,estoque:habEstoque,precificacao:habPrecificacao,cardapio:habCardapio,qrcode:habQr,linksuteis:habLinks,clima:habClima,localizacao:habLocalizacao,aparelho:habAparelho,ferramentastexto:habFerramentasTexto,datas:habDatas,juros:habJuros,saudecalc:habSaudeCalc,combustivel:habCombustivel,receita:habReceita,nomes:habNomes,checklist:habChecklist,desenho:habDesenho,musica:habMusica,piadas:habPiadas,conversormoeda:habMoeda,backuptexto:habBackupTexto,compartilhar:habCompartilhar,abrirsites:habAbrirSites,cerebronuvem:habCerebroNuvem,acessomaximo:habAcessoMaximo,imagemia:habImagemIA,videoia:habVideoIA,contasseguras:habContasSeguras,agentecontas:habAgenteContas,internetviva:habInternetViva,arquivosreais:habArquivosReais,cameraeditor:habCameraEditor,gravador:habGravador,graficos:habGraficos,codigoexecuta:habCodigoExecuta,sincroniza:habSincroniza,conectoresoficiais:habConectores,aparelhoavancado:habAparelhoAvancado,notificacoes:habNotificacoes,botaofinaloficial:habBotaoFinal,servidorcontas:habServidorContas};
 /* Ela percebe o que ele quer, procura a habilidade, instala se faltar e já usa. */
 function detectarHabilidade(bruto,t){
   var mTrad=t.match(/como (?:fala|se diz|diz)\s+(.+?)\s+em (ingles|espanhol)/) || t.match(/traduz\s+(.+?)(?:\s+para (?:o )?(ingles|espanhol))?$/);
@@ -4778,7 +5005,7 @@ function exemploSeguroHabilidade(id){
     internetviva:"clima em Recanto das Emas",arquivosreais:"ler arquivo",cameraeditor:"tirar foto",gravador:"gravar áudio",
     graficos:"gráfico vendas: seg 10, ter 20, qua 15",codigoexecuta:"roda código: console.log(2+3)",
     sincroniza:"sincronizar celulares",conectoresoficiais:"conectores",aparelhoavancado:"o que meu aparelho deixa você fazer?",
-    botaofinaloficial:"botão final oficial",notificacoes:"liga notificações"
+    botaofinaloficial:"botão final oficial",notificacoes:"liga notificações",servidorcontas:"status do servidor"
   };
   if(exemplos[id])return exemplos[id];
   var hab=habilidadePorId(id);
@@ -4901,6 +5128,8 @@ function responde(bruto){
     var arqMem=document.getElementById("arquivoMemoriasMuse"); if(arqMem)arqMem.click();
     return "Bora, "+nome+" 🧠 Escolhe o arquivo luna-memorias-claude.json que eu junto com as memórias que já tenho aqui, sem apagar nada. Antes de guardar eu te mostro quantas são novas e peço seu sim.";
   }
+  var cmdServidor=comandoServidorContas(bruto,t);
+  if(cmdServidor) return cmdServidor;
   var cmdAcesso=comandoAcessoMaximo(bruto,t);
   if(cmdAcesso) return cmdAcesso;
   var cmdCerebro=comandoCerebro(bruto,t);
@@ -5194,7 +5423,7 @@ document.getElementById("btnApagar").addEventListener("click",function(){
   abreModal("<h2>🗑️ Apagar tudo?</h2><p>A Luna vai esquecer as memórias, desinstalar as habilidades, apagar os pedidos de evolução e remover a chave do repositório neste aparelho. Isso não tem volta.</p><button class='btn-perigo' id='confirmaApagar'>Sim, apagar tudo</button><button class='btn-ok' onclick='fechaModal()'>Não, manter</button>");
   document.getElementById("confirmaApagar").addEventListener("click",function(){
     var ini=S.iniciativa, fala=S.fala;
-    S=estadoPadrao(); S.iniciativa=ini; S.fala=fala; S.visitas=1; S.ultimaVisita=Date.now(); removerTokenRepo(); apagarConectores(); apagarChavesCerebro(); descarregarCerebroLocal();
+    S=estadoPadrao(); S.iniciativa=ini; S.fala=fala; S.visitas=1; S.ultimaVisita=Date.now(); removerTokenRepo(); apagarConectores(); apagarChavesCerebro(); apagarServidor(); descarregarCerebroLocal();
     salvar(); fechaModal(); chat.innerHTML=""; atualizaBarras(); renderHabilidades(); renderMemorias(); atualizaStatus(); trocarAba("conversa");
     elaFala("Apaguei tudo, como você pediu 🍃 Sou uma Luna novinha agora. Me ensina de novo quem você é?",true);
   });

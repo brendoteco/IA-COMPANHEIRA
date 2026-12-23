@@ -1,6 +1,6 @@
 {
-  "versao": "2026-12-23-memorias-claude-1",
-  "versaoApp": "2026-12-23-luna-memorias-claude",
+  "versao": "2026-12-23-servidor-contas-1",
+  "versaoApp": "2026-12-23-luna-servidor-contas",
   "habilidades": [
     "calculadora",
     "lembretes",
@@ -85,7 +85,8 @@
     "conectoresoficiais",
     "aparelhoavancado",
     "notificacoes",
-    "botaofinaloficial"
+    "botaofinaloficial",
+    "servidorcontas"
   ],
   "regra": "Muse publica habilidade testada aqui; Luna confere ao abrir e a cada 30 min aberta, instala e se atualiza. Servidor/conta/chave protegida nunca fingidos.",
   "capacidades": [
@@ -156,6 +157,10 @@
     {
       "nome": "receber memorias do Muse por arquivo privado: previa, mescla sem apagar, sem senha codigo ou documento, nada no repositorio; cerebro usa memorias ligadas a pergunta",
       "estado": "importacao-no-celular-com-sim-do-brendo"
+    },
+    {
+      "nome": "servidor proprio do Brendo (Cloudflare Worker grátis em servidor/worker.js): chaves so nos Secrets, pareamento por segredo fora de backup/sync, cerebro e botao final pelas APIs oficiais depois do aprovo, idempotencia, tarefa agendada KV+Cron com celular fechado, webhook de entrada com segredo; nenhuma conta conecta sozinha e cota/permissao de cada provedor continua",
+      "estado": "pronto-para-conectar-url-mais-segredo-sem-fingir-infinito"
     }
   ]
 }

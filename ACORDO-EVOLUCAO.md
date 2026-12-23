@@ -16,7 +16,8 @@ Conversa e acordo de evolução da Luna, companheira do Brendo.
 6. Transparência: iniciativa simulada e aprendizado de dados; não é consciência nem vontade própria real.
 7. Imagem grátis sem chave; vídeo/contas só com login oficial e aprovação do Brendo, sem senha da conta na Luna e sem ação escondida.
 8. Botão final oficial: com canal conectado, Luna executa enviar/postar/criar cobrança pela API oficial depois da aprovação exata; tokens só no aparelho, fora de backup/sync; resultado incerto não é repetido automaticamente.
-9. Acesso máximo: somar rotas legítimas e não fingir cota infinita. Cérebro local só baixa com toque explícito; chaves gratuitas próprias ficam separadas só no aparelho, fora de estado/backup/sync/repo; fila, cache, cooldown e espera de vaga evitam desperdício.
+9. Servidor próprio: chaves só nos Secrets do Worker do Brendo, pareamento por segredo fora de backup/sync, ação externa só com aprovação exata e idempotência; nenhuma conta conecta sozinha.
+10. Acesso máximo: somar rotas legítimas e não fingir cota infinita. Cérebro local só baixa com toque explícito; chaves gratuitas próprias ficam separadas só no aparelho, fora de estado/backup/sync/repo; fila, cache, cooldown e espera de vaga evitam desperdício.
 
 ## Próximos níveis
 - [x] Nível 1: conversa, voz, memória e 33 habilidades locais.
@@ -36,3 +37,4 @@ Conversa e acordo de evolução da Luna, companheira do Brendo.
 - [x] Nível 11: acesso máximo — todas as habilidades e soma de cérebros (local WebLLM opcional sem cota de nuvem, IA do Chrome, chaves gratuitas próprias só no aparelho, LLM7/Pollinations sem conta, Puter somente depois de conectar/autorizar e Wikipédia), com fila, cache, cooldown por provedor e espera automática de vaga. Serviço grátis de nuvem continua tendo cota própria; nada de fingir infinito.
 - [x] Nível 12: design de conversa profissional tipo Muse + funcionamento auditado — chat primeiro, cabeçalho compacto, ações rápidas em faixa rolável, busca de habilidades no topo, configuração avançada em grupos fechados, compositor fixo, acessibilidade, aprovações com prazo/fila, segredos fora de histórico/backup/sync, Puter só autorizado, cérebro com prazo total, sincronização forte com apagar pacote e diagnóstico sem gastar cota. Nenhuma habilidade removida; acesso máximo continua somando rotas com cota própria de cada serviço grátis, sem fingir infinito.
 - [x] Nível 13: memórias do Muse por arquivo privado importado no celular, mescladas sem apagar, com prévia e sim do Brendo; senha, código e documento nunca no pacote nem no repositório.
+- [x] Nível 14: servidor próprio + contas conectadas — `servidor/worker.js` (Cloudflare grátis) com chaves só nos Secrets, cérebro e botão final pelas APIs oficiais depois do aprovo, tarefa agendada KV+Cron com celular fechado e webhook de entrada com segredo. Cota/permissão de cada provedor continua valendo; nada de fingir infinito nem conectado sem testar.
