@@ -403,7 +403,7 @@ select.campo-repo{appearance:auto}
 
 <script>
 "use strict";
-var VERSAO = "2026-12-23-luna-memorias-servidor";
+var VERSAO = "2026-12-23-luna-teste-detalhado";
 var CHAVE = "lunaCompanheiraBrendo_v1";
 
 function estadoPadrao(){
@@ -2251,7 +2251,8 @@ function textoContasConectadas(){
     if(st.canais&&st.canais[k])onde.push("servidor");
     return (onde.length?"✅ ":"— ")+nomes[k]+(onde.length?" ("+onde.join(" + ")+")":"");
   });
-  return "🔎 Contas conectadas, "+(S.perfil.nome||"Brendo")+":\n"+linhas.join("\n")+
+  var qtdLigadas=linhas.filter(function(l){return l.indexOf("✅")===0;}).length;
+  return "🔎 Contas, "+(S.perfil.nome||"Brendo")+" — "+(qtdLigadas?qtdLigadas+" conectada(s) ✅":"nenhuma conectada ainda")+":\n"+linhas.join("\n")+
     "\n• Puter: "+(estadoCerebro().puterAutorizado?"✅ autorizado":"— não autorizado")+
     "\n• GitHub da Luna: "+(tokenRepo()?"✅ conectado":"— não conectado")+
     "\n\n"+resumoServidor()+
@@ -5027,7 +5028,7 @@ function trocarAba(nomeAba){
 function atualizaStatus(){
   var el=document.getElementById("statusTexto"); if(!el)return;
   var online=typeof navigator==="undefined"||navigator.onLine!==false;
-  var rota=S.cerebroNuvem&&S.cerebroNuvem.ativo?(S.cerebroNuvem.provedor||"acesso máximo"):"só no aparelho";
+  var rota=S.cerebroNuvem&&S.cerebroNuvem.ativo?(S.cerebroNuvem.provedor||"máximo"):"no aparelho";
   el.textContent=(online?"online":"sem internet")+" · "+qtdHabilidades()+"/"+CATALOGO.length+" habilidades · "+rota;
   var ponto=document.querySelector?document.querySelector("#status .ponto"):null;
   if(ponto)ponto.style.color=online?"var(--ok)":"var(--danger)";
