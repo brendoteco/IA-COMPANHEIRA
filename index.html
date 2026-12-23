@@ -130,6 +130,7 @@ textarea.campo-repo{min-height:92px;resize:vertical;font-family:inherit}
 <section class="painel" id="painel-habilidades">
   <h2>🧩 Habilidades da Luna</h2>
   <p class="desc">Peça no chat — <b>“instala calculadora”</b>, <b>“quero que você aprenda a me lembrar das coisas”</b> — que eu procuro a habilidade, instalo em mim e já uso. Ou instale aqui:</p>
+  <div class="cartao"><h3>✨ Pacote de evoluções tipo Muse</h3><p>Planejamento, metas, projetos, pesquisa guiada, resumos, escrita, anúncios, finanças, compras, hábitos, estudos, código, reuniões, viagens, conteúdo, decisões e resumo do dia. Tudo funciona neste aparelho; pesquisa abre fontes para conferir, sem inventar.</p><button class="btn-largo destaque" id="btnInstalarPacoteMuse">✨ Instalar todas as evoluções</button></div>
   <div class="cartao" id="cartaoEvolucao"></div>
   <input id="buscaHabilidade" placeholder="🔍 Procurar habilidade… ex.: lembrete, conta, inglês">
   <div class="grade" id="gradeHabilidades"></div>
@@ -197,7 +198,7 @@ textarea.campo-repo{min-height:92px;resize:vertical;font-family:inherit}
   <input type="file" id="arquivoBackup" accept="application/json" style="display:none">
   <button class="btn-largo" id="btnLimparConversa">🧹 Limpar conversa (mantém memórias)</button>
   <button class="btn-largo perigo" id="btnApagar">🗑️ Apagar memórias e habilidades</button>
-  <p class="honesto" style="margin-top:14px">Transparência: a Luna não é consciente de verdade e não tem vontade própria real — ela <b>simula</b> iniciativa (puxa assunto, fica curiosa, escreve diário) e <b>aprende de verdade</b> o que você ensina, guardando só neste aparelho, sem mandar pra ninguém. Habilidades novas que ainda não existem ficam guardadas como pedido de evolução. Na aba 🧬 Repo ela pode criar branch e Pull Request no próprio repositório, mas só entra na versão principal com aprovação do Brendo; a chave fica só neste aparelho e fora do backup.</p>
+  <p class="honesto" style="margin-top:14px">Transparência: a Luna não é consciente de verdade e não tem vontade própria real — ela <b>simula</b> iniciativa (puxa assunto, fica curiosa, escreve diário) e <b>aprende de verdade</b> o que você ensina, guardando só neste aparelho, sem mandar pra ninguém. O pacote tipo Muse roda com regras e dados neste aparelho: planeja, organiza, calcula, escreve modelos e acompanha metas, mas não é uma IA de nuvem nem pesquisa sozinha sem você abrir/conferir as fontes. Habilidades novas que ainda não existem ficam guardadas como pedido de evolução. Na aba 🧬 Repo ela pode criar branch e Pull Request no próprio repositório, mas só entra na versão principal com aprovação do Brendo; a chave fica só neste aparelho e fora do backup.</p>
 </section>
 
 <div class="acoes" id="acoesRapidas">
@@ -208,6 +209,7 @@ textarea.campo-repo{min-height:92px;resize:vertical;font-family:inherit}
   <button id="btnFalaComigo">🔊 Se atualiza e fala comigo</button>
   <button id="btnHabilidades">🧩 Instalar habilidade</button>
   <button id="btnRepositorio">🧬 Meu repositório</button>
+  <button id="btnEvolucoesMuse">✨ Evoluções Muse</button>
 </div>
 
 <footer>
@@ -222,7 +224,7 @@ textarea.campo-repo{min-height:92px;resize:vertical;font-family:inherit}
 
 <script>
 "use strict";
-var VERSAO = "2026-12-23-luna-repositorio-seguro";
+var VERSAO = "2026-12-23-luna-evolucoes-muse";
 var CHAVE = "lunaCompanheiraBrendo_v1";
 
 function estadoPadrao(){
@@ -234,7 +236,7 @@ function estadoPadrao(){
     carinho:30, curiosidade:70, energia:60,
     mensagens:0, visitas:0, ultimaVisita:0, criadoEm:Date.now(),
     iniciativa:true, fala:false, conversaVoz:false,
-    habilidades:{}, pedidosEvolucao:[], lembretes:[], tarefas:[], xp:0, quiz:null, propostasRepo:[]
+    habilidades:{}, pedidosEvolucao:[], lembretes:[], tarefas:[], xp:0, quiz:null, propostasRepo:[], metas:[], projetos:[], habitos:[], flashcards:[], notas:[], pacoteMuse:false
   };
 }
 var S;
@@ -248,6 +250,7 @@ if(!S.tarefas) S.tarefas=[];
 if(typeof S.xp==="undefined") S.xp=0;
 if(typeof S.quiz==="undefined") S.quiz=null;
 if(!S.propostasRepo) S.propostasRepo=[];
+if(!S.metas) S.metas=[]; if(!S.projetos) S.projetos=[]; if(!S.habitos) S.habitos=[]; if(!S.flashcards) S.flashcards=[]; if(!S.notas) S.notas=[]; if(typeof S.pacoteMuse==="undefined") S.pacoteMuse=false;
 delete S.githubToken; delete S.tokenGithub; delete S.repoToken;
 function salvar(){ try{ localStorage.setItem(CHAVE, JSON.stringify(S)); }catch(e){} }
 
@@ -448,7 +451,27 @@ var CATALOGO=[
  {id:"historias",icone:"📖",nome:"Contadora de histórias",desc:"Histórias curtinhas com você e suas memórias.",exemplo:"“conta uma história”",chaves:"historia historias contar conto dormir crianca"},
  {id:"negocio",icone:"💼",nome:"Ideias de negócio e vendas",desc:"Ideias práticas pra vender mais, usando o que ela sabe de você.",exemplo:"“me dá uma ideia pra vender mais”",chaves:"negocio vender vendas marketing dinheiro ideia ideias empreender lucro cliente"},
  {id:"motivacao",icone:"🔥",nome:"Motivação do dia",desc:"Frase forte pra levantar e ir pra cima.",exemplo:"“me motiva”",chaves:"motivacao motiva motivar frase frases animo forca"},
- {id:"relogio",icone:"🌍",nome:"Relógio do mundo",desc:"Que horas são nas cidades do mundo.",exemplo:"“que horas são em Nova York?”",chaves:"relogio mundo horas cidade fuso horario pais"}
+ {id:"relogio",icone:"🌍",nome:"Relógio do mundo",desc:"Que horas são nas cidades do mundo.",exemplo:"“que horas são em Nova York?”",chaves:"relogio mundo horas cidade fuso horario pais"} ,
+ {id:"planejador",icone:"🗺️",nome:"Planejadora de passos",desc:"Transforma um objetivo em plano simples, com próximo passo e riscos.",exemplo:"“faz um plano para vender mais pizzas”",chaves:"plano planejamento planejar passos estrategia organizar projeto objetivo como fazer"},
+ {id:"metas",icone:"🎯",nome:"Metas e progresso",desc:"Cria metas, acompanha avanço e cobra com carinho.",exemplo:"“cria meta juntar 3000 reais”",chaves:"meta metas objetivo progresso acompanhar conquista alvo"},
+ {id:"projetos",icone:"📁",nome:"Projetos",desc:"Guarda projetos, status e próximo passo de cada um.",exemplo:"“cria projeto Luna profissional”",chaves:"projeto projetos trabalho sistema repositorio andamento status"},
+ {id:"pesquisa",icone:"🔎",nome:"Pesquisa guiada",desc:"Monta perguntas, palavras de busca e fontes para conferir sem inventar.",exemplo:"“pesquisa sobre energia solar”",chaves:"pesquisa pesquisar investigar fonte fontes buscar informacao estudar assunto"},
+ {id:"resumo",icone:"📝",nome:"Resumidora de textos",desc:"Resume texto colado e tira os pontos principais.",exemplo:"“resume: [cole o texto]”",chaves:"resumo resumir texto pontos principais sintetizar"},
+ {id:"escrita",icone:"✍️",nome:"Escritora de mensagens",desc:"Escreve mensagem profissional, cobrança educada, convite e agradecimento.",exemplo:"“escreve uma mensagem cobrando um cliente”",chaves:"escrever escrita mensagem texto carta email whatsapp convite cobranca agradecimento"},
+ {id:"anuncio",icone:"📣",nome:"Criadora de anúncios",desc:"Cria anúncio com benefício, preço, urgência e chamada para pedir.",exemplo:"“cria anúncio da pizza grande por 79,90”",chaves:"anuncio propaganda post legenda divulgacao oferta promocao vender produto"},
+ {id:"financas",icone:"💰",nome:"Finanças e lucro",desc:"Calcula sobra, margem, lucro e quanto guardar.",exemplo:"“finanças ganho 5000 gasto 3200”",chaves:"financas dinheiro lucro margem custo preco orcamento guardar economizar faturamento"},
+ {id:"compras",icone:"🛒",nome:"Compras inteligentes",desc:"Compara preço por quilo/litro/unidade e acha o mais barato de verdade.",exemplo:"“compara 5kg por 25 com 10kg por 45”",chaves:"compras comprar comparador comparar preco quilo litro unidade barato mercado"},
+ {id:"habitos",icone:"🌱",nome:"Hábitos e rotina",desc:"Cria hábitos, marca o dia e mostra sua sequência.",exemplo:"“cria hábito beber água”",chaves:"habito habitos rotina todo dia disciplina saude exercicio agua leitura"},
+ {id:"estudo",icone:"🎓",nome:"Estudos e flashcards",desc:"Cria cartões de pergunta e resposta e testa você.",exemplo:"“cria flashcard capital do Brasil | Brasília”",chaves:"estudo estudar flashcard flashcards prova aprender revisao memoria"},
+ {id:"codigo",icone:"💻",nome:"Ajudante de código",desc:"Explica erro, monta checklist e modelos simples de HTML/JavaScript.",exemplo:"“me ajuda com código JavaScript”",chaves:"codigo programacao programar javascript html css erro bug site sistema"},
+ {id:"reuniao",icone:"🤝",nome:"Reuniões e decisões",desc:"Transforma anotações em decisões, tarefas e responsáveis.",exemplo:"“organiza reunião: decisão abrir sexta; tarefa comprar queijo”",chaves:"reuniao reunioes ata decisao decisoes pauta responsavel"},
+ {id:"viagem",icone:"🧳",nome:"Viagens e roteiros",desc:"Checklist, roteiro por dias e o que não esquecer.",exemplo:"“planeja viagem para Caldas Novas por 3 dias”",chaves:"viagem viajar roteiro passeio hotel mala destino ferias"},
+ {id:"conteudo",icone:"🎬",nome:"Ideias de conteúdo",desc:"Ideias de vídeo, gancho, roteiro curto e legenda.",exemplo:"“ideia de vídeo para vender pizza”",chaves:"conteudo video tiktok youtube reels roteiro legenda gancho postar"},
+ {id:"decisao",icone:"⚖️",nome:"Comparadora de decisões",desc:"Compara opções por custo, tempo, risco e ganho.",exemplo:"“decisão entre comprar moto ou carro”",chaves:"decisao decidir escolher escolha comparar opcoes vale a pena"},
+ {id:"briefing",icone:"☀️",nome:"Resumo do dia",desc:"Mostra tarefas, lembretes, metas, hábitos e próximo passo.",exemplo:"“resumo do meu dia”",chaves:"briefing resumo dia hoje agenda prioridades comecar"},
+ {id:"buscamemoria",icone:"🧠",nome:"Busca na memória",desc:"Procura nas memórias, metas, projetos e notas que você ensinou.",exemplo:"“procura na memória pizza”",chaves:"procura memoria lembrar busca lembrar guardado anotado"},
+ {id:"automacao",icone:"🤖",nome:"Automações da Luna",desc:"Rotinas locais: resumo ao abrir, cobrança de metas e lembretes.",exemplo:"“liga automações”",chaves:"automacao automatizar rotina automatico sozinha iniciativa lembrar sempre"}
+
 ];
 function habilidadePorId(id){ for(var i=0;i<CATALOGO.length;i++) if(CATALOGO[i].id===id) return CATALOGO[i]; return null; }
 function temHabilidade(id){ return !!(S.habilidades && S.habilidades[id]); }
@@ -1006,9 +1029,168 @@ function habRelogio(bruto,t){
   }
   return "Me fala a cidade: Nova York, Londres, Lisboa, Tóquio, Dubai, Paris… 🌍 Ex.: “que horas são em Londres?”";
 }
-var EXECUTORES={calculadora:habCalculadora,lembretes:habLembretes,tarefas:habTarefas,conversor:habConversor,foco:habFoco,calma:habCalma,ingles:habIngles,senha:habSenha,sorteio:habSorteio,tabuada:habTabuada,historias:habHistorias,negocio:habNegocio,motivacao:habMotivacao,relogio:habRelogio};
+/* ---------- pacote de evoluções tipo Muse (local, sem fingir nuvem) ---------- */
+function textoDepois(bruto,regex){ var m=bruto.match(regex); return m?m[1].trim().replace(/[.!?]$/,""):""; }
+function habPlanejador(bruto,t){
+  var alvo=textoDepois(bruto,/(?:plano|planeja|planejar|estrategia)(?:\s+para|\s+pra|\s+de)?\s+(.+)/i)||"seu objetivo";
+  return "🗺️ Plano simples para "+alvo+":\n1) Defina o resultado em uma frase e uma data.\n2) Liste o que já tem e o que falta (dinheiro, tempo, material, ajuda).\n3) Faça hoje o menor passo possível, em até 30 minutos.\n4) Repita o passo principal todo dia e anote o resultado.\n5) No fim da semana, compare: deu lucro/avanço? Ajuste uma coisa só.\n\n⚠️ Risco principal: querer fazer tudo de uma vez. Próximo passo agora: me fala “cria meta "+alvo+"” que eu acompanho com você.";
+}
+function habMetas(bruto,t){
+  var m;
+  if(/minhas metas|lista.*metas|metas/.test(t)&&!/cria|nova meta|avancei|conclu/.test(t)){
+    if(!S.metas.length)return "Nenhuma meta ainda 🎯 Fala: “cria meta juntar 3000 reais”.";
+    return "Suas metas 🎯\n"+S.metas.map(function(x,i){return (x.feita?"✔️ ":"⬜ ")+(i+1)+". "+x.texto+" — "+(x.progresso||0)+"%";}).join("\n");
+  }
+  m=bruto.match(/(?:cria|nova|adiciona)\s+meta\s+(.+)/i);
+  if(m){S.metas.push({texto:m[1].trim(),progresso:0,feita:false,quando:Date.now()});salvar();return "🎯 Meta criada: "+m[1].trim()+"\nQuando avançar, fala “avancei na meta” e eu subo seu progresso.";}
+  if(/avancei|progredi|conclui|terminei/.test(t)&&S.metas.length){
+    var aberta=null;S.metas.forEach(function(x){if(!x.feita)aberta=x;});
+    if(aberta){aberta.progresso=/conclui|terminei/.test(t)?100:Math.min(100,(aberta.progresso||0)+25);aberta.feita=aberta.progresso>=100;salvar();return (aberta.feita?"🏆 Meta concluída: ":"📈 Progresso atualizado: ")+aberta.texto+" — "+aberta.progresso+"%.";}
+  }
+  return "Me fala: “cria meta …”, “minhas metas” ou “avancei na meta” 🎯";
+}
+function habProjetos(bruto,t){
+  var m=bruto.match(/(?:cria|novo|adiciona)\s+projeto\s+(.+)/i);
+  if(m){S.projetos.push({texto:m[1].trim(),status:"começando",quando:Date.now()});salvar();return "📁 Projeto guardado: "+m[1].trim()+"\nPróximo passo: me pede “faz um plano para "+m[1].trim()+"”.";}
+  if(!S.projetos.length)return "Nenhum projeto guardado 📁 Fala: “cria projeto …”.";
+  return "Seus projetos 📁\n"+S.projetos.map(function(x,i){return (i+1)+". "+x.texto+" — "+x.status;}).join("\n");
+}
+function habPesquisa(bruto,t){
+  var tema=textoDepois(bruto,/(?:pesquisa|pesquisar|investiga|investigar)(?:\s+sobre)?\s+(.+)/i)||"esse assunto";
+  var q=encodeURIComponent(tema);
+  return "🔎 Pesquisa guiada sobre "+tema+":\n1) Pergunta principal: o que você quer decidir com isso?\n2) Confira pelo menos 2 fontes diferentes e a data.\n3) Separe fato, opinião e propaganda.\n4) Anote preço/custo/risco antes de decidir.\n\nFontes para abrir:\n• Google: https://www.google.com/search?q="+q+"\n• YouTube: https://www.youtube.com/results?search_query="+q+"\n• Wikipédia: https://pt.wikipedia.org/wiki/Especial:Pesquisar?search="+q+"\n\nEu não invento resultado: depois de abrir, cola aqui o trecho que eu resumo e comparo.";
+}
+function habResumo(bruto,t){
+  var texto=textoDepois(bruto,/(?:resume|resumir|resumo)(?:\s+isso)?\s*[:\-]\s*([\s\S]+)/i);
+  if(!texto||texto.length<80)return "Cola o texto assim: “resume: [texto completo]” 📝 Eu tiro os pontos principais sem inventar.";
+  var frases=texto.replace(/\s+/g," ").split(/(?<=[.!?])\s+/).filter(function(x){return x.length>25;});
+  var pontos=frases.slice(0,5);
+  return "📝 Resumo em pontos:\n"+pontos.map(function(x){return "• "+x.trim();}).join("\n")+"\n\nFrases analisadas: "+frases.length+". Quer que eu guarde? Fala “aprende que …”.";
+}
+function habEscrita(bruto,t){
+  var nome=S.perfil.nome||"Brendo";
+  if(/cobrando|cobranca|cobrar/.test(t))return "✍️ Mensagem pronta:\n“Olá! Passando só para lembrar do valor que ficou pendente. Se já pagou, me manda o comprovante para eu baixar aqui. Se precisar, a gente combina a melhor forma. Obrigado!”";
+  if(/convite|convidando/.test(t))return "✍️ Convite pronto:\n“Olá! Quero te convidar para conhecer nosso trabalho. Preparamos tudo com capricho e vai ser um prazer te receber. Me chama aqui que eu te passo os detalhes.”";
+  if(/agradec/.test(t))return "✍️ Agradecimento pronto:\n“Obrigado pela confiança! Fico feliz em atender você. Qualquer coisa, é só chamar. Volte sempre!”";
+  var alvo=textoDepois(bruto,/(?:escreve|escrever|cria)\s+(?:uma\s+)?(?:mensagem|texto|carta|email)(?:\s+para|\s+pra)?\s+(.+)/i)||"a pessoa";
+  return "✍️ Mensagem para "+alvo+":\n“Olá! Tudo bem? Estou entrando em contato para falar sobre "+alvo+". Quero resolver da melhor forma e fico à disposição para conversar. Obrigado!”\nQuer mais formal, mais curta ou com preço/data? Me fala o detalhe.";
+}
+function habAnuncio(bruto,t){
+  var produto=textoDepois(bruto,/(?:anuncio|anúncio|propaganda|post|legenda)(?:\s+da|\s+do|\s+de|\s+para)?\s+(.+)/i)||"seu produto";
+  return "📣 Anúncio pronto:\n🔥 "+produto.charAt(0).toUpperCase()+produto.slice(1)+"!\nQualidade de verdade, feito com capricho e preço justo.\n✅ Peça agora pelo WhatsApp\n⏰ Aproveite hoje, porque acaba rápido!\n\n#promoção #qualidade #peçaagora\nQuer outra versão mais engraçada, mais chique ou só para status?";
+}
+function numeroMoeda(t,rotulo){var m=t.match(new RegExp("(?:"+rotulo+")"+"[^0-9]*([0-9]+(?:[.,][0-9]+)?)"));return m?parseFloat(m[1].replace(",",".")):null;}
+function habFinancas(bruto,t){
+  var ganho=numeroMoeda(t,"ganho|faturamento|recebi|vendi"), gasto=numeroMoeda(t,"gasto|gastei|custo|despesa");
+  var preco=numeroMoeda(t,"preco|preço|vendo por"), custo=numeroMoeda(t,"custo");
+  if(preco!==null&&custo!==null){var lucro=preco-custo;return "💰 Conta do lucro:\nPreço R$ "+fmtNum(preco)+" − custo R$ "+fmtNum(custo)+" = lucro R$ "+fmtNum(lucro)+" por venda ("+fmtNum(preco?lucro/preco*100:0)+"% de margem).";}
+  if(ganho!==null&&gasto!==null){var sobra=ganho-gasto;return "💰 Suas finanças:\nEntrou R$ "+fmtNum(ganho)+"\nSaiu R$ "+fmtNum(gasto)+"\nSobra R$ "+fmtNum(sobra)+" ("+fmtNum(ganho?sobra/ganho*100:0)+"% do que entrou).\nSugestão simples: guarde primeiro 10% (R$ "+fmtNum(ganho*0.1)+") e só depois gaste o resto.";}
+  return "Me passa assim: “finanças ganho 5000 gasto 3200” ou “preço 79,90 custo 29,64” 💰";
+}
+function habCompras(bruto,t){
+  var itens=[],re=/(\d+(?:[.,]\d+)?)\s*(kg|g|l|ml|unidades?|un)\s*(?:por|a|custa)?\s*(?:r\$\s*)?(\d+(?:[.,]\d+)?)/gi,m;
+  while((m=re.exec(t))){var q=parseFloat(m[1].replace(",",".")),u=m[2],preco=parseFloat(m[3].replace(",","."));var base=q;if(u==="g"||u==="ml")base=q/1000;itens.push({q:q,u:u,preco:preco,unit:preco/base});}
+  if(itens.length<2)return "Compara assim: “compara 5kg por 25 com 10kg por 45” 🛒 Eu calculo o preço por quilo/litro/unidade.";
+  itens.sort(function(a,b){return a.unit-b.unit;});
+  return "🛒 Comparação de verdade:\n"+itens.map(function(x,i){return (i===0?"🏆 ":"")+fmtNum(x.q)+x.u+" por R$ "+fmtNum(x.preco)+" = R$ "+fmtNum(x.unit)+" por "+(x.u==="kg"||x.u==="g"?"kg":x.u==="l"||x.u==="ml"?"litro":"unidade");}).join("\n")+"\nMais barato: o primeiro. Confira validade e se vai usar tudo antes de vencer.";
+}
+function habHabitos(bruto,t){
+  var m=bruto.match(/(?:cria|novo|adiciona)\s+(?:habito|hábito)\s+(.+)/i);
+  if(m){S.habitos.push({texto:m[1].trim(),dias:0,ultimo:""});salvar();return "🌱 Hábito criado: "+m[1].trim()+"\nQuando fizer, fala “fiz o hábito "+m[1].trim()+"”.";}
+  if(/fiz|marquei|cumpri/.test(t)&&S.habitos.length){
+    var hoje=new Date().toDateString(),h=S.habitos[S.habitos.length-1];
+    S.habitos.forEach(function(x){if(t.indexOf(norm(x.texto).split(" ")[0])>=0)h=x;});
+    if(h.ultimo!==hoje){h.dias=(h.dias||0)+1;h.ultimo=hoje;salvar();}
+    return "🌱 Marcado: "+h.texto+" — "+h.dias+" dia(s) cumprido(s). Um dia de cada vez.";
+  }
+  if(!S.habitos.length)return "Nenhum hábito ainda 🌱 Fala: “cria hábito beber água”.";
+  return "Seus hábitos 🌱\n"+S.habitos.map(function(x){return "• "+x.texto+" — "+(x.dias||0)+" dia(s)";}).join("\n");
+}
+function habEstudo(bruto,t){
+  var m=bruto.match(/(?:cria|novo)\s+flashcard\s+(.+?)\s*\|\s*(.+)/i);
+  if(m){S.flashcards.push({pergunta:m[1].trim(),resposta:m[2].trim()});salvar();return "🎓 Flashcard guardado ("+S.flashcards.length+"). Fala “me testa” que eu pergunto.";}
+  if(/me testa|testa|revisar|revisao/.test(t)){
+    if(!S.flashcards.length)return "Cria um primeiro: “cria flashcard capital do Brasil | Brasília” 🎓";
+    var c=sorteia(S.flashcards);S.quiz={pergunta:c.pergunta,respostaTexto:c.resposta};salvar();
+    return "🎓 Pergunta: "+c.pergunta+"\nResponde do seu jeito; depois fala “mostra a resposta”.";
+  }
+  if(/mostra a resposta/.test(t)&&S.quiz&&S.quiz.respostaTexto){var r=S.quiz.respostaTexto;S.quiz=null;salvar();return "🎓 Resposta: "+r;}
+  return "Estudo comigo 🎓 Cria cartão: “cria flashcard pergunta | resposta”. Depois: “me testa”.";
+}
+function habCodigo(bruto,t){
+  if(/erro|bug|nao funciona|quebrou/.test(t))return "💻 Vamos caçar o erro sem chute:\n1) Copia a mensagem exata do erro.\n2) Me diz em qual tela/botão acontece.\n3) Testa fechar e abrir.\n4) Confere se mudou preço/configuração antes.\n5) Não apaga dados antes de salvar cópia.\nCola o erro aqui que eu explico em português simples.";
+  if(/html|botao|botão/.test(t))return "💻 Modelo simples de botão:\n<button onclick=\"alert('Funcionou!')\">Testar</button>\nTroca o texto e a ação. Quer botão de WhatsApp, salvar ou abrir tela?";
+  return "💻 Posso ajudar com código: explica o erro, monta botão/tela simples e faz checklist antes de publicar. Me fala o que quer construir ou cola o erro.";
+}
+function habReuniao(bruto,t){
+  var texto=textoDepois(bruto,/(?:organiza|organizar)\s+(?:a\s+)?reuni[aã]o\s*[:\-]\s*([\s\S]+)/i);
+  if(!texto)return "Cola assim: “organiza reunião: decisão abrir sexta; tarefa comprar queijo; responsável Brendo” 🤝";
+  var partes=texto.split(/;|\n/).map(function(x){return x.trim();}).filter(Boolean);
+  return "🤝 Reunião organizada:\n"+partes.map(function(x){return (/decis/i.test(x)?"✅ Decisão: ":/tarefa|respons/i.test(x)?"📌 Ação: ":"• ")+x.replace(/^(decis[aã]o|tarefa|respons[aá]vel)\s*:?\s*/i,"");}).join("\n")+"\nPróximo passo: colocar data em cada ação.";
+}
+function habViagem(bruto,t){
+  var destino=textoDepois(bruto,/(?:viagem|viajar|roteiro)(?:\s+para|\s+pra)?\s+(.+?)(?:\s+por\s+\d+\s+dias?)?$/i)||"seu destino";
+  var m=t.match(/(\d+)\s*dias?/),dias=m?parseInt(m[1],10):2;
+  var linhas=[];for(var i=1;i<=Math.min(dias,7);i++)linhas.push("Dia "+i+": "+(i===1?"chegar, reconhecer o lugar e descansar":i===dias?"passeio leve, compras e volta sem correria":"passeio principal de manhã e lugar famoso à tarde"));
+  return "🧳 Viagem para "+destino+" ("+dias+" dia(s)):\n"+linhas.join("\n")+"\n\nNão esquecer: documento, carregador, remédio, roupa extra, dinheiro/cartão e endereço salvo no celular.";
+}
+function habConteudo(bruto,t){
+  var tema=textoDepois(bruto,/(?:video|vídeo|conteudo|conteúdo|reels|tiktok)(?:\s+para|\s+pra|\s+de)?\s+(.+)/i)||"seu produto";
+  return "🎬 Ideia de vídeo para "+tema+":\n0–2s gancho: “Você tá fazendo isso errado…”\n2–8s mostra o problema de perto.\n8–20s mostra a solução/produto funcionando.\nFinal: preço, benefício e “chama no WhatsApp”.\nLegenda: "+tema+" sem complicação 👇 Salva pra não esquecer.\nRegra de ouro: produto exato do anúncio e rótulo de IA quando for IA.";
+}
+function habDecisao(bruto,t){
+  var m=bruto.match(/decis[aã]o\s+entre\s+(.+?)\s+ou\s+(.+)/i)||bruto.match(/escolher\s+entre\s+(.+?)\s+ou\s+(.+)/i);
+  if(!m)return "Me fala: “decisão entre comprar moto ou carro” ⚖️ Eu comparo custo, tempo, risco e ganho.";
+  return "⚖️ Comparando "+m[1].trim()+" × "+m[2].trim()+":\n• Custo total: qual sai mais barato contando manutenção?\n• Tempo: qual resolve mais rápido?\n• Risco: qual dá menos dor de cabeça se der errado?\n• Ganho: qual ajuda mais sua meta?\n• Teste: dá para testar pequeno antes de gastar tudo?\nMe passa preço e uso de cada um que eu dou nota e recomendo sem chute.";
+}
+function habBriefing(){
+  var tarefas=S.tarefas.filter(function(x){return !x.feita;}),lemb=S.lembretes.filter(function(x){return !x.feito;}),metas=S.metas.filter(function(x){return !x.feita;});
+  return "☀️ Resumo do seu dia, "+(S.perfil.nome||"Brendo")+":\n• Tarefas abertas: "+tarefas.length+(tarefas[0]?" — primeira: "+tarefas[0].texto:"")+"\n• Lembretes pendentes: "+lemb.length+(lemb[0]?" — próximo: "+lemb[0].texto:"")+"\n• Metas ativas: "+metas.length+(metas[0]?" — "+metas[0].texto+" ("+(metas[0].progresso||0)+"%)":"")+"\n• Hábitos: "+S.habitos.length+"\n• Projetos: "+S.projetos.length+"\n\nPróximo passo: faz a primeira tarefa pequena agora. Eu acompanho.";
+}
+function habBuscaMemoria(bruto,t){
+  var alvo=textoDepois(bruto,/(?:procura|buscar|busca)(?:\s+na\s+memoria|\s+na\s+memória)?\s+(.+)/i)||"";
+  var a=norm(alvo),achados=[];
+  S.memorias.forEach(function(x){if(norm(x.texto).indexOf(a)>=0)achados.push("🧠 "+x.texto);});
+  S.metas.forEach(function(x){if(norm(x.texto).indexOf(a)>=0)achados.push("🎯 Meta: "+x.texto);});
+  S.projetos.forEach(function(x){if(norm(x.texto).indexOf(a)>=0)achados.push("📁 Projeto: "+x.texto);});
+  S.tarefas.forEach(function(x){if(norm(x.texto).indexOf(a)>=0)achados.push("✅ Tarefa: "+x.texto);});
+  return achados.length?"Achei na minha memória:\n"+achados.slice(0,10).join("\n"):"Procurei e não achei “"+alvo+"” na memória, metas, projetos ou tarefas.";
+}
+function habAutomacao(bruto,t){
+  S.iniciativa=true;salvar();
+  var opt=document.getElementById("optIniciativa");if(opt)opt.checked=true;
+  return "🤖 Automações ligadas neste aparelho:\n• Puxo assunto quando você fica parado\n• Lembro lembretes e foco na hora\n• Mostro resumo do dia quando pedir\n• Guardo metas/projetos/hábitos e acompanho\nLimite honesto: com o celular fechado/sem abrir a Luna, eu não mando mensagem sozinha para fora.";
+}
+function instalarPacoteMuse(){
+  var novas=0;
+  CATALOGO.forEach(function(h){if(!temHabilidade(h.id)){S.habilidades[h.id]={instaladaEm:Date.now(),versao:1};novas++;}});
+  S.pacoteMuse=true;S.xp=(S.xp||0)+novas*20;salvar();renderHabilidades();atualizaStatus();atualizaBarras();
+  return novas;
+}
+
+var EXECUTORES={calculadora:habCalculadora,lembretes:habLembretes,tarefas:habTarefas,conversor:habConversor,foco:habFoco,calma:habCalma,ingles:habIngles,senha:habSenha,sorteio:habSorteio,tabuada:habTabuada,historias:habHistorias,negocio:habNegocio,motivacao:habMotivacao,relogio:habRelogio,planejador:habPlanejador,metas:habMetas,projetos:habProjetos,pesquisa:habPesquisa,resumo:habResumo,escrita:habEscrita,anuncio:habAnuncio,financas:habFinancas,compras:habCompras,habitos:habHabitos,estudo:habEstudo,codigo:habCodigo,reuniao:habReuniao,viagem:habViagem,conteudo:habConteudo,decisao:habDecisao,briefing:habBriefing,buscamemoria:habBuscaMemoria,automacao:habAutomacao};
 /* Ela percebe o que ele quer, procura a habilidade, instala se faltar e já usa. */
 function detectarHabilidade(bruto,t){
+  if(/resumo do (meu )?dia|briefing|prioridades de hoje/.test(t)) return "briefing";
+  if(/procura na memoria|busca na memoria/.test(t)) return "buscamemoria";
+  if(/liga automac|automacoes|automatiza/.test(t)) return "automacao";
+  if(/cria meta|minhas metas|avancei na meta|nova meta/.test(t)) return "metas";
+  if(/cria projeto|meus projetos|novo projeto/.test(t)) return "projetos";
+  if(/viagem para|planeja viagem|roteiro para|quero viajar para/.test(t)) return "viagem";
+  if(/faz um plano|planeja|plano para|estrategia para/.test(t)) return "planejador";
+  if(/pesquisa sobre|pesquisar|investiga/.test(t)) return "pesquisa";
+  if(/^resume[:\-]|resumir/.test(t)) return "resumo";
+  if(/escreve.*(mensagem|texto|carta|email)|mensagem cobrando/.test(t)) return "escrita";
+  if(/cria anuncio|faz anuncio|anuncio d|legenda para/.test(t)) return "anuncio";
+  if(/financas|ganho .*gasto|preco .*custo|margem|lucro/.test(t)) return "financas";
+  if(/compara .*kg|compara .*litro|mais barato.*kg/.test(t)) return "compras";
+  if(/cria habito|meus habitos|fiz o habito/.test(t)) return "habitos";
+  if(/flashcard|me testa|mostra a resposta/.test(t)) return "estudo";
+  if(/ajuda com codigo|erro no codigo|programacao|javascript/.test(t)) return "codigo";
+  if(/organiza reuniao/.test(t)) return "reuniao";
+  if(/planeja viagem|viagem para|roteiro para/.test(t)) return "viagem";
+  if(/ideia de video|roteiro de video|conteudo para/.test(t)) return "conteudo";
+  if(/decisao entre|escolher entre/.test(t)) return "decisao";
   if(/quanto (e|eh|da)|calcula|troco de|\d\s*%\s*de|\d\s*[-+*/x]\s*\d/.test(t)) return "calculadora";
   if(/me lembra|lembrete|me avisa (daqui|as|às)/.test(t)) return "lembretes";
   if(/adiciona na lista|coloca na lista|anota na lista|minha lista|lista de (tarefas|compras)|risca /.test(t)) return "tarefas";
@@ -1037,6 +1219,10 @@ function usarHabilidade(id,bruto,t){
 /* comandos de evoluir / instalar pelo chat */
 function comandoHabilidades(bruto,t){
   var nome=S.perfil.nome||"Brendo";
+  if(/instala todas|todas as evolucoes|pacote muse|evolucoes do muse|tudo que.*muse/.test(t)){
+    var novas=instalarPacoteMuse();
+    return "✨ Pacote de evoluções instalado em mim, "+nome+"! "+(novas?novas+" habilidade(s) nova(s).":"Eu já tinha todas.")+" Agora tenho "+qtdHabilidades()+" habilidades: planejar, metas, projetos, pesquisa guiada, resumo, escrita, anúncio, finanças, compras, hábitos, estudo, código, reunião, viagem, conteúdo, decisão, resumo do dia e automações. Testa: “resumo do meu dia”.";
+  }
   if(/minhas habilidades|o que voce sabe fazer|suas habilidades|catalogo|loja de habilidades|quais habilidades/.test(t)){
     var inst=CATALOGO.filter(function(h){return temHabilidade(h.id);});
     var disp=CATALOGO.filter(function(h){return !temHabilidade(h.id);});
@@ -1233,7 +1419,7 @@ function responde(bruto){
     return "Consigo sim, "+nome+" 💜 Vou me atualizar agora, ligar minha voz e falar com você em voz alta. Só um instantinho…";
   }
   // resposta do treino de tabuada
-  if(S.quiz && /^-?\d+$/.test(t)){
+  if(S.quiz && typeof S.quiz.resposta==="number" && /^-?\d+$/.test(t)){
     var acertou=parseInt(t,10)===S.quiz.resposta;
     var perguntaQuiz=S.quiz.pergunta, respostaQuiz=S.quiz.resposta;
     S.quiz=null;
@@ -1390,6 +1576,8 @@ document.getElementById("btnAssunto").addEventListener("click",puxaAssunto);
 document.getElementById("btnSurpresa").addEventListener("click",function(){ elaFala(sorteia(surpresas)); });
 document.getElementById("btnMemorias").addEventListener("click",function(){ trocarAba("memoria"); });
 document.getElementById("btnHabilidades").addEventListener("click",function(){ trocarAba("habilidades"); });
+var btnEvMuse=document.getElementById("btnEvolucoesMuse"); if(btnEvMuse) btnEvMuse.addEventListener("click",function(){ var n=instalarPacoteMuse(); trocarAba("conversa"); elaFala("✨ Instalei todas as evoluções em mim! "+(n?n+" nova(s). ":"")+"Agora tenho "+qtdHabilidades()+" habilidades. Pede “resumo do meu dia”, “faz um plano para…” ou “cria meta…”.",true); });
+var btnPacote=document.getElementById("btnInstalarPacoteMuse"); if(btnPacote) btnPacote.addEventListener("click",function(){ var n=instalarPacoteMuse(); elaFala("✨ Pacote Muse instalado: "+qtdHabilidades()+" habilidades no total. Evolução: "+nivelEvolucao().nome+".",true); });
 var buscaHab=document.getElementById("buscaHabilidade");
 if(buscaHab) buscaHab.addEventListener("input",renderHabilidades);
 document.getElementById("btnDiario").addEventListener("click",function(){
