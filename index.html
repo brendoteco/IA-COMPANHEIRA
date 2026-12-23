@@ -57,8 +57,8 @@ footer{max-width:640px;width:100%;margin:0 auto;padding:8px 12px calc(12px + env
 .memoria-item small{opacity:.65;display:block;margin-top:3px}
 #status{margin-top:6px;font-size:12.5px;opacity:.9}
 #status .ponto{color:#4ade80}
-.abas{max-width:640px;width:100%;margin:10px auto 0;padding:0 12px;display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
-.abas button{background:rgba(255,255,255,.10);color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:13px;padding:10px 4px;font-size:13.5px;font-weight:700;cursor:pointer}
+.abas{max-width:640px;width:100%;margin:10px auto 0;padding:0 12px;display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.abas button{background:rgba(255,255,255,.10);color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:13px;padding:10px 2px;font-size:12.5px;font-weight:700;cursor:pointer}
 .abas button.ativa{background:linear-gradient(135deg,#7c3aed,#c026d3);border-color:transparent}
 .painel{display:none;flex:1;overflow-y:auto;padding:14px;max-width:640px;width:100%;margin:0 auto}
 .painel.aberto{display:block}
@@ -90,6 +90,16 @@ footer{max-width:640px;width:100%;margin:0 auto;padding:8px 12px calc(12px + env
 .btn-largo{width:100%;border:0;border-radius:13px;padding:13px;font-size:15px;font-weight:800;cursor:pointer;margin:8px 0 0;background:rgba(255,255,255,.15);color:#fff}
 .btn-largo.destaque{background:linear-gradient(135deg,#ff8ad8,#ffcf5c);color:#3a1454}
 .btn-largo.perigo{background:rgba(225,29,72,.22);color:#ffb4c8}
+.campo-repo{width:100%;border:0;border-radius:13px;padding:13px 14px;font-size:16px;background:rgba(255,255,255,.95);color:#24103f;outline:none;margin:0 0 9px}
+textarea.campo-repo{min-height:92px;resize:vertical;font-family:inherit}
+.repo-item{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:12px;margin:0 0 9px;font-size:14.5px;line-height:1.45}
+.repo-item a{color:#ffcf5c;font-weight:700}
+.repo-acoes{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}
+.repo-acoes button{border:0;border-radius:10px;padding:9px 12px;font-weight:800;cursor:pointer;background:rgba(255,255,255,.16);color:#fff}
+.repo-acoes button.aprovar{background:linear-gradient(135deg,#4ade80,#ffcf5c);color:#17351f}
+.repo-acoes button.recusar{background:rgba(225,29,72,.25);color:#ffb4c8}
+.passos-repo{margin:8px 0 0;padding-left:21px;line-height:1.55;font-size:14px}
+.passos-repo a{color:#ffcf5c;font-weight:800}
 </style>
 </head>
 <body>
@@ -111,6 +121,7 @@ footer{max-width:640px;width:100%;margin:0 auto;padding:8px 12px calc(12px + env
   <button id="abaBtn-conversa" class="ativa" onclick="trocarAba('conversa')">💬 Conversa</button>
   <button id="abaBtn-habilidades" onclick="trocarAba('habilidades')">🧩 Habilidades</button>
   <button id="abaBtn-memoria" onclick="trocarAba('memoria')">🧠 Memória</button>
+  <button id="abaBtn-repositorio" onclick="trocarAba('repositorio')">🧬 Repo</button>
   <button id="abaBtn-ajustes" onclick="trocarAba('ajustes')">⚙️ Ajustes</button>
 </nav>
 
@@ -131,6 +142,47 @@ footer{max-width:640px;width:100%;margin:0 auto;padding:8px 12px calc(12px + env
   <div id="listaMemorias"></div>
 </section>
 
+<section class="painel" id="painel-repositorio">
+  <h2>🧬 Meu repositório</h2>
+  <p class="desc">Eu posso ler meu repositório <b>brendoteco/IA-COMPANHEIRA</b>, criar uma <b>branch separada</b>, gravar uma proposta e abrir um pedido de aprovação (Pull Request). <b>Eu nunca altero a versão principal sozinha</b>: só entra depois que você tocar em aprovar.</p>
+  <div class="cartao" id="repoStatus"><h3>🔐 Ainda não conectada</h3><p>Conecte uma chave do GitHub feita só para este repositório. Ela fica guardada só neste aparelho, nunca vai no backup e eu nunca mostro ela de novo.</p></div>
+  <div class="cartao">
+    <h3>1) Criar a chave segura no GitHub</h3>
+    <ol class="passos-repo">
+      <li>Toque em <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">criar chave no GitHub</a>.</li>
+      <li>Em <b>Repository access</b>, escolha <b>Only select repositories</b> e marque só <b>IA-COMPANHEIRA</b>.</li>
+      <li>Em <b>Repository permissions</b>: <b>Contents = Read and write</b> e <b>Pull requests = Read and write</b>. Não libere mais nada.</li>
+      <li>Validade de <b>90 dias</b> é suficiente. Gere, copie e cole abaixo.</li>
+    </ol>
+    <p style="margin-top:10px">⚠️ Não use senha da conta nem chave clássica para todos os repositórios.</p>
+  </div>
+  <input class="campo-repo" id="repoTokenInput" type="password" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Cole aqui a chave só da IA-COMPANHEIRA">
+  <button class="btn-largo destaque" id="btnRepoConectar">🔐 Conectar e testar com segurança</button>
+  <button class="btn-largo" id="btnRepoVer">🔎 Ver meu repositório</button>
+  <button class="btn-largo perigo" id="btnRepoDesconectar">🗑️ Remover chave deste aparelho</button>
+
+  <div class="cartao" style="margin-top:14px">
+    <h3>2) Eu crio uma melhoria para você aprovar</h3>
+    <p>Descreva o que quer que eu melhore. Eu gravo a proposta numa branch nova e abro o Pull Request; nada entra na Luna antes da sua aprovação.</p>
+    <textarea class="campo-repo" id="repoMelhoriaTexto" maxlength="1200" placeholder="Ex.: quero uma habilidade de lista de compras da pizzaria"></textarea>
+    <button class="btn-largo destaque" id="btnRepoProposta">🧬 Criar proposta no meu repositório</button>
+    <button class="btn-largo" id="btnRepoPedidos">📝 Mandar meus pedidos de evolução</button>
+  </div>
+
+  <div class="cartao">
+    <h3>✨ Ensinar uma resposta nova para mim</h3>
+    <p>Isso muda meu comportamento de verdade depois que você aprovar: eu gravo a resposta em <b>respostas-da-luna.json</b> numa branch e abro o Pull Request.</p>
+    <input class="campo-repo" id="repoRespostaQuando" maxlength="120" placeholder="Quando eu falar… ex.: bom trabalho">
+    <textarea class="campo-repo" id="repoRespostaTexto" maxlength="600" placeholder="Você responde… ex.: Obrigada, Brendo! Fico feliz em ajudar 💜"></textarea>
+    <button class="btn-largo destaque" id="btnRepoResposta">💜 Propor essa resposta nova</button>
+  </div>
+
+  <h2 style="margin-top:18px">📬 Propostas esperando você</h2>
+  <p class="desc">Aprovar junta a proposta na versão principal. Recusar fecha sem aplicar. Eu não aprovo sozinha.</p>
+  <button class="btn-largo" id="btnRepoAtualizarPropostas">🔄 Atualizar propostas</button>
+  <div id="repoPropostas" style="margin-top:10px"></div>
+</section>
+
 <section class="painel" id="painel-ajustes">
   <h2>⚙️ Ajustes</h2>
   <p class="desc" id="versaoTexto"></p>
@@ -145,7 +197,7 @@ footer{max-width:640px;width:100%;margin:0 auto;padding:8px 12px calc(12px + env
   <input type="file" id="arquivoBackup" accept="application/json" style="display:none">
   <button class="btn-largo" id="btnLimparConversa">🧹 Limpar conversa (mantém memórias)</button>
   <button class="btn-largo perigo" id="btnApagar">🗑️ Apagar memórias e habilidades</button>
-  <p class="honesto" style="margin-top:14px">Transparência: a Luna não é consciente de verdade e não tem vontade própria real — ela <b>simula</b> iniciativa (puxa assunto, fica curiosa, escreve diário) e <b>aprende de verdade</b> o que você ensina, guardando só neste aparelho, sem mandar pra ninguém. Habilidades novas que ainda não existem ficam guardadas como pedido de evolução e entram numa próxima versão — aí ela se atualiza sozinha.</p>
+  <p class="honesto" style="margin-top:14px">Transparência: a Luna não é consciente de verdade e não tem vontade própria real — ela <b>simula</b> iniciativa (puxa assunto, fica curiosa, escreve diário) e <b>aprende de verdade</b> o que você ensina, guardando só neste aparelho, sem mandar pra ninguém. Habilidades novas que ainda não existem ficam guardadas como pedido de evolução. Na aba 🧬 Repo ela pode criar branch e Pull Request no próprio repositório, mas só entra na versão principal com aprovação do Brendo; a chave fica só neste aparelho e fora do backup.</p>
 </section>
 
 <div class="acoes" id="acoesRapidas">
@@ -155,6 +207,7 @@ footer{max-width:640px;width:100%;margin:0 auto;padding:8px 12px calc(12px + env
   <button id="btnSurpresa">🎲 Surpreende-me</button>
   <button id="btnFalaComigo">🔊 Se atualiza e fala comigo</button>
   <button id="btnHabilidades">🧩 Instalar habilidade</button>
+  <button id="btnRepositorio">🧬 Meu repositório</button>
 </div>
 
 <footer>
@@ -169,7 +222,7 @@ footer{max-width:640px;width:100%;margin:0 auto;padding:8px 12px calc(12px + env
 
 <script>
 "use strict";
-var VERSAO = "2026-12-23-luna-profissional-habilidades";
+var VERSAO = "2026-12-23-luna-repositorio-seguro";
 var CHAVE = "lunaCompanheiraBrendo_v1";
 
 function estadoPadrao(){
@@ -181,7 +234,7 @@ function estadoPadrao(){
     carinho:30, curiosidade:70, energia:60,
     mensagens:0, visitas:0, ultimaVisita:0, criadoEm:Date.now(),
     iniciativa:true, fala:false, conversaVoz:false,
-    habilidades:{}, pedidosEvolucao:[], lembretes:[], tarefas:[], xp:0, quiz:null
+    habilidades:{}, pedidosEvolucao:[], lembretes:[], tarefas:[], xp:0, quiz:null, propostasRepo:[]
   };
 }
 var S;
@@ -194,6 +247,8 @@ if(!S.lembretes) S.lembretes=[];
 if(!S.tarefas) S.tarefas=[];
 if(typeof S.xp==="undefined") S.xp=0;
 if(typeof S.quiz==="undefined") S.quiz=null;
+if(!S.propostasRepo) S.propostasRepo=[];
+delete S.githubToken; delete S.tokenGithub; delete S.repoToken;
 function salvar(){ try{ localStorage.setItem(CHAVE, JSON.stringify(S)); }catch(e){} }
 
 var chat = document.getElementById("chat");
@@ -448,6 +503,292 @@ function registrarPedidoEvolucao(pedido){
 }
 
 /* ---------- cada habilidade trabalhando de verdade ---------- */
+
+/* ---------- 🧬 repositório próprio, com segurança ----------
+   Regras: chave só deste aparelho e só deste repo; nunca grava na main;
+   toda melhoria nasce em branch luna/... + Pull Request; Brendo aprova. */
+var REPO_DONO="brendoteco", REPO_NOME="IA-COMPANHEIRA", REPO_API="https://api.github.com/repos/"+REPO_DONO+"/"+REPO_NOME;
+var CHAVE_TOKEN_REPO="lunaGithubToken_v1";
+var respostasDoRepo=[], repoOcupado=false;
+function tokenRepo(){ try{ return localStorage.getItem(CHAVE_TOKEN_REPO)||""; }catch(e){ return ""; } }
+function guardarTokenRepo(token){ try{ localStorage.setItem(CHAVE_TOKEN_REPO,String(token||"").trim()); }catch(e){} }
+function removerTokenRepo(){ try{ localStorage.removeItem(CHAVE_TOKEN_REPO); }catch(e){} }
+function slugRepo(texto){
+  var s=norm(texto).replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"").slice(0,42);
+  return s||"melhoria";
+}
+function conteudoSeguroParaRepo(texto){
+  var t=String(texto||"");
+  if(/github_pat_[A-Za-z0-9_]+|gh[pousr]_[A-Za-z0-9_]{20,}|-----BEGIN [A-Z ]*PRIVATE KEY-----/i.test(t)) return false;
+  if(/\b\d{3}\.\d{3}\.\d{3}-\d{2}\b/.test(t)) return false;
+  return true;
+}
+function b64Texto(texto){
+  var bytes=new TextEncoder().encode(String(texto)), bin="";
+  bytes.forEach(function(b){ bin+=String.fromCharCode(b); });
+  return btoa(bin);
+}
+function textoB64(b64){
+  var bin=atob(String(b64||"").replace(/\s/g,"")), bytes=new Uint8Array(bin.length);
+  for(var i=0;i<bin.length;i++) bytes[i]=bin.charCodeAt(i);
+  return new TextDecoder().decode(bytes);
+}
+function erroGithub(status,detalhe){
+  if(status===401) return "A chave não foi aceita. Confira se copiou inteira e se ela ainda está válida.";
+  if(status===403) return "O GitHub bloqueou essa ação. Confira se a chave é só da IA-COMPANHEIRA, com Contents e Pull requests em Read and write.";
+  if(status===404) return "Não achei isso no repositório, ou a chave não tem acesso só à IA-COMPANHEIRA.";
+  if(status===422) return "O GitHub recusou porque já existe algo igual ou a proposta não está pronta para aprovar.";
+  return "O GitHub respondeu com erro "+status+(detalhe?": "+String(detalhe).slice(0,140):"")+".";
+}
+function githubApi(caminho,opcoes){
+  opcoes=opcoes||{};
+  var token=tokenRepo();
+  if(!token) return Promise.reject(new Error("Ainda não estou conectada ao meu repositório. Abre a aba 🧬 Repo e cola a chave segura só da IA-COMPANHEIRA."));
+  var headers={
+    "Accept":"application/vnd.github+json",
+    "Authorization":"Bearer "+token,
+    "X-GitHub-Api-Version":"2022-11-28"
+  };
+  if(opcoes.body) headers["Content-Type"]="application/json";
+  return fetch(REPO_API+caminho,{
+    method:opcoes.method||"GET",
+    headers:headers,
+    body:opcoes.body?JSON.stringify(opcoes.body):undefined,
+    cache:"no-store"
+  }).then(function(r){
+    return r.text().then(function(txt){
+      var dados=null; try{ dados=txt?JSON.parse(txt):null; }catch(e){}
+      if(!r.ok) throw new Error(erroGithub(r.status,dados&&dados.message));
+      return dados;
+    });
+  });
+}
+function validarRepo(repo){
+  if(!repo || repo.full_name!==REPO_DONO+"/"+REPO_NOME) throw new Error("Parei por segurança: a chave não abriu exatamente brendoteco/IA-COMPANHEIRA.");
+  if(repo.default_branch!=="main") throw new Error("Parei por segurança: a branch principal não é main.");
+  return repo;
+}
+function statusRepoHtml(titulo,texto){
+  var el=document.getElementById("repoStatus");
+  if(el) el.innerHTML="<h3>"+esc(titulo)+"</h3><p>"+esc(texto)+"</p>";
+}
+function testarConexaoRepo(){
+  return githubApi("").then(function(repo){
+    validarRepo(repo);
+    var pode=repo.permissions && (repo.permissions.push || repo.permissions.admin);
+    statusRepoHtml(pode?"✅ Conectada ao meu repositório":"⚠️ Conectada só para leitura",
+      "brendoteco/IA-COMPANHEIRA · branch principal main"+(pode?" · posso criar branch e Pull Request. Eu nunca gravo direto na main.":" · falta Contents/Pull requests Read and write para eu propor melhorias."));
+    return repo;
+  });
+}
+function verRepositorio(){
+  return testarConexaoRepo().then(function(repo){
+    return Promise.all([
+      githubApi("/git/ref/heads/main"),
+      githubApi("/contents?ref=main"),
+      githubApi("/pulls?state=open&per_page=30")
+    ]).then(function(partes){
+      var arquivos=(partes[1]||[]).map(function(x){return x.name;});
+      var propostas=(partes[2]||[]).filter(function(pr){return pr.head && /^luna\//.test(pr.head.ref||"");});
+      renderPropostasRepo(propostas);
+      return "🧬 Meu repositório é brendoteco/IA-COMPANHEIRA.\nBranch principal: main ("+String(partes[0].object.sha||"").slice(0,7)+").\nArquivos na raiz: "+arquivos.join(", ")+".\nPropostas minhas esperando você: "+propostas.length+".\n\nEu só crio branch nova e Pull Request. Quem aprova para entrar na minha versão principal é você 💜";
+    });
+  });
+}
+function registrarPropostaLocal(pr,branch,titulo){
+  var item={numero:pr&&pr.number?pr.number:0,url:pr&&pr.html_url?pr.html_url:"https://github.com/"+REPO_DONO+"/"+REPO_NOME+"/compare/main..."+branch,branch:branch,titulo:titulo,quando:Date.now(),status:"aberta"};
+  S.propostasRepo=(S.propostasRepo||[]).filter(function(x){return x.branch!==branch;});
+  S.propostasRepo.unshift(item); S.propostasRepo=S.propostasRepo.slice(0,20); salvar();
+  return item;
+}
+function criarPropostaRepo(titulo,descricao,arquivos){
+  if(repoOcupado) return Promise.reject(new Error("Já estou criando uma proposta. Espera ela terminar."));
+  if(!conteudoSeguroParaRepo(titulo+"\n"+descricao+"\n"+arquivos.map(function(a){return a.content;}).join("\n")))
+    return Promise.reject(new Error("Parei por segurança: isso parece conter chave, senha ou documento. Nunca mando segredo para o repositório público."));
+  repoOcupado=true;
+  var branch="luna/"+slugRepo(titulo)+"-"+Date.now().toString(36);
+  var resultado={branch:branch,pr:null};
+  return testarConexaoRepo()
+    .then(function(){ return githubApi("/git/ref/heads/main"); })
+    .then(function(ref){ return githubApi("/git/refs",{method:"POST",body:{ref:"refs/heads/"+branch,sha:ref.object.sha}}); })
+    .then(function(){
+      var fila=Promise.resolve();
+      arquivos.forEach(function(arq){
+        fila=fila.then(function(){
+          return githubApi("/contents/"+arq.path.split("/").map(encodeURIComponent).join("/")+"?ref="+encodeURIComponent(branch))
+            .then(function(atual){ return atual&&atual.sha; })
+            .catch(function(e){ if(/Não achei/.test(e.message)) return null; throw e; })
+            .then(function(sha){
+              var body={message:"Luna: "+titulo,content:b64Texto(arq.content),branch:branch};
+              if(sha) body.sha=sha;
+              return githubApi("/contents/"+arq.path.split("/").map(encodeURIComponent).join("/"),{method:"PUT",body:body});
+            });
+        });
+      });
+      return fila;
+    })
+    .then(function(){
+      return githubApi("/pulls",{method:"POST",body:{
+        title:"🌙 Luna: "+titulo,
+        head:branch,
+        base:"main",
+        body:descricao+"\n\n---\nCriado pela Luna numa branch separada. Nada entra na versão principal sem aprovação do Brendo."
+      }}).then(function(pr){ resultado.pr=pr; return resultado; })
+      .catch(function(e){
+        resultado.avisoPr=e.message;
+        return resultado;
+      });
+    })
+    .then(function(res){
+      repoOcupado=false;
+      registrarPropostaLocal(res.pr,res.branch,titulo);
+      return res;
+    })
+    .catch(function(e){ repoOcupado=false; throw e; });
+}
+function textoPropostaCriada(res,titulo){
+  if(res.pr) return "🧬 Pronto, "+(S.perfil.nome||"Brendo")+"! Mexi no meu repositório com segurança:\n\n• Criei a branch "+res.branch+"\n• Gravei a proposta “"+titulo+"”\n• Abri o Pull Request #"+res.pr.number+" para você aprovar\n\nNada mudou na minha versão principal ainda. Abre a aba 🧬 Repo para ver, aprovar ou recusar. Link: "+res.pr.html_url;
+  return "🧬 Criei a branch "+res.branch+" e gravei “"+titulo+"”, mas o GitHub não deixou abrir o Pull Request: "+(res.avisoPr||"erro desconhecido")+"\n\nConfira se a chave tem Pull requests = Read and write. A proposta ficou guardada na branch, sem tocar na main.";
+}
+function criarPropostaMelhoria(texto){
+  texto=String(texto||"").trim().slice(0,1200);
+  if(texto.length<8) return Promise.reject(new Error("Me conta a melhoria com um pouquinho mais de detalhe."));
+  var titulo=texto.split(/[.!?\n]/)[0].slice(0,72);
+  var arquivo="evolucoes/proposta-"+slugRepo(titulo)+".md";
+  var conteudo="# 🌙 Proposta de evolução da Luna\n\n## O que o Brendo pediu\n"+texto+"\n\n## Como deve ficar\n- Melhorar a Luna sem quebrar conversa, voz, memória ou habilidades atuais.\n- Organizar na tela do celular, com botões claros.\n- Não guardar senha, chave, documento ou dado pessoal no repositório.\n- Testar antes de publicar.\n\n## Critério para aprovar\n- [ ] Funciona no celular do Brendo\n- [ ] Não apaga memórias nem habilidades\n- [ ] Tem teste automatizado\n- [ ] Brendo aprovou entrar na versão principal\n\nCriado pela Luna em "+new Date().toLocaleString("pt-BR")+".\n";
+  return criarPropostaRepo(titulo,"Proposta de melhoria pedida pelo Brendo para a Luna evoluir.",[{path:arquivo,content:conteudo}])
+    .then(function(res){ return textoPropostaCriada(res,titulo); });
+}
+function criarPropostaPedidos(){
+  if(!S.pedidosEvolucao.length) return Promise.reject(new Error("Você ainda não me pediu nenhuma habilidade fora do catálogo. Pede algo como “quero que você aprenda…” e eu guardo como evolução."));
+  var linhas=S.pedidosEvolucao.map(function(x,i){return (i+1)+". "+x.texto+" — pedido em "+new Date(x.quando).toLocaleDateString("pt-BR");}).join("\n");
+  var conteudo="# 📝 Pedidos de evolução da Luna\n\n"+linhas+"\n\n## Regra\nCada pedido vira habilidade testada numa próxima versão. A Luna se atualiza depois que o Brendo aprovar.\n";
+  return criarPropostaRepo("pedidos de evolução","Lista dos pedidos de evolução guardados pela Luna, sem memórias pessoais.",[{path:"evolucoes/pedidos.md",content:conteudo}])
+    .then(function(res){ return textoPropostaCriada(res,"pedidos de evolução"); });
+}
+function criarPropostaResposta(quando,resposta){
+  quando=String(quando||"").trim().slice(0,120);
+  resposta=String(resposta||"").trim().slice(0,600);
+  if(quando.length<2 || resposta.length<2) return Promise.reject(new Error("Preenche quando você falar e o que eu devo responder."));
+  return githubApi("/contents/respostas-da-luna.json?ref=main")
+    .then(function(arq){ return JSON.parse(textoB64(arq.content)); })
+    .catch(function(e){ if(/Não achei/.test(e.message)) return {respostas:[]}; throw e; })
+    .then(function(dados){
+      var lista=Array.isArray(dados.respostas)?dados.respostas:[];
+      lista=lista.filter(function(x){return norm(x.quando)!==norm(quando);});
+      lista.push({quando:quando,resposta:resposta});
+      var conteudo=JSON.stringify({respostas:lista},null,2)+"\n";
+      return criarPropostaRepo("nova resposta: "+quando,"Nova resposta ensinada pelo Brendo. Depois da aprovação e publicação, a Luna passa a responder assim.",[{path:"respostas-da-luna.json",content:conteudo}]);
+    })
+    .then(function(res){ return textoPropostaCriada(res,"nova resposta: "+quando); });
+}
+function propostaPodeAprovar(pr){
+  return !!(pr && pr.state==="open" && pr.base && pr.base.ref==="main" &&
+    pr.head && /^luna\//.test(pr.head.ref||"") &&
+    pr.head.repo && pr.head.repo.full_name===REPO_DONO+"/"+REPO_NOME);
+}
+function aprovarPropostaRepo(numero){
+  return githubApi("/pulls/"+numero).then(function(pr){
+    if(!propostaPodeAprovar(pr)) throw new Error("Parei por segurança: essa proposta não é uma branch luna/... aberta para a main deste repositório.");
+    return githubApi("/pulls/"+numero+"/merge",{method:"PUT",body:{merge_method:"squash",commit_title:"🌙 Luna aprovada: "+pr.title}});
+  }).then(function(){
+    S.propostasRepo=(S.propostasRepo||[]).map(function(x){ if(x.numero===numero)x.status="aprovada"; return x; });
+    S.xp=(S.xp||0)+30; salvar(); atualizaStatus();
+    return "✅ Você aprovou e a proposta #"+numero+" entrou na minha versão principal. Ganhei +30 XP 🧬✨ O GitHub Pages pode levar alguns minutos para publicar; depois toca em “Procurar atualização e evoluir” nos Ajustes.";
+  });
+}
+function recusarPropostaRepo(numero){
+  return githubApi("/pulls/"+numero).then(function(pr){
+    if(!propostaPodeAprovar(pr)) throw new Error("Parei por segurança: essa proposta não é uma branch luna/... aberta para a main deste repositório.");
+    return githubApi("/pulls/"+numero,{method:"PATCH",body:{state:"closed"}});
+  }).then(function(){
+    S.propostasRepo=(S.propostasRepo||[]).map(function(x){ if(x.numero===numero)x.status="recusada"; return x; });
+    salvar();
+    return "Recusei a proposta #"+numero+" e fechei sem aplicar nada. Minha versão principal continua igual 💜";
+  });
+}
+function renderPropostasRepo(propostas){
+  var el=document.getElementById("repoPropostas"); if(!el) return;
+  propostas=(propostas||[]).filter(propostaPodeAprovar);
+  if(!propostas.length){
+    el.innerHTML="<p class='desc'>Nenhuma proposta minha esperando aprovação agora 🌙</p>";
+    return;
+  }
+  el.innerHTML=propostas.map(function(pr){
+    return "<div class='repo-item'><b>#"+pr.number+" · "+esc(pr.title)+"</b><br><small>branch "+esc(pr.head.ref)+"</small><br><a href='"+esc(pr.html_url)+"' target='_blank' rel='noopener noreferrer'>Ver no GitHub</a>"+
+      "<div class='repo-acoes'><button class='aprovar' onclick='confirmarAprovarProposta("+pr.number+")'>✅ Aprovar e aplicar</button>"+
+      "<button class='recusar' onclick='confirmarRecusarProposta("+pr.number+")'>Recusar</button></div></div>";
+  }).join("");
+}
+function atualizarPropostasRepo(){
+  return githubApi("/pulls?state=open&per_page=30").then(function(prs){
+    renderPropostasRepo(prs||[]);
+    return (prs||[]).filter(propostaPodeAprovar).length;
+  });
+}
+function confirmarAprovarProposta(numero){
+  abreModal("<h2>✅ Aprovar proposta #"+numero+"?</h2><p>Ela vai entrar na versão principal da Luna. Depois o GitHub Pages publica e ela se atualiza.</p><button class='btn-ok' id='confirmaAprovarRepo'>Sim, aprovar e aplicar</button><button class='btn-perigo' onclick='fechaModal()'>Não</button>");
+  document.getElementById("confirmaAprovarRepo").addEventListener("click",function(){
+    fechaModal(); trocarAba("conversa");
+    elaFala("Aprovando a proposta #"+numero+" com cuidado…",true);
+    aprovarPropostaRepo(numero).then(function(msg){ elaFala(msg,true); atualizarPropostasRepo().catch(function(){}); })
+      .catch(function(e){ elaFala("Não consegui aprovar: "+e.message,true); });
+  });
+}
+function confirmarRecusarProposta(numero){
+  abreModal("<h2>Recusar proposta #"+numero+"?</h2><p>Ela fecha sem aplicar nada na Luna.</p><button class='btn-perigo' id='confirmaRecusarRepo'>Sim, recusar</button><button class='btn-ok' onclick='fechaModal()'>Voltar</button>");
+  document.getElementById("confirmaRecusarRepo").addEventListener("click",function(){
+    fechaModal(); trocarAba("conversa");
+    recusarPropostaRepo(numero).then(function(msg){ elaFala(msg,true); atualizarPropostasRepo().catch(function(){}); })
+      .catch(function(e){ elaFala("Não consegui recusar: "+e.message,true); });
+  });
+}
+function carregarRespostasDoRepo(){
+  if(typeof fetch!=="function") return Promise.resolve([]);
+  return fetch("./respostas-da-luna.json?atualiza="+Date.now(),{cache:"no-store"})
+    .then(function(r){ if(!r.ok) throw new Error("sem arquivo"); return r.json(); })
+    .then(function(dados){
+      respostasDoRepo=(Array.isArray(dados.respostas)?dados.respostas:[])
+        .filter(function(x){return x && typeof x.quando==="string" && typeof x.resposta==="string";})
+        .map(function(x){return {quando:x.quando.slice(0,120),resposta:x.resposta.slice(0,600)};})
+        .slice(0,100);
+      return respostasDoRepo;
+    }).catch(function(){ respostasDoRepo=[]; return []; });
+}
+function respostaAprendidaNoRepo(t){
+  for(var i=0;i<respostasDoRepo.length;i++){
+    var q=norm(respostasDoRepo[i].quando).trim();
+    if(q && (t===q || t.indexOf(q)>=0)) return respostasDoRepo[i].resposta;
+  }
+  return null;
+}
+function comandoRepositorio(bruto,t){
+  var m;
+  if(/repositorio|github|seu repo|meu repo/.test(t) && /(ver|mostra|o que tem|status|conecta|mexe|mexer|acessa)/.test(t)){
+    if(!tokenRepo()){
+      setTimeout(function(){ trocarAba("repositorio"); },650);
+      return "Consigo mexer no meu repositório sim, "+(S.perfil.nome||"Brendo")+" 🧬 Mas com segurança: primeiro conecta na aba 🧬 Repo uma chave feita só para brendoteco/IA-COMPANHEIRA. Eu crio branch separada e Pull Request; você aprova antes de entrar na minha versão principal. Nunca coloco senha no código.";
+    }
+    verRepositorio().then(function(msg){ elaFala(msg,true); }).catch(function(e){ elaFala("Não consegui ver meu repositório: "+e.message,true); });
+    return "Vou olhar meu repositório agora 🧬 Só um instantinho…";
+  }
+  if(/(manda|envia|grava|cria).*(pedidos de evolucao|pedido de evolucao).*(repositorio|github|repo)?/.test(t) && /evolucao/.test(t)){
+    criarPropostaPedidos().then(function(msg){ elaFala(msg,true); }).catch(function(e){ elaFala(e.message,true); });
+    return "Vou mandar meus pedidos de evolução para uma branch do meu repositório e abrir para sua aprovação 🧬";
+  }
+  m=bruto.match(/(?:cria|faz|propoe|propor|grava|manda)(?:\s+uma)?\s+(?:proposta|melhoria)(?:\s+no\s+(?:seu\s+)?(?:repositorio|github|repo))?\s*(?:de|para|pra|:)?\s+(.+)/i);
+  if(m && /(repositorio|github|repo|proposta|melhoria)/.test(t)){
+    criarPropostaMelhoria(m[1]).then(function(msg){ elaFala(msg,true); }).catch(function(e){ elaFala(e.message,true); });
+    return "Vou criar essa melhoria numa branch separada do meu repositório e abrir o Pull Request para você aprovar 🧬 Nada entra na main sem você.";
+  }
+  m=bruto.match(/quando eu falar\s*[“"](.+?)[”"]\s*,?\s*(?:voce\s+)?responde\s*[“"](.+?)[”"]/i);
+  if(m){
+    criarPropostaResposta(m[1],m[2]).then(function(msg){ elaFala(msg,true); }).catch(function(e){ elaFala(e.message,true); });
+    return "Vou gravar essa resposta nova numa branch do meu repositório e abrir para sua aprovação 💜 Depois que você aprovar, eu passo a responder assim.";
+  }
+  return null;
+}
+
 function fmtNum(n){
   if(!isFinite(n)) return "não consegui";
   var r=Math.round(n*100)/100;
@@ -730,7 +1071,7 @@ function comandoHabilidades(bruto,t){
 
 /* ---------- abas, loja e painéis (organizado e profissional) ---------- */
 function trocarAba(nomeAba){
-  ["conversa","habilidades","memoria","ajustes"].forEach(function(a){
+  ["conversa","habilidades","memoria","repositorio","ajustes"].forEach(function(a){
     var btn=document.getElementById("abaBtn-"+a);
     if(btn) btn.className = a===nomeAba? "ativa" : "";
     var painel=document.getElementById("painel-"+a);
@@ -742,6 +1083,10 @@ function trocarAba(nomeAba){
   if(acoes) acoes.style.display = conversa? "" : "none";
   if(nomeAba==="habilidades") renderHabilidades();
   if(nomeAba==="memoria") renderMemorias();
+  if(nomeAba==="repositorio"){
+    if(tokenRepo()) testarConexaoRepo().then(function(){ return atualizarPropostasRepo(); }).catch(function(e){ statusRepoHtml("⚠️ Precisa conferir a chave",e.message); });
+    else statusRepoHtml("🔐 Ainda não conectada","Conecte uma chave do GitHub feita só para este repositório. Ela fica só neste aparelho e nunca vai no backup.");
+  }
   if(nomeAba==="ajustes"){
     var v=document.getElementById("versaoTexto");
     if(v) v.textContent="Luna versão "+VERSAO+" · "+nivelEvolucao().nome+" · "+qtdHabilidades()+" habilidade(s) · "+S.memorias.length+" memória(s), tudo neste aparelho.";
@@ -896,6 +1241,12 @@ function responde(bruto){
     salvar();
     return "Quase, "+nome+" 💜 "+perguntaQuiz+" = "+respostaQuiz+". Sem problema, a gente treina junto. Quer tentar outra?";
   }
+  // respostas novas aprovadas no repositório dela
+  var respRepo=respostaAprendidaNoRepo(t);
+  if(respRepo) return respRepo;
+  // mexer no próprio repositório com segurança
+  var cmdRepo=comandoRepositorio(bruto,t);
+  if(cmdRepo) return cmdRepo;
   // evoluir / instalar habilidade pedida
   var cmdHab=comandoHabilidades(bruto,t);
   if(cmdHab) return cmdHab;
@@ -1048,10 +1399,10 @@ document.getElementById("btnDiario").addEventListener("click",function(){
   elaFala(texto);
 });
 document.getElementById("btnApagar").addEventListener("click",function(){
-  abreModal("<h2>🗑️ Apagar tudo?</h2><p>A Luna vai esquecer as memórias, desinstalar as habilidades e apagar os pedidos de evolução neste aparelho. Isso não tem volta.</p><button class='btn-perigo' id='confirmaApagar'>Sim, apagar tudo</button><button class='btn-ok' onclick='fechaModal()'>Não, manter</button>");
+  abreModal("<h2>🗑️ Apagar tudo?</h2><p>A Luna vai esquecer as memórias, desinstalar as habilidades, apagar os pedidos de evolução e remover a chave do repositório neste aparelho. Isso não tem volta.</p><button class='btn-perigo' id='confirmaApagar'>Sim, apagar tudo</button><button class='btn-ok' onclick='fechaModal()'>Não, manter</button>");
   document.getElementById("confirmaApagar").addEventListener("click",function(){
     var ini=S.iniciativa, fala=S.fala;
-    S=estadoPadrao(); S.iniciativa=ini; S.fala=fala; S.visitas=1; S.ultimaVisita=Date.now();
+    S=estadoPadrao(); S.iniciativa=ini; S.fala=fala; S.visitas=1; S.ultimaVisita=Date.now(); removerTokenRepo();
     salvar(); fechaModal(); chat.innerHTML=""; atualizaBarras(); renderHabilidades(); renderMemorias(); atualizaStatus(); trocarAba("conversa");
     elaFala("Apaguei tudo, como você pediu 🍃 Sou uma Luna novinha agora. Me ensina de novo quem você é?",true);
   });
@@ -1082,7 +1433,7 @@ document.getElementById("btnAtualizarAgora").addEventListener("click",function()
 });
 document.getElementById("btnExportar").addEventListener("click",function(){
   try{
-    var blob=new Blob([JSON.stringify({lunaBackup:1,exportadoEm:new Date().toISOString(),estado:S},null,2)],{type:"application/json"});
+    var estadoBackup=JSON.parse(JSON.stringify(S)); delete estadoBackup.githubToken; delete estadoBackup.tokenGithub; delete estadoBackup.repoToken; var blob=new Blob([JSON.stringify({lunaBackup:1,exportadoEm:new Date().toISOString(),estado:estadoBackup},null,2)],{type:"application/json"});
     var a=document.createElement("a");
     a.href=URL.createObjectURL(blob); a.download="luna-backup.json"; a.click();
     elaFala("📤 Backup exportado: memórias, habilidades, lembretes e lista. Guarda esse arquivo que eu volto igualzinha se trocar de celular.",true);
@@ -1100,8 +1451,8 @@ if(arquivoBackup) arquivoBackup.addEventListener("change",function(){
       var dados=JSON.parse(leitor.result);
       var estado=dados && dados.estado;
       if(!estado || !estado.perfil) throw new Error("invalido");
-      S=estado;
-      if(!S.habilidades)S.habilidades={}; if(!S.pedidosEvolucao)S.pedidosEvolucao=[];
+      S=estado; delete S.githubToken; delete S.tokenGithub; delete S.repoToken;
+      if(!S.habilidades)S.habilidades={}; if(!S.propostasRepo)S.propostasRepo=[]; if(!S.pedidosEvolucao)S.pedidosEvolucao=[];
       if(!S.lembretes)S.lembretes=[]; if(!S.tarefas)S.tarefas=[];
       salvar(); atualizaBarras(); renderHabilidades(); renderMemorias(); atualizaStatus(); sincronizaOpcoesVoz();
       trocarAba("conversa");
@@ -1116,6 +1467,61 @@ document.getElementById("btnLimparConversa").addEventListener("click",function()
     S.historico=[]; salvar(); fechaModal(); chat.innerHTML=""; trocarAba("conversa");
     elaFala("Conversa limpa 🧹 Minhas memórias e habilidades continuam aqui comigo 💜",true);
   });
+});
+
+
+/* ---------- 🧬 botões do repositório ---------- */
+function repoAcao(promessa,espera){
+  trocarAba("conversa");
+  if(espera) elaFala(espera,true);
+  promessa.then(function(msg){ if(msg) elaFala(msg,true); atualizarPropostasRepo().catch(function(){}); })
+    .catch(function(e){ elaFala(e.message,true); });
+}
+document.getElementById("btnRepositorio").addEventListener("click",function(){ trocarAba("repositorio"); });
+document.getElementById("btnRepoConectar").addEventListener("click",function(){
+  var campo=document.getElementById("repoTokenInput");
+  var token=(campo.value||"").trim();
+  if(token.length<20){ elaFala("Cola a chave inteira primeiro 🔐 Ela é aquela gerada no GitHub só para a IA-COMPANHEIRA.",true); return; }
+  guardarTokenRepo(token); campo.value="";
+  statusRepoHtml("⏳ Testando com segurança…","Conferindo se a chave abre exatamente brendoteco/IA-COMPANHEIRA.");
+  testarConexaoRepo().then(function(){
+    return atualizarPropostasRepo();
+  }).then(function(){
+    trocarAba("conversa");
+    elaFala("Conectei no meu repositório com segurança 🧬💜 Agora posso criar branch e Pull Request para evoluir. Eu nunca gravo direto na main: você aprova antes. Testa falando “cria uma proposta no seu repositório para…” ou usa a aba 🧬 Repo.",true);
+  }).catch(function(e){
+    removerTokenRepo();
+    statusRepoHtml("⚠️ Não conectei",e.message+" Removi a chave deste aparelho para não guardar chave errada.");
+    elaFala("Não conectei: "+e.message+" Removi a chave daqui para não guardar chave errada.",true);
+  });
+});
+document.getElementById("btnRepoVer").addEventListener("click",function(){
+  repoAcao(verRepositorio(),"Vou olhar meu repositório agora 🧬");
+});
+document.getElementById("btnRepoDesconectar").addEventListener("click",function(){
+  abreModal("<h2>🗑️ Remover a chave?</h2><p>A Luna para de mexer no repositório neste aparelho. As propostas já criadas continuam no GitHub.</p><button class='btn-perigo' id='confirmaRemoverToken'>Sim, remover chave</button><button class='btn-ok' onclick='fechaModal()'>Não</button>");
+  document.getElementById("confirmaRemoverToken").addEventListener("click",function(){
+    removerTokenRepo(); fechaModal();
+    statusRepoHtml("🔐 Chave removida","Não consigo mais mexer no repositório neste aparelho até conectar outra chave segura.");
+    elaFala("Removi a chave deste aparelho 🔐 Não mexo mais no repositório até você conectar de novo.",true);
+  });
+});
+document.getElementById("btnRepoProposta").addEventListener("click",function(){
+  var texto=document.getElementById("repoMelhoriaTexto").value;
+  repoAcao(criarPropostaMelhoria(texto),"Vou criar essa proposta numa branch separada e abrir o Pull Request para você aprovar 🧬");
+});
+document.getElementById("btnRepoPedidos").addEventListener("click",function(){
+  repoAcao(criarPropostaPedidos(),"Vou mandar meus pedidos de evolução para o repositório, em branch separada para sua aprovação 🧬");
+});
+document.getElementById("btnRepoResposta").addEventListener("click",function(){
+  var quando=document.getElementById("repoRespostaQuando").value;
+  var resposta=document.getElementById("repoRespostaTexto").value;
+  repoAcao(criarPropostaResposta(quando,resposta),"Vou gravar essa resposta nova numa branch e abrir para sua aprovação 💜");
+});
+document.getElementById("btnRepoAtualizarPropostas").addEventListener("click",function(){
+  atualizarPropostasRepo().then(function(n){
+    elaFala(n? "Tem "+n+" proposta(s) minha(s) esperando sua aprovação na aba 🧬 Repo." : "Nenhuma proposta minha esperando aprovação agora 🌙",true);
+  }).catch(function(e){ elaFala(e.message,true); });
 });
 
 document.getElementById("btnVoz").addEventListener("click",function(){
@@ -1142,7 +1548,7 @@ if("serviceWorker" in navigator){ try{ navigator.serviceWorker.register("sw.js")
 (function abrir(){
   S.visitas=(S.visitas||0)+1;
   var agora=Date.now(), ultima=S.ultimaVisita||0;
-  S.ultimaVisita=agora; salvar(); atualizaBarras(); atualizaStatus(); renderHabilidades(); renderMemorias();
+  S.ultimaVisita=agora; salvar(); atualizaBarras(); atualizaStatus(); renderHabilidades(); renderMemorias(); carregarRespostasDoRepo();
   setInterval(verificarLembretes,20000);
   setTimeout(verificarLembretes,2500);
   var recentes=S.historico.slice(-14);
