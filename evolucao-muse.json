@@ -1,6 +1,6 @@
 {
-  "versao": "2026-12-23-cerebro-nuvem-1",
-  "versaoApp": "2026-12-23-luna-cerebro-nuvem",
+  "versao": "2026-12-23-imagem-video-contas-1",
+  "versaoApp": "2026-12-23-luna-imagem-video-contas",
   "habilidades": [
     "calculadora",
     "lembretes",
@@ -69,7 +69,10 @@
     "backuptexto",
     "compartilhar",
     "abrirsites",
-    "cerebronuvem"
+    "cerebronuvem",
+    "imagemia",
+    "videoia",
+    "contasseguras"
   ],
   "regra": "Muse publica habilidade testada aqui; Luna confere ao abrir e a cada 30 min aberta, instala e se atualiza. Servidor/conta/chave protegida nunca fingidos.",
   "capacidades": [
@@ -94,8 +97,16 @@
       "estado": "nuvem-gratis-limite-diario"
     },
     {
-      "nome": "imagem video realista contas pagamentos postagens",
-      "estado": "servidor-aprovacao"
+      "nome": "imagem realista de IA",
+      "estado": "pollinations-gratis-sem-chave-limite-rede"
+    },
+    {
+      "nome": "video de IA",
+      "estado": "puter-conta-do-brendo-com-aprovacao-pode-usar-creditos"
+    },
+    {
+      "nome": "contas postagens mensagens compras reservas pagamentos",
+      "estado": "login-oficial-rascunho-aprovacao-botao-final-do-brendo"
     }
   ]
 }

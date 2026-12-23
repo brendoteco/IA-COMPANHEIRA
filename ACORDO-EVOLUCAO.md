@@ -14,6 +14,7 @@ Conversa e acordo de evolução da Luna, companheira do Brendo.
 4. Toda evolução testada, sem apagar memória, voz ou habilidades.
 5. Nenhuma chave/senha/documento no código, backup ou repositório.
 6. Transparência: iniciativa simulada e aprendizado de dados; não é consciência nem vontade própria real.
+7. Imagem grátis sem chave; vídeo/contas só com login oficial e aprovação do Brendo, sem senha na Luna e sem botão final escondido.
 
 ## Próximos níveis
 - [x] Nível 1: conversa, voz, memória e 33 habilidades locais.
@@ -21,6 +22,7 @@ Conversa e acordo de evolução da Luna, companheira do Brendo.
 - [ ] Nível 3: novas habilidades dos pedidos do Brendo, uma por vez, testadas.
 - [ ] Nível 4: sincronização segura entre aparelhos, só com pedido e aprovação dele.
 - [x] Nível 5: cérebro de IA de nuvem grátis e sem chave exposta (Pollinations sem conta; reserva Puter opcional com login do Brendo).
+- [x] Nível 6: imagem de IA grátis sem chave; vídeo pelo Puter com aprovação; contas/ações preparadas e aprovadas pelo Brendo, sem senha na Luna.
 
 ## Espelho do Muse (23/12)
 - Luna confere `evolucao-muse.json` ao abrir e a cada 30 min aberta, instala habilidades testadas que faltarem e se atualiza para a versão publicada.

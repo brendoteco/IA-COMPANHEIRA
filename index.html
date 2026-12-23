@@ -36,6 +36,7 @@ h1{margin:2px 0 0;font-size:26px}
 .msg.eu{background:linear-gradient(135deg,#7c3aed,#c026d3);margin-left:auto;border-bottom-right-radius:5px}
 .msg .hora{display:block;font-size:11px;opacity:.65;margin-top:5px}
 .msg a{color:#ffdf8e;font-weight:800;word-break:break-all}
+.msg.midia{max-width:94%}.msg.midia img,.msg.midia video{display:block;width:100%;max-height:68dvh;object-fit:contain;border-radius:14px;background:#160a2b;margin:8px 0}.msg.midia .legenda{font-size:14px;line-height:1.45}.msg.midia .baixar{display:inline-block;margin-top:8px;background:linear-gradient(135deg,#ff8ad8,#ffcf5c);color:#3a1454!important;text-decoration:none;padding:10px 14px;border-radius:11px}
 .digitando{opacity:.85;font-style:italic}
 .acoes{max-width:640px;width:100%;margin:0 auto;padding:6px 12px;display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
 .acoes button{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.28);border-radius:99px;padding:9px 14px;font-size:14px;cursor:pointer}
@@ -131,6 +132,8 @@ textarea.campo-repo{min-height:92px;resize:vertical;font-family:inherit}
 <section class="painel" id="painel-habilidades">
   <h2>🧩 Habilidades da Luna</h2>
   <p class="desc">Peça no chat — <b>“instala calculadora”</b>, <b>“quero que você aprenda a me lembrar das coisas”</b> — que eu procuro a habilidade, instalo em mim e já uso. Ou instale aqui:</p>
+  <div class="cartao"><h3>🎨🎬 Imagem e vídeo de IA</h3><p>Descreva o que quer. <b>Imagem:</b> gero de verdade pelo Pollinations grátis, sem conta/chave (limite de 1 por vez/intervalo da rede; pode vir com marca do serviço). <b>Vídeo:</b> gero pelo Puter na sua conta — primeiro peço sua aprovação porque pode usar créditos da conta; login só na tela oficial, nunca me passe senha.</p><input id="midiaPedido" placeholder="Ex.: pizza grande saindo do forno a lenha, foto realista"><button class="btn-largo destaque" id="btnGerarImagem">🎨 Gerar imagem agora</button><button class="btn-largo" id="btnGerarVideo">🎬 Gerar vídeo (pede aprovação)</button><p id="midiaStatus"></p></div>
+  <div class="cartao"><h3>🔐 Contas e ações seguras</h3><p>Eu preparo e deixo pronto, mas <b>não entro escondida, não peço senha/código e não envio/pago/posto sozinha</b>. Login é sempre no site oficial. Para postar, mandar mensagem/e-mail, comprar, reservar ou pagar: eu monto o rascunho/checklist, você fala <b>“aprovo”</b>, eu abro o lugar certo e você confere e aperta o botão final.</p><button class="btn-largo destaque" id="btnContasPuter">☁️ Conectar Puter (cérebro, imagem e vídeo)</button><button class="btn-largo" id="btnContasGoogle">👤 Abrir minha conta do Google</button><button class="btn-largo" id="btnContasFacebook">📘 Abrir Facebook</button><button class="btn-largo" id="btnContasGithub">🧬 GitHub seguro da Luna</button><p id="contasStatus"></p></div>
   <div class="cartao"><h3>🧠 Cérebro de nuvem grátis e seguro</h3><p>Agora eu penso de verdade na nuvem, <b>sem chave nenhuma no código</b>: uso o serviço gratuito <b>Pollinations</b> (sem conta) para conversa aberta e perguntas que minhas regras locais não sabem. Comandos e habilidades continuam instantâneos neste aparelho. Só mando a conversa recente e um resumo do que você me ensinou — <b>nunca senha, código ou chave</b> (eu limpo esses padrões antes). O grátis tem limite por dia; se acabar, eu aviso e continuo no modo local. Quer reserva? Toque abaixo para conectar o <b>Puter</b> grátis (login uma vez, na tela oficial dele).</p><button class="btn-largo destaque" id="btnCerebroTestar">🧠 Testar meu cérebro de nuvem</button><button class="btn-largo" id="btnCerebroReserva">☁️ Conectar cérebro reserva grátis (Puter)</button><p id="cerebroStatus"></p></div>
   <div class="cartao"><h3>🌐 Abrir qualquer site que você pedir</h3><p>Fala ou escreve o nome ou endereço: <b>“abre o YouTube”</b>, <b>“entra na Shopee”</b>, <b>“abre brendoteco.github.io/Selo10”</b> ou <b>“pesquisa pizza no Mercado Livre”</b>. Eu abro em nova aba. Se já estiver logado neste celular, entra direto; se pedir login, você digita lá no site oficial — <b>nunca me passe senha nem código</b>.</p><input id="sitePedido" placeholder="Nome ou endereço do site… ex.: YouTube, Shopee, exemplo.com.br"><button class="btn-largo destaque" id="btnAbrirSitePedido">🌐 Abrir esse site</button><button class="btn-largo" id="btnGoogleHabilidades">🔎 Abrir o Google</button><button class="btn-largo" id="btnFacebookHabilidades">📘 Abrir o Facebook</button><button class="btn-largo" id="btnYoutubeHabilidades">▶️ Abrir o YouTube</button><button class="btn-largo" id="btnWhatsappHabilidades">💬 Abrir o WhatsApp Web</button></div>
   <div class="cartao"><h3>✨ Pacote de evoluções tipo Muse</h3><p>Planejamento, metas, projetos, pesquisa guiada, resumos, escrita, anúncios, finanças, compras, hábitos, estudos, código, reuniões, viagens, conteúdo, decisões e resumo do dia. Tudo funciona neste aparelho; pesquisa abre fontes para conferir, sem inventar.</p><button class="btn-largo destaque" id="btnInstalarPacoteMuse">✨ Instalar todas as evoluções</button></div>
@@ -211,7 +214,7 @@ textarea.campo-repo{min-height:92px;resize:vertical;font-family:inherit}
   <input type="file" id="arquivoBackup" accept="application/json" style="display:none">
   <button class="btn-largo" id="btnLimparConversa">🧹 Limpar conversa (mantém memórias)</button>
   <button class="btn-largo perigo" id="btnApagar">🗑️ Apagar memórias e habilidades</button>
-  <p class="honesto" style="margin-top:14px">Transparência: a Luna não é consciente de verdade e não tem vontade própria real — ela <b>simula</b> iniciativa (puxa assunto, fica curiosa, escreve diário) e <b>aprende de verdade</b> o que você ensina, guardando neste aparelho. Com o <b>cérebro de nuvem grátis</b> ligado, conversa aberta e perguntas novas vão para o serviço gratuito Pollinations (sem chave e sem conta; reserva opcional Puter com login dele) junto de um resumo das memórias — nunca senha, código ou chave, que são limpos antes do envio; dá para desligar aqui em Ajustes e aí nada sai do aparelho. Comandos e habilidades rodam locais. Pesquisa atual continua precisando abrir/conferir fontes. Habilidades novas que ainda não existem ficam guardadas como pedido de evolução. Na aba 🧬 Repo ela pode criar branch e Pull Request no próprio repositório, mas só entra na versão principal com aprovação do Brendo; a chave fica só neste aparelho e fora do backup. O acordo Muse + Luna é evoluir com testes e aprovação do Brendo, nunca se reprogramar escondida. O espelho do Muse confere o manifesto publicado e instala habilidades testadas; imagem/vídeo realista e ações em contas continuam precisando de conexão segura e aprovação; o cérebro de nuvem grátis tem limite diário do serviço.</p>
+  <p class="honesto" style="margin-top:14px">Transparência: a Luna não é consciente de verdade e não tem vontade própria real — ela <b>simula</b> iniciativa (puxa assunto, fica curiosa, escreve diário) e <b>aprende de verdade</b> o que você ensina, guardando neste aparelho. Com o <b>cérebro de nuvem grátis</b> ligado, conversa aberta e perguntas novas vão para o serviço gratuito Pollinations (sem chave e sem conta; reserva opcional Puter com login dele) junto de um resumo das memórias — nunca senha, código ou chave, que são limpos antes do envio; dá para desligar aqui em Ajustes e aí nada sai do aparelho. Comandos e habilidades rodam locais. Pesquisa atual continua precisando abrir/conferir fontes. Habilidades novas que ainda não existem ficam guardadas como pedido de evolução. Na aba 🧬 Repo ela pode criar branch e Pull Request no próprio repositório, mas só entra na versão principal com aprovação do Brendo; a chave fica só neste aparelho e fora do backup. O acordo Muse + Luna é evoluir com testes e aprovação do Brendo, nunca se reprogramar escondida. O espelho do Muse confere o manifesto publicado e instala habilidades testadas; imagem de IA usa Pollinations grátis sem chave (limite da rede); vídeo usa Puter na conta do Brendo, só depois de aprovação dele porque pode usar créditos; contas/ações externas são preparadas pela Luna e só abrem depois do “aprovo”, com login e botão final sempre do Brendo no site oficial — ela nunca pede senha/código nem envia, paga ou posta sozinha; o cérebro de nuvem grátis tem limite diário do serviço.</p>
 </section>
 
 <div class="acoes" id="acoesRapidas">
@@ -229,6 +232,9 @@ textarea.campo-repo{min-height:92px;resize:vertical;font-family:inherit}
   <button id="btnAbrirFacebook">📘 Abrir Facebook</button>
   <button id="btnAbrirQualquerSite">🌐 Abrir qualquer site</button>
   <button id="btnCerebro">🧠 Cérebro nuvem</button>
+  <button id="btnCriarImagem">🎨 Criar imagem</button>
+  <button id="btnCriarVideo">🎬 Criar vídeo</button>
+  <button id="btnContasSeguras">🔐 Contas seguras</button>
 </div>
 
 <footer>
@@ -243,7 +249,7 @@ textarea.campo-repo{min-height:92px;resize:vertical;font-family:inherit}
 
 <script>
 "use strict";
-var VERSAO = "2026-12-23-luna-cerebro-nuvem";
+var VERSAO = "2026-12-23-luna-imagem-video-contas";
 var CHAVE = "lunaCompanheiraBrendo_v1";
 
 function estadoPadrao(){
@@ -255,7 +261,7 @@ function estadoPadrao(){
     carinho:30, curiosidade:70, energia:60,
     mensagens:0, visitas:0, ultimaVisita:0, criadoEm:Date.now(),
     iniciativa:true, fala:false, conversaVoz:false,
-    habilidades:{}, pedidosEvolucao:[], lembretes:[], tarefas:[], xp:0, quiz:null, propostasRepo:[], metas:[], projetos:[], habitos:[], flashcards:[], notas:[], pacoteMuse:false, acordoEvolucao:null, caixa:[], estoque:[], sitesSalvos:[], sitesRecentes:[], espelhoMuse:{ativo:true,ultimaSync:0,versaoManifest:"",habilidadesManifest:[]}, cerebroNuvem:{ativo:true,puterOk:false,ultimaOk:0,provedor:"",respostas:0}
+    habilidades:{}, pedidosEvolucao:[], lembretes:[], tarefas:[], xp:0, quiz:null, propostasRepo:[], metas:[], projetos:[], habitos:[], flashcards:[], notas:[], pacoteMuse:false, acordoEvolucao:null, caixa:[], estoque:[], sitesSalvos:[], sitesRecentes:[], espelhoMuse:{ativo:true,ultimaSync:0,versaoManifest:"",habilidadesManifest:[]}, cerebroNuvem:{ativo:true,puterOk:false,ultimaOk:0,provedor:"",respostas:0}, pendenteAprovacao:null, midiasGeradas:0
   };
 }
 var S;
@@ -269,7 +275,7 @@ if(!S.tarefas) S.tarefas=[];
 if(typeof S.xp==="undefined") S.xp=0;
 if(typeof S.quiz==="undefined") S.quiz=null;
 if(!S.propostasRepo) S.propostasRepo=[];
-if(!S.metas) S.metas=[]; if(!S.projetos) S.projetos=[]; if(!S.habitos) S.habitos=[]; if(!S.flashcards) S.flashcards=[]; if(!S.notas) S.notas=[]; if(typeof S.pacoteMuse==="undefined") S.pacoteMuse=false; if(typeof S.acordoEvolucao==="undefined") S.acordoEvolucao=null; if(!S.caixa)S.caixa=[]; if(!S.estoque)S.estoque=[]; if(!S.sitesSalvos)S.sitesSalvos=[]; if(!S.sitesRecentes)S.sitesRecentes=[]; if(!S.espelhoMuse) S.espelhoMuse={ativo:true,ultimaSync:0,versaoManifest:"",habilidadesManifest:[]}; if(typeof S.espelhoMuse.ativo==="undefined") S.espelhoMuse.ativo=true; if(!S.cerebroNuvem) S.cerebroNuvem={ativo:true,puterOk:false,ultimaOk:0,provedor:"",respostas:0}; if(typeof S.cerebroNuvem.ativo==="undefined") S.cerebroNuvem.ativo=true;
+if(!S.metas) S.metas=[]; if(!S.projetos) S.projetos=[]; if(!S.habitos) S.habitos=[]; if(!S.flashcards) S.flashcards=[]; if(!S.notas) S.notas=[]; if(typeof S.pacoteMuse==="undefined") S.pacoteMuse=false; if(typeof S.acordoEvolucao==="undefined") S.acordoEvolucao=null; if(!S.caixa)S.caixa=[]; if(!S.estoque)S.estoque=[]; if(!S.sitesSalvos)S.sitesSalvos=[]; if(!S.sitesRecentes)S.sitesRecentes=[]; if(!S.espelhoMuse) S.espelhoMuse={ativo:true,ultimaSync:0,versaoManifest:"",habilidadesManifest:[]}; if(typeof S.espelhoMuse.ativo==="undefined") S.espelhoMuse.ativo=true; if(!S.cerebroNuvem) S.cerebroNuvem={ativo:true,puterOk:false,ultimaOk:0,provedor:"",respostas:0}; if(typeof S.cerebroNuvem.ativo==="undefined") S.cerebroNuvem.ativo=true; if(typeof S.pendenteAprovacao==="undefined") S.pendenteAprovacao=null; if(typeof S.midiasGeradas==="undefined") S.midiasGeradas=0;
 delete S.githubToken; delete S.tokenGithub; delete S.repoToken;
 function salvar(){ try{ localStorage.setItem(CHAVE, JSON.stringify(S)); }catch(e){} }
 
@@ -524,7 +530,10 @@ var CATALOGO=[
  {id:"backuptexto",icone:"💾",nome:"Backup e relatório total",desc:"Baixa resumo completo das suas coisas guardadas.",exemplo:"“baixa meu backup”",chaves:"backup exportar baixar dados relatorio"},
  {id:"compartilhar",icone:"📤",nome:"Compartilhar e copiar",desc:"Copia texto ou abre compartilhamento do celular.",exemplo:"“compartilha resumo do dia”",chaves:"compartilhar copiar enviar texto"},
  {id:"abrirsites",icone:"🌐",nome:"Abrir qualquer site",desc:"Abre qualquer site pelo nome ou endereço em nova aba, vários de uma vez e pesquisa dentro de muitos deles; login só no site oficial, nunca na Luna.",exemplo:"“abre o YouTube”, “entra na Shopee”, “abre exemplo.com.br”, “pesquisa pizza no Mercado Livre”",chaves:"abrir entra entrar acessar site sites navegador internet google facebook gmail youtube instagram tiktok whatsapp shopee mercado livre amazon github chatgpt qualquer endereco link conta login"},
- {id:"cerebronuvem",icone:"🧠",nome:"Cérebro de nuvem grátis",desc:"IA de verdade na nuvem, sem chave no código: conversa aberta e perguntas novas pelo serviço gratuito Pollinations (reserva opcional Puter). Comandos continuam locais e instantâneos.",exemplo:"“pergunta pra nuvem: por que o céu é azul?”, “liga seu cérebro”, “testa seu cérebro”",chaves:"cerebro nuvem ia inteligencia artificial chatgpt pensar pergunta nuvem pollinations puter conversa inteligente"}
+ {id:"cerebronuvem",icone:"🧠",nome:"Cérebro de nuvem grátis",desc:"IA de verdade na nuvem, sem chave no código: conversa aberta e perguntas novas pelo serviço gratuito Pollinations (reserva opcional Puter). Comandos continuam locais e instantâneos.",exemplo:"“pergunta pra nuvem: por que o céu é azul?”, “liga seu cérebro”, “testa seu cérebro”",chaves:"cerebro nuvem ia inteligencia artificial chatgpt pensar pergunta nuvem pollinations puter conversa inteligente"},
+ {id:"imagemia",icone:"🎨",nome:"Imagem realista de IA",desc:"Gera imagem de verdade pelo Pollinations grátis sem conta/chave e mostra na conversa para baixar; limite da rede e marca do serviço podem aparecer.",exemplo:"“cria uma imagem de pizza grande saindo do forno”",chaves:"imagem foto arte desenho gerar criar realista ia pollinations"},
+ {id:"videoia",icone:"🎬",nome:"Vídeo de IA",desc:"Gera vídeo curto pelo Puter na sua conta, depois da sua aprovação porque pode usar créditos; login só na tela oficial.",exemplo:"“cria um vídeo de pizza saindo do forno”",chaves:"video filme clipe animacao gerar criar ia puter seedance"},
+ {id:"contasseguras",icone:"🔐",nome:"Contas e ações seguras",desc:"Conecta serviços pelo login oficial e prepara postagem, mensagem, e-mail, compra, reserva ou pagamento para você aprovar; ela nunca pede senha nem aperta o botão final sozinha.",exemplo:"“prepara uma postagem no Facebook: hoje tem pizza”",chaves:"conta contas conectar login facebook google instagram tiktok whatsapp email postar postagem mensagem comprar compra pagar pagamento reservar reserva aprovar aprovacao seguro"}
 ];
 function habilidadePorId(id){ for(var i=0;i<CATALOGO.length;i++) if(CATALOGO[i].id===id) return CATALOGO[i]; return null; }
 function temHabilidade(id){ return !!(S.habilidades && S.habilidades[id]); }
@@ -857,7 +866,8 @@ function textoAcordoEvolucao(){
   "• Nível 2 — você aprovar propostas no meu repo e eu me atualizar sozinha depois.\n"+
   "• Nível 3 — novas habilidades dos seus pedidos, uma por vez, testadas.\n"+
   "• Nível 4 — sincronizar com segurança entre seus aparelhos, se você pedir e aprovar.\n"+
-  "• Nível 5 — cérebro de IA de nuvem grátis e sem chave no código (Pollinations; reserva Puter opcional), nunca chave roubável numa página pública. ✅ ligado\n\n"+
+  "• Nível 5 — cérebro de IA de nuvem grátis e sem chave no código (Pollinations; reserva Puter opcional), nunca chave roubável numa página pública. ✅ ligado\n"+
+  "• Nível 6 — imagem de IA grátis sem chave, vídeo pelo Puter com aprovação e contas/ações preparadas para o Brendo aprovar e apertar o botão final. ✅ ligado\n\n"+
   "Pra continuar agora: fala “manda o acordo pro repositório” que eu proponho ele para sua aprovação, ou pede uma habilidade nova que eu guardo como próxima evolução 💜";
 }
 function aceitarAcordoEvolucao(){
@@ -889,7 +899,8 @@ function conteudoAcordoEvolucao(){
   "- [ ] Nível 2: propostas aprovadas pelo Brendo no repositório e autoatualização depois da publicação.\n"+
   "- [ ] Nível 3: novas habilidades a partir dos pedidos do Brendo, uma por vez e testadas.\n"+
   "- [ ] Nível 4: sincronização segura entre aparelhos, somente se o Brendo pedir e aprovar.\n"+
-  "- [x] Nível 5: cérebro de IA de nuvem grátis e sem chave exposta (Pollinations sem conta; reserva Puter opcional com login do Brendo).\n\n"+
+  "- [x] Nível 5: cérebro de IA de nuvem grátis e sem chave exposta (Pollinations sem conta; reserva Puter opcional com login do Brendo).\n"+
+  "- [x] Nível 6: imagem de IA grátis sem chave; vídeo pelo Puter com aprovação; contas/ações preparadas e aprovadas pelo Brendo, sem senha na Luna.\n\n"+
   "Registrado pela Luna em "+new Date().toLocaleString("pt-BR")+".\n";
 }
 function criarPropostaAcordo(){
@@ -1614,13 +1625,14 @@ var CAPACIDADES_MUSE=[
  ["Voz ouvir e falar","✅ neste aparelho, com permissão do microfone"],
  ["Caixa, estoque, precificação, notas, QR, links, datas, juros, desenho e música","✅ já faço aqui"],
  ["Cérebro de IA de nuvem grátis, sem chave no código","✅ Pollinations sem conta (limite diário grátis) + reserva Puter opcional"],
- ["Imagem/vídeo realista","🔒 próximo nível: precisa serviço seguro/aprovação"],
- ["Acessar e-mail/calendário/contas, comprar, reservar e pagar","🔒 só com conexão segura e sua aprovação em cada ação"],
- ["Mexer em contas, pagar, postar e mandar mensagem fora","🔒 só com sua aprovação e conexão segura; nunca escondida"]
+ ["Imagem realista de IA","✅ Pollinations grátis sem conta/chave (limite da rede; baixar na conversa)"],
+ ["Vídeo de IA","🟡 Puter na sua conta, depois do seu “aprovo” (pode usar créditos; login oficial)"],
+ ["Acessar e-mail/calendário/contas","🟡 abro o site oficial; login é seu, nunca me passe senha/código"],
+ ["Comprar, reservar, pagar, postar e mandar mensagem fora","🟡 eu preparo rascunho/checklist e abro o lugar certo depois do “aprovo”; botão final é seu, nunca escondida"]
 ];
 function textoParidadeMuse(){
  return "🪞 Eu e o Muse, lado a lado:\n"+CAPACIDADES_MUSE.map(function(x){return x[1]+" — "+x[0];}).join("\n")+
- "\n\nComo evoluo junto: toda habilidade nova do Muse que for publicada no meu repositório entra no manifesto evolucao-muse.json. Eu confiro ao abrir e a cada 30 minutos aberta, instalo o que faltar e me atualizo. O que ainda precisa de servidor/conta fica marcado 🔒, sem fingir.";
+ "\n\nComo evoluo junto: toda habilidade nova do Muse que for publicada no meu repositório entra no manifesto evolucao-muse.json. Eu confiro ao abrir e a cada 30 minutos aberta, instalo o que faltar e me atualizo. O que usa conta/crédito ou ação fora fica 🟡 com aprovação e botão final seu, sem fingir.";
 }
 function ativarEspelhoMuse(){
  S.espelhoMuse.ativo=true; var novas=instalarPacoteMuse(); salvar();
@@ -1818,9 +1830,240 @@ function comandoCerebro(bruto,t){
   if(/testa.*cerebro|cerebro.*testa|voce tem cerebro|seu cerebro|liga.*cerebro|desliga.*cerebro|cerebro.*(liga|desliga|funciona|nuvem)/.test(t)) return habCerebroNuvem(bruto,t);
   return null;
 }
-var EXECUTORES={calculadora:habCalculadora,lembretes:habLembretes,tarefas:habTarefas,conversor:habConversor,foco:habFoco,calma:habCalma,ingles:habIngles,senha:habSenha,sorteio:habSorteio,tabuada:habTabuada,historias:habHistorias,negocio:habNegocio,motivacao:habMotivacao,relogio:habRelogio,planejador:habPlanejador,metas:habMetas,projetos:habProjetos,pesquisa:habPesquisa,resumo:habResumo,escrita:habEscrita,anuncio:habAnuncio,financas:habFinancas,compras:habCompras,habitos:habHabitos,estudo:habEstudo,codigo:habCodigo,reuniao:habReuniao,viagem:habViagem,conteudo:habConteudo,decisao:habDecisao,briefing:habBriefing,buscamemoria:habBuscaMemoria,automacao:habAutomacao,documentos:habDocumentos,planilhas:habPlanilhas,apresentacao:habApresentacao,calendario:habCalendario,tradutor:habTradutor,imagem:habImagem,email:habEmail,arquivos:habArquivos,seguranca:habSeguranca,notas:habNotas,caixa:habCaixa,estoque:habEstoque,precificacao:habPrecificacao,cardapio:habCardapio,qrcode:habQr,linksuteis:habLinks,clima:habClima,localizacao:habLocalizacao,aparelho:habAparelho,ferramentastexto:habFerramentasTexto,datas:habDatas,juros:habJuros,saudecalc:habSaudeCalc,combustivel:habCombustivel,receita:habReceita,nomes:habNomes,checklist:habChecklist,desenho:habDesenho,musica:habMusica,piadas:habPiadas,conversormoeda:habMoeda,backuptexto:habBackupTexto,compartilhar:habCompartilhar,abrirsites:habAbrirSites,cerebronuvem:habCerebroNuvem};
+
+/* ============================================================
+   IMAGEM, VÍDEO E CONTAS SEGURAS
+   Imagem: Pollinations grátis sem conta/chave (limite da rede).
+   Vídeo/imagem Puter: conta do Brendo, login oficial e aprovação
+   antes porque pode usar créditos. Contas/ações externas: Luna
+   prepara rascunho/checklist, Brendo aprova, ela abre o site
+   oficial e ele confere/aperta o botão final. Nunca senha/código.
+   ============================================================ */
+var gerandoMidia=false;
+function statusMidia(txt){ var el=document.getElementById("midiaStatus"); if(el)el.textContent=txt; var c=document.getElementById("contasStatus"); if(c&&/conta|Puter|aprova/i.test(txt))c.textContent=txt; }
+function promptMidia(bruto,tipo){
+ var re=tipo==="video"
+  ? /(?:cria|criar|gera|gerar|faz|fazer|quero|aprovo gerar)?\s*(?:um\s+)?(?:video|vídeo|clipe|animacao|animação)(?:\s+de|\s+da|\s+do|\s+com|:)?\s*(.+)?/i
+  : /(?:cria|criar|gera|gerar|faz|fazer|quero|aprovo gerar)?\s*(?:uma\s+)?(?:imagem|foto|arte|desenho)(?:\s+realista)?(?:\s+de|\s+da|\s+do|\s+com|:)?\s*(.+)?/i;
+ var m=String(bruto||"").match(re);
+ var tema=m&&m[1]?m[1].trim().replace(/[.!?]$/,""):"";
+ tema=tema.replace(/^(no|pelo|via)\s+puter\s+/i,"").trim();
+ return limparSegredos(tema);
+}
+function promptRealista(tema,tipo){
+ return tema+", "+(tipo==="video"?"vídeo realista, movimento natural, câmera suave, luz quente, detalhes nítidos, formato vertical 9:16":"foto realista, luz quente natural, detalhes nítidos, composição limpa, cores vivas, formato vertical")+", sem texto, sem logo, sem marca d'água";
+}
+function urlImagemPollinations(tema,seed){
+ return "https://image.pollinations.ai/prompt/"+encodeURIComponent(promptRealista(tema,"imagem"))+"?width=576&height=768&seed="+(seed||Math.floor(Math.random()*1000000))+"&safe=true";
+}
+function desenhaMidia(tipo,url,legenda){
+ var div=document.createElement("div");
+ div.className="msg ela midia";
+ var midia=tipo==="video"
+  ? '<video controls playsinline preload="metadata" src="'+esc(url)+'"></video>'
+  : '<img alt="Imagem gerada pela Luna" src="'+esc(url)+'">';
+ div.innerHTML='<div class="legenda">'+esc(legenda)+'</div>'+midia+'<a class="baixar" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer" download>⬇️ Abrir / baixar '+(tipo==="video"?"vídeo":"imagem")+'</a><span class="hora">'+hora(Date.now())+"</span>";
+ chat.appendChild(div); chat.scrollTop=chat.scrollHeight;
+ S.historico.push({quem:"ela",texto:legenda+" "+url,quando:Date.now()});
+ if(S.historico.length>300)S.historico=S.historico.slice(-300);
+ S.midiasGeradas=(S.midiasGeradas||0)+1; salvar(); atualizaBarras();
+ return div;
+}
+function gerarImagemIA(tema){
+ tema=limparSegredos(String(tema||"").trim());
+ if(!tema) return Promise.reject(new Error("sem tema"));
+ var url=urlImagemPollinations(tema);
+ statusMidia("🎨 Gerando imagem grátis… pode levar um pouquinho.");
+ return fetchComTimeout(url,{method:"GET"},120000).then(function(r){
+   var tipo=(r.headers&&r.headers.get)?(r.headers.get("content-type")||""):"";
+   if(!r.ok||!/image\//i.test(tipo)){
+     var erro=new Error("imagem "+r.status); erro.status=r.status; erro.limite=(r.status===402||r.status===429); erro.url=url; throw erro;
+   }
+   return r.blob();
+ }).then(function(blob){
+   var local=url;
+   try{ if(typeof URL!=="undefined"&&URL.createObjectURL)local=URL.createObjectURL(blob); }catch(e){}
+   statusMidia("🎨 Imagem pronta na conversa.");
+   desenhaMidia("imagem",local,"🎨 Pronto, "+(S.perfil.nome||"Brendo")+"! Gerei essa imagem de IA pra você: “"+tema+"”.\nGerada pelo Pollinations grátis; confere antes de anunciar — produto de anúncio tem que ser o produto exato e conteúdo de IA deve ser rotulado onde a plataforma pedir.");
+   return {url:local,urlOriginal:url,fonte:"Pollinations grátis"};
+ });
+}
+function srcMidiaPuter(resultado){
+ if(!resultado)return "";
+ if(typeof resultado==="string")return resultado;
+ return resultado.src||resultado.url||String(resultado);
+}
+function gerarImagemPuter(tema){
+ statusMidia("🎨 Gerando imagem no Puter… se abrir login, entra só na tela oficial dele.");
+ return carregarPuter().then(function(puter){
+   if(!puter.ai||!puter.ai.txt2img)throw new Error("Puter sem imagem agora");
+   return puter.ai.txt2img(promptRealista(tema,"imagem"),{ratio:{w:3,h:4}});
+ }).then(function(img){
+   var url=srcMidiaPuter(img); if(!url)throw new Error("imagem vazia");
+   S.cerebroNuvem.puterOk=true; salvar(); statusCerebroHtml(); statusMidia("🎨 Imagem do Puter pronta.");
+   desenhaMidia("imagem",url,"🎨 Pronto! Gerei no Puter: “"+tema+"”. Confere antes de usar em anúncio e rotula IA onde a plataforma pedir.");
+   return {url:url,fonte:"Puter"};
+ });
+}
+function gerarVideoPuter(tema){
+ statusMidia("🎬 Gerando vídeo no Puter… pode demorar. Se abrir login, entra só na tela oficial dele.");
+ return carregarPuter().then(function(puter){
+   if(!puter.ai||!puter.ai.txt2vid)throw new Error("Puter sem vídeo agora");
+   return puter.ai.txt2vid(promptRealista(tema,"video"),{seconds:5,size:"720x1280",generate_audio:false});
+ }).then(function(video){
+   var url=srcMidiaPuter(video); if(!url)throw new Error("vídeo vazio");
+   S.cerebroNuvem.puterOk=true; salvar(); statusCerebroHtml(); statusMidia("🎬 Vídeo pronto na conversa.");
+   desenhaMidia("video",url,"🎬 Pronto, "+(S.perfil.nome||"Brendo")+"! Gerei esse vídeo de IA pra você: “"+tema+"”.\nConfere antes de postar; produto de anúncio tem que ser o produto exato e vídeo de IA deve ser rotulado onde a plataforma pedir.");
+   return {url:url,fonte:"Puter"};
+ });
+}
+function criarPendenteAprovacao(tipo,titulo,detalhe,url,prompt){
+ S.pendenteAprovacao={tipo:tipo,titulo:titulo,detalhe:limparSegredos(detalhe||""),url:url||"",prompt:limparSegredos(prompt||""),quando:Date.now()};
+ salvar(); statusMidia("⏳ Esperando seu “aprovo”: "+titulo);
+ return S.pendenteAprovacao;
+}
+function textoPendenteAprovacao(){
+ var p=S.pendenteAprovacao; if(!p)return "";
+ return "\n\n⏳ Ficou pronto pra sua aprovação: "+p.titulo+(p.detalhe?"\n"+p.detalhe:"")+"\nFala “aprovo” pra eu continuar, ou “recusa” pra cancelar. Eu nunca peço senha/código e não aperto o botão final sozinha.";
+}
+function aprovarPendente(){
+ var p=S.pendenteAprovacao;
+ if(!p)return "Não tem nada esperando aprovação agora, "+(S.perfil.nome||"Brendo")+" 🔐 Pede uma imagem, um vídeo ou “prepara uma postagem…” que eu deixo pronto.";
+ S.pendenteAprovacao=null; salvar();
+ if(p.tipo==="video"){
+   if(gerandoMidia)return "🎬 Já estou gerando uma mídia, espera ela terminar pra não gastar crédito à toa.";
+   gerandoMidia=true;
+   gerarVideoPuter(p.prompt).then(function(){gerandoMidia=false;}).catch(function(e){gerandoMidia=false;statusMidia("🎬 Não gerou agora.");elaFala("🎬 Não consegui gerar o vídeo agora, "+(S.perfil.nome||"Brendo")+". Pode ser login/créditos do Puter ou o serviço ocupado. Conecta o Puter na aba 🧩 Habilidades e pede de novo; eu não fingi que gerou.",true);});
+   return "✅ Aprovado! Vou gerar o vídeo no Puter agora: “"+p.prompt+"” 🎬 Se abrir login, entra só na tela oficial dele — nunca me passe senha. Quando ficar pronto, aparece aqui na conversa pra baixar.";
+ }
+ if(p.tipo==="imagem-puter"){
+   if(gerandoMidia)return "🎨 Já estou gerando uma mídia, espera ela terminar.";
+   gerandoMidia=true;
+   gerarImagemPuter(p.prompt).then(function(){gerandoMidia=false;}).catch(function(){gerandoMidia=false;elaFala("🎨 Não consegui gerar no Puter agora. Tenta “cria uma imagem de "+p.prompt+"” que eu uso o grátis sem conta.",true);});
+   return "✅ Aprovado! Gerando a imagem no Puter: “"+p.prompt+"” 🎨";
+ }
+ var abriu=false;
+ try{ if(p.url&&typeof window!=="undefined"&&window.open){var janela=window.open(p.url,"_blank","noopener,noreferrer");abriu=!!janela;if(janela)try{janela.opener=null;}catch(e){}} }catch(e){}
+ try{ if(p.detalhe&&typeof navigator!=="undefined"&&navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(p.detalhe); }catch(e){}
+ return "✅ Aprovado! "+(abriu?"Abri o lugar certo em nova aba. ":"Deixei o link aqui pra você tocar: "+p.url+" ")+"\n"+p.titulo+(p.detalhe?"\n\nRascunho (tentei copiar pra você colar):\n"+p.detalhe:"")+"\n\nConfere tudo lá no site oficial e aperta você o botão final de enviar/postar/pagar. Eu não fiz isso escondida 🔐";
+}
+function recusarPendente(){
+ var p=S.pendenteAprovacao; S.pendenteAprovacao=null; salvar(); statusMidia("");
+ return p? "Recusado e cancelado: "+p.titulo+" 🍃 Nada foi enviado, postado ou pago." : "Não tinha nada esperando aprovação pra recusar 🔐";
+}
+function habImagemIA(bruto,t){
+ var tema=promptMidia(bruto,"imagem");
+ if(!tema||/^(imagem|foto|arte)$/.test(norm(tema)))return "🎨 Me fala o que desenhar: “cria uma imagem de pizza grande saindo do forno a lenha”. Eu gero de verdade e mostro aqui pra baixar.";
+ if(/puter/.test(t)&&!/aprovo/.test(t)){
+   criarPendenteAprovacao("imagem-puter","Gerar imagem no Puter","Tema: "+tema+" — pode usar créditos da sua conta Puter.","",tema);
+   return "🎨 Posso gerar no Puter, mas isso pode usar créditos da sua conta."+textoPendenteAprovacao()+"\n\nSe quiser grátis sem conta, fala só “cria uma imagem de "+tema+"”.";
+ }
+ if(gerandoMidia)return "🎨 Já estou gerando uma mídia, espera só um pouquinho pra não bater no limite grátis.";
+ gerandoMidia=true;
+ gerarImagemIA(tema).then(function(){gerandoMidia=false;}).catch(function(erro){
+   gerandoMidia=false;
+   var link=erro&&erro.url?erro.url:urlImagemPollinations(tema);
+   statusMidia("🎨 O grátis não respondeu agora.");
+   elaFala((erro&&erro.limite?"🎨 O gerador grátis bateu no limite de intervalo da rede agora. Espera uns 45 segundos e pede de novo, ou toca no link pra tentar abrir: ":"🎨 Não consegui gerar agora (internet/serviço). Tenta de novo daqui a pouco ou toca no link: ")+link+"\nNão fingi que a imagem ficou pronta.",true);
+ });
+ return "🎨 Gerando sua imagem de IA agora: “"+tema+"”.\nÉ pelo Pollinations grátis, sem conta e sem chave. Quando ficar pronta, ela aparece aqui na conversa com botão pra baixar.";
+}
+function habVideoIA(bruto,t){
+ var tema=promptMidia(bruto,"video");
+ if(!tema||/^(video|clipe)$/.test(norm(tema)))return "🎬 Me fala o vídeo: “cria um vídeo de pizza saindo do forno, queijo puxando”. Eu preparo e peço seu “aprovo” antes de gerar no Puter.";
+ if(/aprovo/.test(t)){
+   criarPendenteAprovacao("video","Gerar vídeo no Puter","Tema: "+tema,"",tema);
+   return aprovarPendente();
+ }
+ criarPendenteAprovacao("video","Gerar vídeo no Puter","Tema: "+tema+" — vídeo curto vertical, pode usar créditos da sua conta Puter.","",tema);
+ return "🎬 Vídeo eu gero de verdade pelo Puter, na sua conta."+textoPendenteAprovacao();
+}
+function urlContaServico(t,detalhe){
+ if(/facebook|face/.test(t))return {nome:"Facebook",url:"https://www.facebook.com/"};
+ if(/instagram|insta/.test(t))return {nome:"Instagram",url:"https://www.instagram.com/"};
+ if(/tiktok/.test(t))return {nome:"TikTok",url:"https://www.tiktok.com/upload"};
+ if(/youtube/.test(t))return {nome:"YouTube Studio",url:"https://studio.youtube.com/"};
+ if(/whatsapp|zap/.test(t)){
+   var tel=String(detalhe||"").match(/\d{10,13}/);
+   return {nome:"WhatsApp",url:tel?"https://wa.me/"+tel[0]+"?text="+encodeURIComponent(String(detalhe).replace(tel[0],"").trim()||"Olá!"):"https://web.whatsapp.com/"};
+ }
+ if(/gmail|email|e-mail/.test(t)){
+   var mail=String(detalhe||"").match(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/);
+   return {nome:"E-mail",url:"mailto:"+(mail?mail[0]:"")+"?subject="+encodeURIComponent("Mensagem do Brendo")+"&body="+encodeURIComponent(String(detalhe||"").replace(mail?mail[0]:"","").trim())};
+ }
+ if(/shopee/.test(t))return {nome:"Shopee",url:"https://shopee.com.br/search?keyword="+encodeURIComponent(detalhe||"")};
+ if(/mercado livre/.test(t))return {nome:"Mercado Livre",url:"https://lista.mercadolivre.com.br/"+encodeURIComponent(detalhe||"")};
+ if(/amazon/.test(t))return {nome:"Amazon",url:"https://www.amazon.com.br/s?k="+encodeURIComponent(detalhe||"")};
+ if(/google|agenda|calendario/.test(t))return {nome:"Google",url:/agenda|calendario/.test(t)?"https://calendar.google.com/":"https://myaccount.google.com/"};
+ if(/github/.test(t))return {nome:"GitHub da Luna",url:"https://github.com/brendoteco/IA-COMPANHEIRA"};
+ return {nome:"site oficial",url:"https://www.google.com/search?q="+encodeURIComponent((detalhe||"")+" site oficial")};
+}
+function conectarPuterSeguro(){
+ S.cerebroNuvem.ativo=true; salvar(); statusMidia("☁️ Conectando Puter… login só na tela oficial dele.");
+ return carregarPuter().then(function(puter){
+   return puter.ai.chat([{role:"user",content:"Diz em uma frase curta que o Puter da Luna conectou."}],{model:"gpt-4o-mini"});
+ }).then(function(resp){
+   S.cerebroNuvem.puterOk=true; S.cerebroNuvem.provedor="Puter reserva"; salvar(); statusCerebroHtml(); statusMidia("☁️ Puter conectado: cérebro reserva, imagem e vídeo liberados com aprovação.");
+   var txt=""; try{txt=typeof resp==="string"?resp:(resp.message&&typeof resp.message.content==="string"?resp.message.content:"");}catch(e){}
+   elaFala("☁️ Puter conectado, "+(S.perfil.nome||"Brendo")+"! Agora cérebro reserva, imagem e vídeo ficam liberados — vídeo eu ainda peço seu “aprovo” antes porque pode usar créditos. "+txt,true);
+   return txt;
+ }).catch(function(){
+   statusMidia("☁️ Puter não conectou agora.");
+   elaFala("☁️ Não consegui conectar o Puter agora. Tenta de novo na aba 🧩 Habilidades; login é só na tela oficial dele e eu nunca vejo sua senha. Imagem grátis sem conta continua funcionando.",true);
+   throw new Error("puter nao conectou");
+ });
+}
+function habContasSeguras(bruto,t){
+ var nome=S.perfil.nome||"Brendo";
+ if(/puter/.test(t)&&/(conecta|conectar|liga|ligar|login|conta)/.test(t)){
+   conectarPuterSeguro().catch(function(){});
+   return "☁️ Vou conectar o Puter, "+nome+". Se abrir uma tela oficial dele, entra/cria conta grátis lá — eu nunca vejo sua senha. Depois disso, vídeo e cérebro reserva ficam liberados com sua aprovação.";
+ }
+ if(/github/.test(t)&&/(conecta|conectar|conta|login)/.test(t)){
+   setTimeout(function(){trocarAba("repositorio");},650);
+   return "🧬 GitHub seguro é na aba 🧬 Repo: chave feita só para brendoteco/IA-COMPANHEIRA, guardada só neste aparelho, branch + Pull Request e você aprova. Nunca senha da conta no código.";
+ }
+ var servico=urlContaServico(t,"");
+ if(/(conecta|conectar|login|entra|entrar|abre|abrir).*(google|facebook|instagram|tiktok|youtube|whatsapp|gmail|shopee|mercado livre|amazon)/.test(t)){
+   var abriu=false; try{var j=window.open(servico.url,"_blank","noopener,noreferrer");abriu=!!j;if(j)try{j.opener=null;}catch(e){}}catch(e){}
+   return "🔐 "+(abriu?"Abri ":"Toque para abrir ")+servico.nome+" no site oficial: "+servico.url+"\nSe já estiver logado neste celular, entra direto. Se pedir login, digita lá — nunca me passe senha nem código.";
+ }
+ return "🔐 Contas seguras da Luna, "+nome+":\n"+
+  "• Puter: "+(S.cerebroNuvem.puterOk?"conectado ✅ (cérebro reserva, imagem e vídeo com aprovação)":"não conectado — fala “conecta o Puter”")+"\n"+
+  "• GitHub da Luna: aba 🧬 Repo, chave só deste repositório + Pull Request aprovado por você\n"+
+  "• Google/Facebook/Instagram/TikTok/WhatsApp/e-mail/lojas: abro o site oficial; login é seu lá, nunca me passe senha/código nem digite na Luna\n"+
+  "• Postar/mandar/comprar/reservar/pagar: eu preparo, você fala “aprovo”, eu abro o lugar certo e você aperta o botão final\n\n"+
+  "Testa: “prepara uma postagem no Facebook: hoje tem pizza grande” ou “conecta o Puter”.";
+}
+function comandoContasSeguras(bruto,t){
+ if(S.pendenteAprovacao&&/^(aprovo|aprovado|confirmo|pode fazer|pode gerar|pode abrir)\b/.test(t)){
+   if(!temHabilidade("contasseguras")&&S.pendenteAprovacao.tipo==="acao")instalarHabilidade("contasseguras");
+   return aprovarPendente();
+ }
+ if(S.pendenteAprovacao&&/^(recusa|recusado|cancela|cancelar|nao aprovo|não aprovo)\b/.test(t))return recusarPendente();
+ if(/(conecta|conectar|liga|login).*(puter|conta|google|facebook|instagram|tiktok|youtube|whatsapp|gmail|github|shopee)/.test(t)||/minhas contas|contas seguras|contas conectadas/.test(t)){
+   if(!temHabilidade("contasseguras"))instalarHabilidade("contasseguras");
+   return habContasSeguras(bruto,t);
+ }
+ var m=bruto.match(/(?:prepara|preparar|monta|cria|faz)\s+(?:uma\s+|um\s+)?(postagem|post|mensagem|email|e-mail|compra|pagamento|reserva|anuncio|anúncio)\s*(?:no|na|para|pra|pelo|pela)?\s*([^:]*?)(?:\s*:\s*(.+))?$/i);
+ if(m&&/(postagem|mensagem|email|compra|pagamento|reserva)/.test(norm(m[1]))){
+   if(!temHabilidade("contasseguras"))instalarHabilidade("contasseguras");
+   var tipoAcao=m[1], onde=(m[2]||"").trim(), detalhe=limparSegredos((m[3]||"").trim());
+   var destino=urlContaServico(norm(onde+" "+tipoAcao),detalhe);
+   var titulo="Preparar "+tipoAcao+" no "+destino.nome;
+   criarPendenteAprovacao("acao",titulo,detalhe||"(sem texto ainda — confere e completa lá)",destino.url,"");
+   return "🔐 Preparei sem enviar nada, "+(S.perfil.nome||"Brendo")+":\n"+titulo+(detalhe?"\nRascunho: "+detalhe:"")+
+    "\nChecklist: conferir texto/valor/destinatário, produto exato se for anúncio, rótulo de IA se usar imagem/vídeo de IA."+textoPendenteAprovacao();
+ }
+ return null;
+}
+
+var EXECUTORES={calculadora:habCalculadora,lembretes:habLembretes,tarefas:habTarefas,conversor:habConversor,foco:habFoco,calma:habCalma,ingles:habIngles,senha:habSenha,sorteio:habSorteio,tabuada:habTabuada,historias:habHistorias,negocio:habNegocio,motivacao:habMotivacao,relogio:habRelogio,planejador:habPlanejador,metas:habMetas,projetos:habProjetos,pesquisa:habPesquisa,resumo:habResumo,escrita:habEscrita,anuncio:habAnuncio,financas:habFinancas,compras:habCompras,habitos:habHabitos,estudo:habEstudo,codigo:habCodigo,reuniao:habReuniao,viagem:habViagem,conteudo:habConteudo,decisao:habDecisao,briefing:habBriefing,buscamemoria:habBuscaMemoria,automacao:habAutomacao,documentos:habDocumentos,planilhas:habPlanilhas,apresentacao:habApresentacao,calendario:habCalendario,tradutor:habTradutor,imagem:habImagem,email:habEmail,arquivos:habArquivos,seguranca:habSeguranca,notas:habNotas,caixa:habCaixa,estoque:habEstoque,precificacao:habPrecificacao,cardapio:habCardapio,qrcode:habQr,linksuteis:habLinks,clima:habClima,localizacao:habLocalizacao,aparelho:habAparelho,ferramentastexto:habFerramentasTexto,datas:habDatas,juros:habJuros,saudecalc:habSaudeCalc,combustivel:habCombustivel,receita:habReceita,nomes:habNomes,checklist:habChecklist,desenho:habDesenho,musica:habMusica,piadas:habPiadas,conversormoeda:habMoeda,backuptexto:habBackupTexto,compartilhar:habCompartilhar,abrirsites:habAbrirSites,cerebronuvem:habCerebroNuvem,imagemia:habImagemIA,videoia:habVideoIA,contasseguras:habContasSeguras};
 /* Ela percebe o que ele quer, procura a habilidade, instala se faltar e já usa. */
 function detectarHabilidade(bruto,t){
+  if(/(cria|criar|gera|gerar|faz|fazer|quero|aprovo gerar).*(video|clipe|animacao)/.test(t)) return "videoia";
+  if(/(cria|criar|gera|gerar|faz|fazer|quero).*(imagem|foto|arte)/.test(t)&&!/prompt/.test(t)) return "imagemia";
+  if(/contas seguras|minhas contas|conecta.*(puter|conta)|prepara.*(postagem|mensagem|email|compra|pagamento|reserva)/.test(t)) return "contasseguras";
   if(/cerebro|inteligencia artificial|pergunta pra nuvem|pensa com ia|responde com ia/.test(t)) return "cerebronuvem";
   if(querAbrirSite(bruto,t)) return "abrirsites";
   if(/registra venda|vendeu |caixa de hoje|total do caixa/.test(t)) return "caixa";
@@ -1852,7 +2095,7 @@ function detectarHabilidade(bruto,t){
   if(/apresentacao|slides/.test(t)) return "apresentacao";
   if(/agenda compromisso|agendar compromisso|calendario/.test(t)) return "calendario";
   if(/traduz .*espanhol|para espanhol/.test(t)) return "tradutor";
-  if(/prompt de imagem|gera imagem|cria imagem/.test(t)) return "imagem";
+  if(/prompt de imagem/.test(t)) return "imagem";
   if(/escreve email|cria email|email para/.test(t)) return "email";
   if(/organiza.*arquivos|organizar arquivos/.test(t)) return "arquivos";
   if(/checklist de seguranca|seguranca digital/.test(t)) return "seguranca";
@@ -2021,7 +2264,7 @@ function desinstalarPelaLoja(id){
   if(hab) elaFala("Desinstalei "+hab.icone+" "+hab.nome+". Se quiser de volta, é só pedir 🧩",true);
 }
 function usarExemplo(id){
-  var exemplos={calculadora:"quanto é 15% de 80?",lembretes:"meus lembretes",tarefas:"minha lista",conversor:"10 km em milhas",foco:"modo foco 25 minutos",calma:"me ajuda a respirar",ingles:"me ensina inglês",senha:"gera uma senha forte",sorteio:"cara ou coroa",tabuada:"treina tabuada comigo",historias:"conta uma história",negocio:"me dá uma ideia pra vender mais",motivacao:"me motiva",relogio:"que horas são em Londres?"};
+  var exemplos={calculadora:"quanto é 15% de 80?",lembretes:"meus lembretes",tarefas:"minha lista",conversor:"10 km em milhas",foco:"modo foco 25 minutos",calma:"me ajuda a respirar",ingles:"me ensina inglês",senha:"gera uma senha forte",sorteio:"cara ou coroa",tabuada:"treina tabuada comigo",historias:"conta uma história",negocio:"me dá uma ideia pra vender mais",motivacao:"me motiva",relogio:"que horas são em Londres?",imagemia:"cria uma imagem de pizza grande saindo do forno",videoia:"cria um vídeo de pizza saindo do forno",contasseguras:"minhas contas seguras"};
   trocarAba("conversa");
   document.getElementById("texto").value=exemplos[id]||"";
   enviar();
@@ -2126,6 +2369,9 @@ function responde(bruto){
   // mexer no próprio repositório com segurança
   var cmdRepo=comandoRepositorio(bruto,t);
   if(cmdRepo) return cmdRepo;
+  // contas seguras: aprovar/recusar pendente, conectar e preparar ação
+  var cmdContas=comandoContasSeguras(bruto,t);
+  if(cmdContas) return cmdContas;
   // evoluir / instalar habilidade pedida
   var cmdHab=comandoHabilidades(bruto,t);
   if(cmdHab) return cmdHab;
@@ -2304,6 +2550,28 @@ var optEspelho=document.getElementById("optEspelhoMuse"); if(optEspelho){ optEsp
 var optCerebro=document.getElementById("optCerebroNuvem"); if(optCerebro){ optCerebro.checked=!!S.cerebroNuvem.ativo; optCerebro.addEventListener("change",function(){ S.cerebroNuvem.ativo=optCerebro.checked; salvar(); statusCerebroHtml(); }); }
 statusCerebroHtml();
 var btnCerebro=document.getElementById("btnCerebro"); if(btnCerebro) btnCerebro.addEventListener("click",function(){ trocarAba("conversa"); elaFala(usarHabilidade("cerebronuvem","liga seu cérebro",norm("liga seu cérebro")),true); });
+function pedirMidia(tipo){
+ trocarAba("conversa");
+ var campo=document.getElementById("texto");
+ if(campo){campo.placeholder=tipo==="video"?"Descreve o vídeo… ex.: pizza saindo do forno":"Descreve a imagem… ex.: pizza grande no forno a lenha"; if(campo.focus)campo.focus();}
+ elaFala(tipo==="video"?"🎬 Descreve o vídeo que você quer, "+(S.perfil.nome||"Brendo")+". Eu preparo e peço seu “aprovo” antes de gerar no Puter.":"🎨 Descreve a imagem que você quer, "+(S.perfil.nome||"Brendo")+". Eu gero grátis e mostro aqui pra baixar.",true);
+}
+var btnCriarImagem=document.getElementById("btnCriarImagem"); if(btnCriarImagem)btnCriarImagem.addEventListener("click",function(){pedirMidia("imagem");});
+var btnCriarVideo=document.getElementById("btnCriarVideo"); if(btnCriarVideo)btnCriarVideo.addEventListener("click",function(){pedirMidia("video");});
+var btnContasSeguras=document.getElementById("btnContasSeguras"); if(btnContasSeguras)btnContasSeguras.addEventListener("click",function(){trocarAba("conversa");elaFala(usarHabilidade("contasseguras","minhas contas seguras",norm("minhas contas seguras")),true);});
+function gerarMidiaDigitada(tipo){
+ var campo=document.getElementById("midiaPedido"); var tema=campo?String(campo.value||"").trim():"";
+ if(!tema){elaFala(tipo==="video"?"🎬 Escreve o tema do vídeo primeiro.":"🎨 Escreve o tema da imagem primeiro.",true);return;}
+ var comando=(tipo==="video"?"cria um vídeo de ":"cria uma imagem de ")+tema;
+ trocarAba("conversa"); elaFala(usarHabilidade(tipo==="video"?"videoia":"imagemia",comando,norm(comando)),true);
+}
+var btnGerarImagem=document.getElementById("btnGerarImagem"); if(btnGerarImagem)btnGerarImagem.addEventListener("click",function(){gerarMidiaDigitada("imagem");});
+var btnGerarVideo=document.getElementById("btnGerarVideo"); if(btnGerarVideo)btnGerarVideo.addEventListener("click",function(){gerarMidiaDigitada("video");});
+var btnContasPuter=document.getElementById("btnContasPuter"); if(btnContasPuter)btnContasPuter.addEventListener("click",function(){trocarAba("conversa");elaFala(usarHabilidade("contasseguras","conecta o Puter",norm("conecta o Puter")),true);});
+var btnContasGoogle=document.getElementById("btnContasGoogle"); if(btnContasGoogle)btnContasGoogle.addEventListener("click",function(){trocarAba("conversa");elaFala(usarHabilidade("contasseguras","conecta minha conta do Google",norm("conecta minha conta do Google")),true);});
+var btnContasFacebook=document.getElementById("btnContasFacebook"); if(btnContasFacebook)btnContasFacebook.addEventListener("click",function(){trocarAba("conversa");elaFala(usarHabilidade("contasseguras","conecta o Facebook",norm("conecta o Facebook")),true);});
+var btnContasGithub=document.getElementById("btnContasGithub"); if(btnContasGithub)btnContasGithub.addEventListener("click",function(){trocarAba("repositorio");});
+
 var btnCerebroTestar=document.getElementById("btnCerebroTestar"); if(btnCerebroTestar) btnCerebroTestar.addEventListener("click",function(){ trocarAba("conversa"); S.cerebroNuvem.ativo=true; salvar(); elaPensaNuvem("Me cumprimenta em uma frase curta e diz que seu cérebro de nuvem grátis está funcionando.",""); });
 var btnCerebroReserva=document.getElementById("btnCerebroReserva"); if(btnCerebroReserva) btnCerebroReserva.addEventListener("click",function(){ trocarAba("conversa"); S.cerebroNuvem.ativo=true; S.cerebroNuvem.puterOk=true; salvar(); statusCerebroHtml(); elaFala("☁️ Conectando o cérebro reserva grátis (Puter). Se abrir uma tela oficial dele, entra/cria conta grátis lá — eu nunca vejo sua senha. Depois me pergunta qualquer coisa 💜",true); carregarPuter().then(function(){ return pensarPuter(mensagensNuvem("Diz em uma frase curta que o cérebro reserva da Luna conectou.")); }).then(function(txt){ S.cerebroNuvem.provedor="Puter reserva"; S.cerebroNuvem.respostas=(S.cerebroNuvem.respostas||0)+1; salvar(); statusCerebroHtml(); elaFala(txt,true); }).catch(function(){ elaFala("☁️ A reserva não conectou agora, mas meu cérebro principal grátis continua ligado. Tenta de novo depois na aba 🧩 Habilidades.",true); }); });
 setTimeout(function(){ sincronizarEspelhoMuse(false); },2500);
