@@ -1,6 +1,6 @@
 {
-  "versao": "2026-12-23-acesso-maximo-1",
-  "versaoApp": "2026-12-23-luna-acesso-maximo",
+  "versao": "2026-12-23-design-claude-funcionando-1",
+  "versaoApp": "2026-12-23-luna-design-claude-funcionando",
   "habilidades": [
     "calculadora",
     "lembretes",
@@ -106,7 +106,7 @@
       "estado": "branch-pr-aprovacao"
     },
     {
-      "nome": "acesso maximo aos cerebros: local WebLLM opcional sem cota de nuvem, IA do Chrome, chaves gratuitas proprias so no aparelho fora de backup/sync, LLM7/Pollinations sem conta, Puter, Wikipedia; fila cache cooldown e espera de vaga; comando de site nunca vai pra nuvem",
+      "nome": "acesso maximo aos cerebros: local WebLLM opcional sem cota de nuvem (acordar a cada abertura), IA do Chrome, chaves gratuitas proprias so no aparelho fora de backup/sync, LLM7/Pollinations sem conta, Puter somente depois de conectar/autorizar, Wikipedia; fila cache cooldown espera de vaga e prazo total; comando de site nunca vai pra nuvem",
       "estado": "multiplas-rotas-gratuitas-cota-propria-por-provedor"
     },
     {
@@ -131,7 +131,7 @@
     },
     {
       "nome": "sincronizar entre celulares",
-      "estado": "criptografado-aes-gcm-senha-so-no-aparelho"
+      "estado": "criptografado-aes-gcm-codigo-forte-senha-10-mais-apagar-pacote-senha-so-no-aparelho"
     },
     {
       "nome": "enviar de verdade telegram discord webhook",
@@ -148,6 +148,10 @@
     {
       "nome": "facebook pagina instagram threads whatsapp cloud gmail agenda slack mastodon bluesky x linkedin pinterest mercado pago pix",
       "estado": "api-oficial-com-conector-e-aprovacao-custos-da-plataforma-quando-houver"
+    },
+    {
+      "nome": "design chat profissional tipo Muse + funcionamento auditado: conversa primeiro, Poderes com busca no topo, aprovacoes com prazo/fila, segredos fora de historico/backup/sync, Puter so autorizado, cerebro com prazo total, sync forte com apagar pacote, diagnostico sem gastar cota",
+      "estado": "publicado-84-habilidades-sem-remover-funcao-limites-reais"
     }
   ]
 }
