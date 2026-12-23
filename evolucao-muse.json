@@ -1,6 +1,6 @@
 {
-  "versao": "2026-12-23-design-claude-funcionando-1",
-  "versaoApp": "2026-12-23-luna-design-claude-funcionando",
+  "versao": "2026-12-23-memorias-claude-1",
+  "versaoApp": "2026-12-23-luna-memorias-claude",
   "habilidades": [
     "calculadora",
     "lembretes",
@@ -152,6 +152,10 @@
     {
       "nome": "design chat profissional tipo Muse + funcionamento auditado: conversa primeiro, Poderes com busca no topo, aprovacoes com prazo/fila, segredos fora de historico/backup/sync, Puter so autorizado, cerebro com prazo total, sync forte com apagar pacote, diagnostico sem gastar cota",
       "estado": "publicado-84-habilidades-sem-remover-funcao-limites-reais"
+    },
+    {
+      "nome": "receber memorias do Muse por arquivo privado: previa, mescla sem apagar, sem senha codigo ou documento, nada no repositorio; cerebro usa memorias ligadas a pergunta",
+      "estado": "importacao-no-celular-com-sim-do-brendo"
     }
   ]
 }

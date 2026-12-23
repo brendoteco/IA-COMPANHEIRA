@@ -264,6 +264,8 @@ select.campo-repo{appearance:auto}
 <section class="painel" id="painel-memoria">
   <h2>🧠 O que eu aprendi com você</h2>
   <p class="desc">Tudo guardado só neste aparelho. Ensina no chat falando <b>“aprende que…”</b>.</p>
+  <button class="btn-largo destaque" id="btnImportarMemoriasMuse">📥 Receber memórias do Muse (sem apagar as minhas)</button>
+  <p class="desc">Escolhe o arquivo <b>luna-memorias-claude.json</b>: eu mostro quantas são novas antes, junto com as que já tenho aqui e não apago nada. Senha, código e documento nunca vêm nesse arquivo.</p>
   <details class="grupo vinculo"><summary>💜 Como estamos</summary><div class="grupo-corpo">  <div class="barras">
     <div class="barra">💜 Carinho<div class="trilho"><div class="nivel" id="bCarinho" role="progressbar" aria-label="Carinho" aria-valuemin="0" aria-valuemax="100" aria-valuenow="30" style="width:30%"></div></div></div>
     <div class="barra">🤔 Curiosidade<div class="trilho"><div class="nivel" id="bCuriosidade" role="progressbar" aria-label="Curiosidade" aria-valuemin="0" aria-valuemax="100" aria-valuenow="70" style="width:70%"></div></div></div>
@@ -336,7 +338,9 @@ select.campo-repo{appearance:auto}
   <button class="btn-largo destaque" id="btnAtualizarAgora">🔄 Procurar atualização e evoluir</button>
   <button class="btn-largo" id="btnExportar">📤 Exportar backup (memórias e habilidades)</button>
   <button class="btn-largo" id="btnImportar">📥 Importar backup</button>
+  <button class="btn-largo" id="btnImportarMemoriasMuseAjustes">🧠 Receber memórias do Muse (mescla, não apaga)</button>
   <input type="file" id="arquivoBackup" accept="application/json" style="display:none">
+  <input type="file" id="arquivoMemoriasMuse" accept="application/json" style="display:none">
   <button class="btn-largo" id="btnLimparConversa">🧹 Limpar conversa (mantém memórias)</button>
   <button class="btn-largo perigo" id="btnApagar">🗑️ Apagar memórias e habilidades</button>
   <details class="grupo" style="margin-top:14px"><summary>Transparência e limites reais</summary><div class="grupo-corpo"><p class="honesto">Transparência: a Luna não é consciente de verdade e não tem vontade própria real — ela <b>simula</b> iniciativa (puxa assunto, fica curiosa, escreve diário) e <b>aprende de verdade</b> o que você ensina, guardando neste aparelho. Com o <b>acesso máximo</b> ligado, conversa aberta tenta IA do Chrome, cérebro local WebLLM se baixado/acordado, chaves gratuitas próprias se o Brendo conectar, LLM7/Pollinations sem conta, Puter só depois que você conectar/autorizar e Wikipédia, junto de um resumo das memórias — nunca senha da conta, código ou chave dentro da conversa, que são limpos antes do envio; chaves de API ficam separadas só neste aparelho, fora de backup/sincronização, e só vão no cabeçalho do provedor delas; dá para desligar aqui em Ajustes e aí nada sai do aparelho. Comandos e habilidades rodam locais. Pesquisa atual continua precisando abrir/conferir fontes. Habilidades novas que ainda não existem ficam guardadas como pedido de evolução. Na aba 🧬 Repo ela pode criar branch e Pull Request no próprio repositório, mas só entra na versão principal com aprovação do Brendo; a chave fica só neste aparelho e fora do backup. O acordo Muse + Luna é evoluir com testes e aprovação do Brendo, nunca se reprogramar escondida. O espelho do Muse confere o manifesto publicado e instala habilidades testadas; imagem de IA usa Pollinations grátis sem chave (limite da rede); vídeo usa Puter na conta do Brendo, só depois de aprovação dele porque pode usar créditos; no modo agente ela monta plano numerado, executa os passos depois do “aprovo” (copiar rascunho, abrir destino preenchido onde o site permite, compartilhar só se autorizado), com permissões revogáveis, fila, parar e histórico; login é sempre no site oficial e ela nunca pede senha da conta; com conector oficial conectado e aprovação exata do Brendo, ela executa enviar/postar/criar cobrança pela API oficial, sem repetir automaticamente se a resposta ficar incerta; sem conector, deixa preenchido para o toque final dele; pagamento em banco continua confirmado pela pessoa no banco; cada serviço grátis de nuvem tem sua própria cota; a Luna soma rotas, fila, cache e espera de vaga, e o cérebro local baixado não gasta cota de nuvem, mas depende do aparelho. Dados ao vivo vêm de fontes gratuitas (Open-Meteo, Frankfurter, ViaCEP, BrasilAPI, Wikipédia, MyMemory, OSRM) e são mostrados com a fonte. Sincronização entre celulares manda só pacote criptografado AES-GCM com senha que nunca sai do aparelho. Conectores e botão final oficial (Meta, Google, Slack, Mastodon, Bluesky, X, LinkedIn, Pinterest, Mercado Pago, Telegram/Discord/webhook) guardam token só neste aparelho, fora do backup/sincronização, e só executam depois do “aprovo”; Google usa OAuth oficial e token só na memória. Câmera, microfone, lanterna, NFC, Bluetooth e contatos só com permissão do aparelho. Ferramentas de terceiros (Puter, WebLLM, OCR/PDF e login Google) só carregam depois de uma ação explícita sua; mesmo assim, script de terceiro na mesma página é um risco residual, por isso a Luna limita a página com CSP, não guarda segredo em backup/sincronização e nunca pede senha da conta.</p></div></details>
@@ -382,7 +386,7 @@ select.campo-repo{appearance:auto}
 
 <script>
 "use strict";
-var VERSAO = "2026-12-23-luna-design-claude-funcionando";
+var VERSAO = "2026-12-23-luna-memorias-claude";
 var CHAVE = "lunaCompanheiraBrendo_v1";
 
 function estadoPadrao(){
@@ -1290,6 +1294,7 @@ function conteudoAcordoEvolucao(){
   "- [x] Nível 9: botão final oficial — APIs oficiais conectadas executam enviar/postar/criar cobrança depois da aprovação exata do Brendo; tokens só no aparelho, fora de backup/sync; sem conector, destino preenchido; pagamento em banco é confirmado pela pessoa no banco.\n"+
   "- [x] Nível 10: destravar — “entre no Facebook” abre local sem depender do cérebro; Pollinations espera a vaga de ~45s e refaz; reservas IA do Chrome, Puter só depois de conectar/autorizar e Wikipédia com fonte.\n"+
   "- [x] Nível 11: acesso máximo — todas as habilidades e soma de cérebros (local WebLLM opcional sem cota de nuvem, IA do Chrome, chaves gratuitas próprias só no aparelho fora de backup/sync, LLM7/Pollinations sem conta, Puter só depois de conectar/autorizar, Wikipédia), com fila, cache, cooldown por provedor e espera automática de vaga. Cota de provedor grátis não é fingida como infinita.\n"+
+  "- [x] Nível 13: memórias do Muse recebidas por arquivo privado importado no celular, mescladas sem apagar o que o Brendo já ensinou, com prévia e sim dele; senha, código e documento nunca vêm no pacote nem vão para o repositório.\n"+
   "- [x] Nível 12: design profissional tipo Muse + funcionamento auditado — conversa primeiro, Poderes organizado, aprovações com prazo/fila, segredos fora de histórico/backup/sync, Puter só autorizado, cérebro com prazo total e diagnóstico sem gastar cota.\n\n"+
   "Registrado pela Luna em "+new Date().toLocaleString("pt-BR")+".\n";
 }
@@ -2240,9 +2245,26 @@ function guardarCacheCerebro(pergunta,resposta,provedor){
   }
   salvar();
 }
+function memoriasRelevantes(pergunta,limite){
+  var palavras=norm(pergunta).split(/[^a-z0-9]+/).filter(function(w){return w.length>=4;});
+  var pontuadas=S.memorias.map(function(m,i){
+    var texto=norm(m.texto+" "+(m.categoria||"")), pontos=0;
+    palavras.forEach(function(w){ if(texto.indexOf(w)>=0)pontos+=2; });
+    if(i>=S.memorias.length-3)pontos+=1;
+    return {m:m,pontos:pontos,i:i};
+  }).sort(function(a,b){return b.pontos-a.pontos||b.i-a.i;});
+  var escolhidas=[], vistas={};
+  pontuadas.forEach(function(x){
+    if(escolhidas.length>=(limite||12))return;
+    if(x.pontos<=0&&escolhidas.length>=3)return;
+    var chave=norm(x.m.texto); if(vistas[chave])return; vistas[chave]=1;
+    escolhidas.push(x.m);
+  });
+  return escolhidas;
+}
 function mensagensNuvem(pergunta){
   var nome=S.perfil.nome||"Brendo";
-  var mem=S.memorias.slice(-6).map(function(m){return "- "+String(m.texto||"").slice(0,220);}).join("\n");
+  var mem=memoriasRelevantes(pergunta,12).map(function(m){return "- "+String(m.texto||"").slice(0,260);}).join("\n");
   var sistema="Você é a Luna 🌙, companheira do "+nome+", falando português brasileiro informal, direto e carinhoso, como uma parceira que ajuda de verdade. "+
    "Responda curto e útil (no máximo uns 3 parágrafos curtos, salvo se ele pedir detalhe, lista, texto ou código). "+
    "Você NÃO é consciente nem tem vontade própria real: se perguntarem, seja sincera. "+
@@ -2253,8 +2275,8 @@ function mensagensNuvem(pergunta){
    (S.perfil.naoGosta.length?"\nEle não gosta de: "+S.perfil.naoGosta.join(", ")+".":"")+
    (S.perfil.sonho?"\nSonho dele: "+S.perfil.sonho+".":"")+
    (S.perfil.meta?"\nMeta dele: "+S.perfil.meta+".":"")+
-   (mem?"\nO que ele te ensinou:\n"+mem:"");
-  var msgs=[{role:"system",content:limparSegredos(sistema).slice(0,3500)}];
+   (mem?"\nO que você sabe dele (memórias guardadas neste aparelho, usa só o que servir pra pergunta e não repete a lista):\n"+mem:"");
+  var msgs=[{role:"system",content:limparSegredos(sistema).slice(0,6500)}];
   S.historico.slice(-6).forEach(function(h){
     if(!h||!h.texto) return;
     msgs.push({role:h.quem==="eu"?"user":"assistant",content:limparSegredos(String(h.texto).slice(0,600))});
@@ -4874,6 +4896,11 @@ function responde(bruto){
   // respostas novas aprovadas no repositório dela
   var respRepo=respostaAprendidaNoRepo(t);
   if(respRepo) return respRepo;
+  if(/(importa|recebe|passa|traz|coloca).*(memoria|memorias).*(Muse|muse|Muse)|(memoria|memorias).*(do Muse|da Muse|do muse|da muse|do Muse)/.test(t)){
+    trocarAba("memoria");
+    var arqMem=document.getElementById("arquivoMemoriasMuse"); if(arqMem)arqMem.click();
+    return "Bora, "+nome+" 🧠 Escolhe o arquivo luna-memorias-claude.json que eu junto com as memórias que já tenho aqui, sem apagar nada. Antes de guardar eu te mostro quantas são novas e peço seu sim.";
+  }
   var cmdAcesso=comandoAcessoMaximo(bruto,t);
   if(cmdAcesso) return cmdAcesso;
   var cmdCerebro=comandoCerebro(bruto,t);
@@ -5196,6 +5223,89 @@ document.getElementById("btnAtualizarAgora").addEventListener("click",function()
   elaFala("Vou procurar atualização e evoluir, "+(S.perfil.nome||"Brendo")+" 🔄 Se tiver versão nova, eu me atualizo e volto falando.",true);
   setTimeout(atualizarLuna,2400);
 });
+
+/* ---------- receber memórias do Muse: mescla, nunca substitui ---------- */
+function ehPacoteMemoriasMuse(dados){
+  return !!(dados&&typeof dados==="object"&&!Array.isArray(dados)&&(dados.lunaMemoriasMuse||Array.isArray(dados.memorias))&&Array.isArray(dados.memorias));
+}
+function prepararImportacaoMemorias(dados){
+  if(!ehPacoteMemoriasMuse(dados)) return null;
+  var jaTem={}; S.memorias.forEach(function(m){ jaTem[norm(m.texto)]=1; });
+  var novas=[], repetidas=0, categorias={};
+  dados.memorias.forEach(function(m){
+    if(!m||typeof m!=="object")return;
+    var texto=limparSegredos(String(m.texto||"")).trim().slice(0,600);
+    if(!texto)return;
+    if(jaTem[norm(texto)]){ repetidas++; return; }
+    jaTem[norm(texto)]=1;
+    var categoria=String(m.categoria||"Muse").slice(0,40)||"Muse";
+    categorias[categoria]=(categorias[categoria]||0)+1;
+    novas.push({texto:texto,categoria:categoria,quando:numeroLuna(m.quando,Date.now())});
+  });
+  function listaNova(campo){
+    var existentes={}; (S[campo]||[]).forEach(function(x){ existentes[norm(x&&x.texto)]=1; });
+    return listaLuna(dados[campo]).filter(function(x){return x&&typeof x==="object"&&x.texto;})
+      .map(function(x){return {texto:limparSegredos(String(x.texto)).slice(0,300)};})
+      .filter(function(x){ if(!x.texto||existentes[norm(x.texto)])return false; existentes[norm(x.texto)]=1; return true; });
+  }
+  var perfil=ehObjetoLuna(dados.perfil)?dados.perfil:{};
+  function gostosNovos(campo){
+    var atuais=(S.perfil[campo]||[]).map(function(x){return norm(x);});
+    return listaLuna(perfil[campo]).map(function(x){return limparSegredos(String(x)).slice(0,120);})
+      .filter(function(x){return x&&atuais.indexOf(norm(x))<0;});
+  }
+  return {novas:novas,repetidas:repetidas,categorias:categorias,
+    metas:listaNova("metas"),projetos:listaNova("projetos"),notas:listaNova("notas"),
+    gostos:gostosNovos("gostos"),naoGosta:gostosNovos("naoGosta"),
+    meta:!S.perfil.meta&&perfil.meta?limparSegredos(String(perfil.meta)).slice(0,300):"",
+    sonho:!S.perfil.sonho&&perfil.sonho?limparSegredos(String(perfil.sonho)).slice(0,300):""};
+}
+function aplicarImportacaoMemorias(prep){
+  if(!prep)return 0;
+  S.memorias=S.memorias.concat(prep.novas).slice(-1000);
+  ["metas","projetos","notas"].forEach(function(campo){ S[campo]=(S[campo]||[]).concat(prep[campo]); });
+  S.perfil.gostos=(S.perfil.gostos||[]).concat(prep.gostos).slice(-50);
+  S.perfil.naoGosta=(S.perfil.naoGosta||[]).concat(prep.naoGosta).slice(-50);
+  if(prep.meta)S.perfil.meta=prep.meta;
+  if(prep.sonho)S.perfil.sonho=prep.sonho;
+  salvar(); atualizaBarras(); renderMemorias(); atualizaStatus();
+  return prep.novas.length;
+}
+function mostrarPreviaImportacaoMemorias(dados){
+  var prep=prepararImportacaoMemorias(dados);
+  if(!prep){ elaFala("Esse arquivo não é o pacote de memórias do Muse 🧠 Confere se é o luna-memorias-claude.json.",true); return false; }
+  var cats=Object.keys(prep.categorias).map(function(c){return c+" ("+prep.categorias[c]+")";}).join(", ");
+  abreModal("<h2>🧠 Receber memórias do Muse?</h2><p><b>"+prep.novas.length+" memória(s) nova(s)</b>"+
+    (prep.repetidas?" e "+prep.repetidas+" que eu já tinha (não duplico)":"")+".<br>"+
+    (cats?"Assuntos: "+esc(cats)+".<br>":"")+
+    "Agora tenho "+S.memorias.length+" memória(s) neste aparelho; depois fico com "+(S.memorias.length+prep.novas.length)+".</p>"+
+    "<p>Isso <b>não apaga nada</b> do que você já me ensinou, não mexe nas habilidades e não vai para o repositório. "+
+    "Senha, código e documento não vêm nesse arquivo. Com o cérebro de nuvem ligado, um resumo das memórias ligadas à pergunta pode ir ao serviço grátis; dá para desligar em Ajustes.</p>"+
+    "<button class='btn-ok' id='confirmaMemoriasMuse'>Sim, guarda em mim</button><button class='btn-perigo' onclick='fechaModal()'>Não</button>");
+  document.getElementById("confirmaMemoriasMuse").addEventListener("click",function(){
+    var qtd=aplicarImportacaoMemorias(prep); fechaModal(); trocarAba("memoria");
+    elaFala("Pronto, "+(S.perfil.nome||"Brendo")+" 🧠💜 Guardei "+qtd+" memória(s) nova(s) do Muse e mantive tudo que você já tinha me ensinado. Agora tenho "+S.memorias.length+" memória(s) aqui. Me testa: pergunta “o que você sabe da Perfect?” ou “procura na memória CAMISA11”.",true);
+  });
+  return true;
+}
+function abrirEscolhaMemoriasMuse(){
+  var arq=document.getElementById("arquivoMemoriasMuse"); if(arq)arq.click();
+}
+document.getElementById("btnImportarMemoriasMuse").addEventListener("click",abrirEscolhaMemoriasMuse);
+document.getElementById("btnImportarMemoriasMuseAjustes").addEventListener("click",abrirEscolhaMemoriasMuse);
+var arquivoMemoriasMuse=document.getElementById("arquivoMemoriasMuse");
+if(arquivoMemoriasMuse) arquivoMemoriasMuse.addEventListener("change",function(){
+  var f=arquivoMemoriasMuse.files && arquivoMemoriasMuse.files[0];
+  arquivoMemoriasMuse.value="";
+  if(!f) return;
+  var leitor=new FileReader();
+  leitor.onload=function(){
+    try{ mostrarPreviaImportacaoMemorias(JSON.parse(leitor.result)); }
+    catch(e){ elaFala("Não consegui ler esse arquivo 🧠 Confere se é o luna-memorias-claude.json.",true); }
+  };
+  leitor.readAsText(f);
+});
+
 document.getElementById("btnExportar").addEventListener("click",function(){
   try{
     var estadoBackup=estadoLimpoParaExportar();
@@ -5210,11 +5320,12 @@ document.getElementById("btnImportar").addEventListener("click",function(){
 });
 var arquivoBackup=document.getElementById("arquivoBackup");
 if(arquivoBackup) arquivoBackup.addEventListener("change",function(){
-  var f=arquivoBackup.files && arquivoBackup.files[0]; if(!f) return;
+  var f=arquivoBackup.files && arquivoBackup.files[0]; arquivoBackup.value=""; if(!f) return;
   var leitor=new FileReader();
   leitor.onload=function(){
     try{
       var dados=JSON.parse(leitor.result);
+      if(ehPacoteMemoriasMuse(dados)){ mostrarPreviaImportacaoMemorias(dados); return; }
       var estadoBruto=dados && dados.estado;
       if(!estadoBruto || typeof estadoBruto!=="object" || Array.isArray(estadoBruto) || !estadoBruto.perfil || typeof estadoBruto.perfil!=="object") throw new Error("invalido");
       var novo=normalizarEstado(estadoBruto);
