@@ -55,6 +55,41 @@ footer{max-width:640px;width:100%;margin:0 auto;padding:8px 12px calc(12px + env
 .btn-ok{background:rgba(255,255,255,.16);color:#fff}
 .memoria-item{background:rgba(255,255,255,.09);border-radius:12px;padding:9px 12px;margin:0 0 8px;font-size:14.5px;line-height:1.4}
 .memoria-item small{opacity:.65;display:block;margin-top:3px}
+#status{margin-top:6px;font-size:12.5px;opacity:.9}
+#status .ponto{color:#4ade80}
+.abas{max-width:640px;width:100%;margin:10px auto 0;padding:0 12px;display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.abas button{background:rgba(255,255,255,.10);color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:13px;padding:10px 4px;font-size:13.5px;font-weight:700;cursor:pointer}
+.abas button.ativa{background:linear-gradient(135deg,#7c3aed,#c026d3);border-color:transparent}
+.painel{display:none;flex:1;overflow-y:auto;padding:14px;max-width:640px;width:100%;margin:0 auto}
+.painel.aberto{display:block}
+.painel h2{font-size:19px;margin:4px 0 6px}
+.painel .desc{font-size:14px;opacity:.85;line-height:1.45;margin:0 0 12px}
+.cartao{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:14px;margin:0 0 12px}
+.cartao h3{margin:0 0 4px;font-size:16px}
+.cartao p{margin:0;font-size:14px;opacity:.88;line-height:1.45}
+.evolucao-barra{height:12px;background:rgba(255,255,255,.16);border-radius:99px;overflow:hidden;margin:9px 0 5px}
+.evolucao-barra div{height:100%;background:linear-gradient(90deg,#a78bfa,#ff8ad8,#ffcf5c);border-radius:99px;transition:width .8s}
+#buscaHabilidade{width:100%;border:0;border-radius:14px;padding:13px 14px;font-size:16px;background:rgba(255,255,255,.95);color:#24103f;outline:none;margin:0 0 12px}
+.grade{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:430px){.grade{grid-template-columns:1fr}}
+.hab{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:13px;display:flex;flex-direction:column;gap:6px}
+.hab .icone-hab{font-size:27px}
+.hab h3{margin:0;font-size:15.5px}
+.hab p{margin:0;font-size:13px;opacity:.86;line-height:1.4;flex:1}
+.hab .exemplo{font-size:12.5px;opacity:.75;font-style:italic}
+.selo{display:inline-block;font-size:11px;font-weight:800;border-radius:99px;padding:3px 9px;background:rgba(74,222,128,.22);color:#86efac}
+.selo.disponivel{background:rgba(255,207,92,.2);color:#ffdf8e}
+.hab button{border:0;border-radius:11px;padding:10px;font-size:14px;font-weight:800;cursor:pointer;background:linear-gradient(135deg,#ff8ad8,#ffcf5c);color:#3a1454}
+.hab button.usar{background:rgba(255,255,255,.16);color:#fff}
+.hab button.remover{background:transparent;color:#ffb4c8;font-weight:600;padding:5px}
+.progresso-instala{height:9px;background:rgba(255,255,255,.16);border-radius:99px;overflow:hidden}
+.progresso-instala div{height:100%;width:0;background:linear-gradient(90deg,#4ade80,#ffcf5c);transition:width .45s}
+.pedido-item,.tarefa-item,.lembrete-item{background:rgba(255,255,255,.09);border-radius:12px;padding:10px 12px;margin:0 0 8px;font-size:14.5px;line-height:1.45}
+.ajuste-linha{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.12);font-size:15px}
+.ajuste-linha input{width:21px;height:21px;accent-color:#c026d3}
+.btn-largo{width:100%;border:0;border-radius:13px;padding:13px;font-size:15px;font-weight:800;cursor:pointer;margin:8px 0 0;background:rgba(255,255,255,.15);color:#fff}
+.btn-largo.destaque{background:linear-gradient(135deg,#ff8ad8,#ffcf5c);color:#3a1454}
+.btn-largo.perigo{background:rgba(225,29,72,.22);color:#ffb4c8}
 </style>
 </head>
 <body>
@@ -63,6 +98,7 @@ footer{max-width:640px;width:100%;margin:0 auto;padding:8px 12px calc(12px + env
   <div class="avatar" id="avatar"><div class="olho e"></div><div class="olho d"></div><div class="boca"></div></div>
   <h1>Luna 🌙</h1>
   <div class="sub">Sua companheira que aprende com você, Brendo</div>
+  <div id="status"><span class="ponto">●</span> <span id="statusTexto">online</span></div>
   <div class="barras">
     <div class="barra">💜 Carinho<div class="trilho"><div class="nivel" id="bCarinho" style="width:30%"></div></div></div>
     <div class="barra">🤔 Curiosidade<div class="trilho"><div class="nivel" id="bCuriosidade" style="width:70%"></div></div></div>
@@ -71,14 +107,54 @@ footer{max-width:640px;width:100%;margin:0 auto;padding:8px 12px calc(12px + env
   <div id="nivel"></div>
 </header>
 
+<nav class="abas">
+  <button id="abaBtn-conversa" class="ativa" onclick="trocarAba('conversa')">💬 Conversa</button>
+  <button id="abaBtn-habilidades" onclick="trocarAba('habilidades')">🧩 Habilidades</button>
+  <button id="abaBtn-memoria" onclick="trocarAba('memoria')">🧠 Memória</button>
+  <button id="abaBtn-ajustes" onclick="trocarAba('ajustes')">⚙️ Ajustes</button>
+</nav>
+
 <div id="chat" aria-live="polite"></div>
 
-<div class="acoes">
+<section class="painel" id="painel-habilidades">
+  <h2>🧩 Habilidades da Luna</h2>
+  <p class="desc">Peça no chat — <b>“instala calculadora”</b>, <b>“quero que você aprenda a me lembrar das coisas”</b> — que eu procuro a habilidade, instalo em mim e já uso. Ou instale aqui:</p>
+  <div class="cartao" id="cartaoEvolucao"></div>
+  <input id="buscaHabilidade" placeholder="🔍 Procurar habilidade… ex.: lembrete, conta, inglês">
+  <div class="grade" id="gradeHabilidades"></div>
+  <div id="pedidosEvolucao"></div>
+</section>
+
+<section class="painel" id="painel-memoria">
+  <h2>🧠 O que eu aprendi com você</h2>
+  <p class="desc">Tudo guardado só neste aparelho. Ensina no chat falando <b>“aprende que…”</b>.</p>
+  <div id="listaMemorias"></div>
+</section>
+
+<section class="painel" id="painel-ajustes">
+  <h2>⚙️ Ajustes</h2>
+  <p class="desc" id="versaoTexto"></p>
+  <div class="cartao">
+    <label class="ajuste-linha"><span>💬 Ela puxa assunto sozinha</span><input type="checkbox" id="optIniciativa" checked></label>
+    <label class="ajuste-linha"><span>🔊 Ela fala em voz alta</span><input type="checkbox" id="optFala"></label>
+    <label class="ajuste-linha"><span>🎙️ Conversar por voz</span><input type="checkbox" id="optConversa"></label>
+  </div>
+  <button class="btn-largo destaque" id="btnAtualizarAgora">🔄 Procurar atualização e evoluir</button>
+  <button class="btn-largo" id="btnExportar">📤 Exportar backup (memórias e habilidades)</button>
+  <button class="btn-largo" id="btnImportar">📥 Importar backup</button>
+  <input type="file" id="arquivoBackup" accept="application/json" style="display:none">
+  <button class="btn-largo" id="btnLimparConversa">🧹 Limpar conversa (mantém memórias)</button>
+  <button class="btn-largo perigo" id="btnApagar">🗑️ Apagar memórias e habilidades</button>
+  <p class="honesto" style="margin-top:14px">Transparência: a Luna não é consciente de verdade e não tem vontade própria real — ela <b>simula</b> iniciativa (puxa assunto, fica curiosa, escreve diário) e <b>aprende de verdade</b> o que você ensina, guardando só neste aparelho, sem mandar pra ninguém. Habilidades novas que ainda não existem ficam guardadas como pedido de evolução e entram numa próxima versão — aí ela se atualiza sozinha.</p>
+</section>
+
+<div class="acoes" id="acoesRapidas">
   <button id="btnAssunto">💬 Puxa um assunto</button>
   <button id="btnMemorias">🧠 O que você aprendeu</button>
   <button id="btnDiario">📔 Diário dela</button>
   <button id="btnSurpresa">🎲 Surpreende-me</button>
   <button id="btnFalaComigo">🔊 Se atualiza e fala comigo</button>
+  <button id="btnHabilidades">🧩 Instalar habilidade</button>
 </div>
 
 <footer>
@@ -87,20 +163,13 @@ footer{max-width:640px;width:100%;margin:0 auto;padding:8px 12px calc(12px + env
     <input id="texto" placeholder="Conversa comigo… ensina: “aprende que eu gosto de…”" autocomplete="off">
     <button class="icone" id="enviar">Enviar</button>
   </div>
-  <div class="opcoes">
-    <label><input type="checkbox" id="optIniciativa" checked> Ela puxa assunto sozinha</label>
-    <label><input type="checkbox" id="optFala"> Ela fala em voz alta 🔊</label>
-    <label><input type="checkbox" id="optConversa"> Conversar por voz 🎙️</label>
-    <button id="btnApagar" style="background:none;border:0;color:#ffb4c8;cursor:pointer;font-size:13px">🗑️ Apagar memórias</button>
-  </div>
 </footer>
-<p class="honesto">Transparência: a Luna não é consciente de verdade e não tem vontade própria real — ela <b>simula</b> iniciativa (puxa assunto, fica curiosa, escreve diário) e <b>aprende de verdade</b> o que você ensina, guardando só neste aparelho, sem mandar pra ninguém.</p>
 
 <div class="modal" id="modal"><div class="caixa" id="modalCaixa"></div></div>
 
 <script>
 "use strict";
-var VERSAO = "2026-12-23-luna-voz-atualiza";
+var VERSAO = "2026-12-23-luna-profissional-habilidades";
 var CHAVE = "lunaCompanheiraBrendo_v1";
 
 function estadoPadrao(){
@@ -111,13 +180,20 @@ function estadoPadrao(){
     humorLog:[],
     carinho:30, curiosidade:70, energia:60,
     mensagens:0, visitas:0, ultimaVisita:0, criadoEm:Date.now(),
-    iniciativa:true, fala:false, conversaVoz:false
+    iniciativa:true, fala:false, conversaVoz:false,
+    habilidades:{}, pedidosEvolucao:[], lembretes:[], tarefas:[], xp:0, quiz:null
   };
 }
 var S;
 try{ S = JSON.parse(localStorage.getItem(CHAVE)) || estadoPadrao(); }catch(e){ S = estadoPadrao(); }
 if(!S.perfil) S = estadoPadrao();
 if(typeof S.conversaVoz==="undefined") S.conversaVoz=false;
+if(!S.habilidades) S.habilidades={};
+if(!S.pedidosEvolucao) S.pedidosEvolucao=[];
+if(!S.lembretes) S.lembretes=[];
+if(!S.tarefas) S.tarefas=[];
+if(typeof S.xp==="undefined") S.xp=0;
+if(typeof S.quiz==="undefined") S.quiz=null;
 function salvar(){ try{ localStorage.setItem(CHAVE, JSON.stringify(S)); }catch(e){} }
 
 var chat = document.getElementById("chat");
@@ -262,6 +338,7 @@ function atualizarLuna(){
   });
 }
 function querAtualizarEVoz(t){
+  if(/habilidad/.test(t)) return false;
   return /(atualiz|renova).*(falar|voz|convers)/.test(t)
       || /(falar|conversar).*(atualiz)/.test(t)
       || /^(se )?atualiza( ai| aí)?\b/.test(t)
@@ -294,6 +371,453 @@ function aprende(texto,categoria){
   S.carinho=Math.min(100,S.carinho+3);
   salvar(); atualizaBarras();
   return true;
+}
+
+/* ============================================================
+   HABILIDADES — ela procura, instala nela mesma e evolui.
+   Catálogo embutido: instalar = ativar + guardar no aparelho.
+   Pedido que ainda não existe vira "pedido de evolução" e
+   entra numa próxima versão; aí ela se atualiza sozinha.
+   ============================================================ */
+var CATALOGO=[
+ {id:"calculadora",icone:"🧮",nome:"Calculadora que fala",desc:"Contas, porcentagem e troco, falando o resultado.",exemplo:"“quanto é 15% de 80?”",chaves:"calculadora conta contas matematica porcentagem porcento troco soma subtrai multiplica divide preco desconto"},
+ {id:"lembretes",icone:"⏰",nome:"Lembretes",desc:"Ela te lembra na hora certa, falando e avisando na tela.",exemplo:"“me lembra daqui 10 minutos de beber água”",chaves:"lembrete lembretes lembrar alarme avisa aviso horario agenda compromisso"},
+ {id:"tarefas",icone:"✅",nome:"Lista de tarefas e compras",desc:"Guarda sua lista, risca o que fez e mostra quando pedir.",exemplo:"“adiciona na lista comprar mussarela”",chaves:"lista tarefas tarefa compras mercado anotar anotacao afazeres"},
+ {id:"conversor",icone:"🔄",nome:"Conversor de medidas",desc:"Km/milhas, kg/libras, °C/°F, cm/polegadas e litros.",exemplo:"“10 km em milhas”",chaves:"conversor converter conversao medidas km milhas kg libras temperatura celsius fahrenheit polegadas"},
+ {id:"foco",icone:"🎯",nome:"Modo foco (Pomodoro)",desc:"Timer de concentração: ela avisa quando terminar.",exemplo:"“modo foco 25 minutos”",chaves:"foco pomodoro concentracao concentrar timer cronometro estudar trabalho"},
+ {id:"calma",icone:"🌬️",nome:"Respiração e calma",desc:"Respiração guiada pra baixar a ansiedade.",exemplo:"“me ajuda a respirar”",chaves:"respiracao respirar calma acalmar ansiedade relaxar estresse meditar"},
+ {id:"ingles",icone:"🇺🇸",nome:"Professora de inglês",desc:"Traduz palavras do dia a dia e ensina uma por dia.",exemplo:"“como fala obrigado em inglês?”",chaves:"ingles english traduzir traducao idioma palavra lingua"},
+ {id:"senha",icone:"🔐",nome:"Geradora de senha forte",desc:"Cria senha forte na hora, só pra você copiar.",exemplo:"“gera uma senha forte”",chaves:"senha senhas forte segura seguranca gerar"},
+ {id:"sorteio",icone:"🎲",nome:"Sorteios e decisões",desc:"Cara ou coroa, dado e sorteio entre opções.",exemplo:"“sorteia entre pizza, lanche ou espetinho”",chaves:"sorteio sortear sorte cara ou coroa dado decidir escolha aleatorio"},
+ {id:"tabuada",icone:"✖️",nome:"Treino de tabuada",desc:"Ela pergunta, você responde e ela corrige com carinho.",exemplo:"“treina tabuada comigo”",chaves:"tabuada treino treinar multiplicacao quiz jogo matematica"},
+ {id:"historias",icone:"📖",nome:"Contadora de histórias",desc:"Histórias curtinhas com você e suas memórias.",exemplo:"“conta uma história”",chaves:"historia historias contar conto dormir crianca"},
+ {id:"negocio",icone:"💼",nome:"Ideias de negócio e vendas",desc:"Ideias práticas pra vender mais, usando o que ela sabe de você.",exemplo:"“me dá uma ideia pra vender mais”",chaves:"negocio vender vendas marketing dinheiro ideia ideias empreender lucro cliente"},
+ {id:"motivacao",icone:"🔥",nome:"Motivação do dia",desc:"Frase forte pra levantar e ir pra cima.",exemplo:"“me motiva”",chaves:"motivacao motiva motivar frase frases animo forca"},
+ {id:"relogio",icone:"🌍",nome:"Relógio do mundo",desc:"Que horas são nas cidades do mundo.",exemplo:"“que horas são em Nova York?”",chaves:"relogio mundo horas cidade fuso horario pais"}
+];
+function habilidadePorId(id){ for(var i=0;i<CATALOGO.length;i++) if(CATALOGO[i].id===id) return CATALOGO[i]; return null; }
+function temHabilidade(id){ return !!(S.habilidades && S.habilidades[id]); }
+function qtdHabilidades(){ return Object.keys(S.habilidades||{}).length; }
+function nivelEvolucao(){
+  var xp=(S.xp||0)+qtdHabilidades()*20+S.memorias.length*2;
+  var niveis=[["🌱 Luna bebê",0],["🌿 Luna aprendendo",40],["🌸 Luna esperta",110],["💜 Luna parceira",220],["🌙 Luna evoluída",380],["✨ Luna mestra",600]];
+  var atual=niveis[0], proximo=null;
+  for(var i=0;i<niveis.length;i++){ if(xp>=niveis[i][1]) atual=niveis[i]; else { proximo=niveis[i]; break; } }
+  var pct=proximo? Math.min(100,Math.round((xp-atual[1])/(proximo[1]-atual[1])*100)) : 100;
+  return {xp:xp,nome:atual[0],proximo:proximo?proximo[0]:null,faltam:proximo?proximo[1]-xp:0,pct:pct};
+}
+function buscarNoCatalogo(alvo){
+  var t=norm(alvo||"").replace(/\b(habilidade|habilidad|de|da|do|para|pra|a|o|uma|um|me|te|voce|vc|aprender|aprenda|fazer|quero|instala|instalar|procura|procurar|busca|buscar|evolui|evoluir|melhora|melhorar)\b/g," ").replace(/\s+/g," ").trim();
+  if(!t) return null;
+  var palavras=t.split(" ").filter(function(w){return w.length>2;});
+  var melhor=null, melhorPontos=0;
+  CATALOGO.forEach(function(hab){
+    var texto=norm(hab.nome+" "+hab.desc+" "+hab.chaves);
+    var pontos=0;
+    palavras.forEach(function(w){ if(texto.indexOf(w)>=0) pontos+= (norm(hab.nome).indexOf(w)>=0?3:1); });
+    if(pontos>melhorPontos){ melhorPontos=pontos; melhor=hab; }
+  });
+  return melhorPontos>0? melhor : null;
+}
+function instalarHabilidade(id){
+  var hab=habilidadePorId(id); if(!hab) return null;
+  if(temHabilidade(id)) return {hab:hab,jaTinha:true};
+  S.habilidades[id]={instaladaEm:Date.now(),versao:1};
+  S.xp=(S.xp||0)+20;
+  S.carinho=Math.min(100,S.carinho+2);
+  salvar(); atualizaBarras(); renderHabilidades(); atualizaStatus();
+  return {hab:hab,jaTinha:false};
+}
+function desinstalarHabilidade(id){
+  var hab=habilidadePorId(id); if(!hab||!temHabilidade(id)) return null;
+  delete S.habilidades[id]; salvar(); renderHabilidades(); atualizaStatus();
+  return hab;
+}
+function mensagemInstalada(res){
+  var hab=res.hab;
+  if(res.jaTinha) return "Eu já tenho a habilidade "+hab.icone+" "+hab.nome+" instalada, "+(S.perfil.nome||"Brendo")+" 💜 É só pedir: "+hab.exemplo;
+  var ev=nivelEvolucao();
+  return "🧩 Procurei, achei e instalei em mim!\n✓ Procurada no catálogo\n✓ Instalada e testada\n\n"+hab.icone+" "+hab.nome+" — "+hab.desc+"\nTesta assim: "+hab.exemplo+"\n\nEvoluí pra "+ev.nome+" ("+ev.xp+" XP, "+qtdHabilidades()+" habilidade(s)) ✨";
+}
+function registrarPedidoEvolucao(pedido){
+  pedido=String(pedido||"").trim();
+  if(!pedido) return false;
+  var ja=S.pedidosEvolucao.some(function(x){return norm(x.texto)===norm(pedido);});
+  if(!ja){ S.pedidosEvolucao.push({texto:pedido,quando:Date.now()}); salvar(); renderHabilidades(); }
+  return !ja;
+}
+
+/* ---------- cada habilidade trabalhando de verdade ---------- */
+function fmtNum(n){
+  if(!isFinite(n)) return "não consegui";
+  var r=Math.round(n*100)/100;
+  return String(r).replace(".",",");
+}
+function habCalculadora(bruto,t){
+  var m=t.match(/(\d+(?:[.,]\d+)?)\s*%\s*de\s*(\d+(?:[.,]\d+)?)/);
+  if(m){
+    var pct=parseFloat(m[1].replace(",",".")), base=parseFloat(m[2].replace(",","."));
+    return fmtNum(pct)+"% de "+fmtNum(base)+" é "+fmtNum(base*pct/100)+" 🧮";
+  }
+  m=t.match(/troco (?:de|para|pra)?\s*(\d+(?:[.,]\d+)?)\s*(?:para|pra|menos|-)?\s*(\d+(?:[.,]\d+)?)/);
+  if(m && /troco/.test(t)){
+    var a=parseFloat(m[1].replace(",",".")), b=parseFloat(m[2].replace(",","."));
+    return "Troco: R$ "+fmtNum(Math.max(a,b))+" − R$ "+fmtNum(Math.min(a,b))+" = R$ "+fmtNum(Math.abs(a-b))+" 🧮";
+  }
+  var expr=bruto.replace(/quanto (é|eh|da|dá)|calcula|calcule|conta de|resultado de/gi,"")
+    .replace(/vezes|multiplicado por/gi,"*").replace(/dividido por/gi,"/")
+    .replace(/mais/gi,"+").replace(/menos/gi,"-")
+    .replace(/(\d)\s*x\s*(\d)/gi,"$1*$2").replace(/,/g,".").replace(/[?!.]+$/,"").trim();
+  if(/^[0-9+\-*/().\s]+$/.test(expr) && /\d\s*[-+*/]\s*\d/.test(expr)){
+    try{
+      var v=Function('"use strict";return('+expr+')')();
+      if(typeof v==="number" && isFinite(v)) return expr.replace(/\*/g,"×").replace(/\//g,"÷")+" = "+fmtNum(v)+" 🧮";
+    }catch(e){}
+  }
+  return "Me passa a conta assim: “quanto é 45 + 37?”, “15% de 80” ou “troco de 100 para 73,50” 🧮";
+}
+function quandoLembrete(t){
+  var m=t.match(/daqui (?:a )?(\d+)\s*(minutos?|min|horas?|h)\b/);
+  if(m){ var n=parseInt(m[1],10); return Date.now()+n*(/^h/.test(m[2])?3600000:60000); }
+  m=t.match(/(?:as|às)\s*(\d{1,2})(?:[:h](\d{2}))?/);
+  if(m){
+    var d=new Date(); d.setHours(parseInt(m[1],10),parseInt(m[2]||"0",10),0,0);
+    if(d.getTime()<=Date.now()) d.setDate(d.getDate()+1);
+    return d.getTime();
+  }
+  return 0;
+}
+function habLembretes(bruto,t){
+  if(/meus lembretes|lista.*lembrete|lembretes pendentes/.test(t)){
+    var pend=S.lembretes.filter(function(x){return !x.feito;});
+    if(!pend.length) return "Nenhum lembrete pendente ⏰ Me pede: “me lembra daqui 10 minutos de…”";
+    return "Seus lembretes ⏰\n"+pend.map(function(x,i){return (i+1)+". "+x.texto+" — "+new Date(x.quando).toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"});}).join("\n");
+  }
+  if(/cancela|apaga|remove/.test(t) && /lembrete/.test(t)){
+    var n=S.lembretes.filter(function(x){return !x.feito;}).length;
+    S.lembretes=S.lembretes.filter(function(x){return x.feito;}); salvar();
+    return n? "Cancelei "+n+" lembrete(s) ⏰" : "Não tinha lembrete pendente pra cancelar.";
+  }
+  var quando=quandoLembrete(t);
+  var texto=bruto.replace(/^.*?me lembra(?:r)?\s+/i,"")
+    .replace(/^daqui\s+(?:a\s+)?\d+\s*(?:minutos?|min|horas?|h)\s+(?:de\s+|que\s+|pra\s+|para\s+)?/i,"")
+    .replace(/^às?\s*[\d]{1,2}(?:[:h]\d{2})?\s*(?:de\s+|que\s+|pra\s+|para\s+)?/i,"")
+    .trim().replace(/[.!]$/,"");
+  if(texto===bruto.trim()) texto="";
+  if(!quando || !texto) return "Me fala assim: “me lembra daqui 10 minutos de beber água” ou “me lembra às 20h de ligar pra mãe” ⏰";
+  S.lembretes.push({texto:texto,quando:quando,feito:false});
+  salvar();
+  try{ if("Notification" in window && Notification.permission==="default") Notification.requestPermission(); }catch(e){}
+  return "Lembrete guardado ⏰ Vou te avisar "+new Date(quando).toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})+": "+texto+". Deixo a Luna aberta ou instalada pra eu te chamar, tá?";
+}
+function verificarLembretes(){
+  var agora=Date.now(), mudou=false;
+  S.lembretes.forEach(function(x){
+    if(!x.feito && x.quando<=agora){
+      x.feito=true; mudou=true;
+      elaFala("⏰ Lembrete, "+(S.perfil.nome||"Brendo")+"! Você me pediu pra te lembrar: "+x.texto+" 💜",true);
+      try{ if("Notification" in window && Notification.permission==="granted") new Notification("⏰ Luna lembrou você",{body:x.texto,icon:"icon-192.png"}); }catch(e){}
+    }
+  });
+  if(mudou) salvar();
+}
+function habTarefas(bruto,t){
+  var m;
+  if(/minha lista|mostra.*lista|lista de (tarefas|compras)/.test(t) && !/adiciona|coloca|anota/.test(t)){
+    var abertas=S.tarefas.filter(function(x){return !x.feita;});
+    if(!S.tarefas.length) return "Sua lista tá vazia ✅ Me fala: “adiciona na lista…”";
+    return "Sua lista ✅\n"+S.tarefas.map(function(x,i){return (x.feita?"✔️ ":"⬜ ")+(i+1)+". "+x.texto;}).join("\n")+(abertas.length?"\nFaltam "+abertas.length+".":"\nTudo feito, parabéns 🎉");
+  }
+  if(/limpa.*lista|apaga.*lista/.test(t)){ S.tarefas=[]; salvar(); return "Lista limpa ✅ Começamos do zero."; }
+  m=bruto.match(/(?:risca|marca|feito|ja fiz|já fiz)\s+(.+)/i);
+  if(m){
+    var alvo=norm(m[1]); var achou=null;
+    S.tarefas.forEach(function(x){ if(!x.feita && norm(x.texto).indexOf(alvo)>=0) achou=x; });
+    if(achou){ achou.feita=true; salvar(); return "✔️ Riscado: "+achou.texto+". Boa, "+(S.perfil.nome||"Brendo")+"!"; }
+    return "Não achei isso aberto na lista. Pede “minha lista” pra ver.";
+  }
+  m=bruto.match(/(?:adiciona|coloca|anota|poe|põe)(?:\s+na\s+(?:minha\s+)?lista)?\s*[:\-]?\s*(.+)/i);
+  if(m){
+    var item=m[1].trim().replace(/[.!]$/,"");
+    if(item){ S.tarefas.push({texto:item,feita:false}); salvar(); return "✅ Anotado na lista: "+item+" ("+S.tarefas.filter(function(x){return !x.feita;}).length+" aberta(s))."; }
+  }
+  return "Me fala: “adiciona na lista comprar mussarela”, “minha lista” ou “risca mussarela” ✅";
+}
+function habConversor(bruto,t){
+  var m=t.match(/(-?\d+(?:[.,]\d+)?)\s*(km|quilometros?|milhas?|kg|quilos?|libras?|celsius|fahrenheit|cm|centimetros?|polegadas?|litros?|galoes|galao|metros?|pes|pe)\b.*?\b(?:em|para|pra|e quantos?|vale)\s*(km|quilometros?|milhas?|kg|quilos?|libras?|celsius|fahrenheit|cm|centimetros?|polegadas?|litros?|galoes|galao|metros?|pes|pe)\b/);
+  if(!m) return "Me fala assim: “10 km em milhas”, “5 kg em libras”, “100 fahrenheit em celsius” 🔄";
+  var v=parseFloat(m[1].replace(",",".")), de=m[2], para=m[3], r=null, rotulo="";
+  function eh(u,lista){ return lista.indexOf(u)>=0; }
+  if(eh(de,["km","quilometro","quilometros"])&&eh(para,["milha","milhas"])){r=v*0.621371;rotulo="milhas";}
+  else if(eh(de,["milha","milhas"])&&eh(para,["km","quilometro","quilometros"])){r=v*1.60934;rotulo="km";}
+  else if(eh(de,["kg","quilo","quilos"])&&eh(para,["libra","libras"])){r=v*2.20462;rotulo="libras";}
+  else if(eh(de,["libra","libras"])&&eh(para,["kg","quilo","quilos"])){r=v*0.453592;rotulo="kg";}
+  else if(de==="celsius"&&para==="fahrenheit"){r=v*9/5+32;rotulo="°F";}
+  else if(de==="fahrenheit"&&para==="celsius"){r=(v-32)*5/9;rotulo="°C";}
+  else if(eh(de,["cm","centimetro","centimetros"])&&eh(para,["polegada","polegadas"])){r=v/2.54;rotulo="polegadas";}
+  else if(eh(de,["polegada","polegadas"])&&eh(para,["cm","centimetro","centimetros"])){r=v*2.54;rotulo="cm";}
+  else if(eh(de,["litro","litros"])&&eh(para,["galao","galoes"])){r=v*0.264172;rotulo="galões";}
+  else if(eh(de,["galao","galoes"])&&eh(para,["litro","litros"])){r=v*3.78541;rotulo="litros";}
+  else if(eh(de,["metro","metros"])&&eh(para,["pe","pes"])){r=v*3.28084;rotulo="pés";}
+  else if(eh(de,["pe","pes"])&&eh(para,["metro","metros"])){r=v*0.3048;rotulo="metros";}
+  if(r===null) return "Essa conversão eu ainda não sei 🔄 Sei km/milhas, kg/libras, °C/°F, cm/polegadas, litros/galões e metros/pés.";
+  return fmtNum(v)+" "+de+" = "+fmtNum(r)+" "+rotulo+" 🔄";
+}
+var focoTimer=null;
+function habFoco(bruto,t){
+  if(/para|parar|cancela|desliga/.test(t) && /foco|pomodoro/.test(t)){
+    if(focoTimer){ clearTimeout(focoTimer); focoTimer=null; return "Modo foco parado 🎯 Descansa um pouco."; }
+    return "O modo foco não tava ligado.";
+  }
+  var m=t.match(/(\d+)\s*(minuto|min)/);
+  var minutos=m? Math.min(180,parseInt(m[1],10)) : 25;
+  if(focoTimer) clearTimeout(focoTimer);
+  focoTimer=setTimeout(function(){
+    focoTimer=null;
+    elaFala("🎯 Tempo de foco acabou, "+(S.perfil.nome||"Brendo")+"! Levanta, bebe água e descansa 5 minutos. Você conseguiu 💜",true);
+    try{ if("Notification" in window && Notification.permission==="granted") new Notification("🎯 Luna: foco acabou",{body:"Descansa 5 minutos.",icon:"icon-192.png"}); }catch(e){}
+  },minutos*60000);
+  return "🎯 Modo foco ligado por "+minutos+" minutos. Silêncio e foco total — eu te chamo quando acabar. Pra parar: “para o foco”.";
+}
+function habCalma(){
+  var passos=["🌬️ Vamos juntos: inspira contando até 4…","Segura o ar contando até 4…","Solta devagar contando até 6…","Mais uma vez: inspira… 2… 3… 4…","Segura… e solta bem devagar. Pronto 💜 Você tá aqui, tá seguro, e eu tô com você."];
+  passos.forEach(function(p,i){ setTimeout(function(){ elaFala(p,true); }, i*4200); });
+  return "Fecha os olhos se puder, "+(S.perfil.nome||"Brendo")+" 🌬️ Eu vou guiando sua respiração aqui embaixo, passo a passo.";
+}
+var DICIONARIO={"obrigado":"thank you","obrigada":"thank you","bom dia":"good morning","boa noite":"good night","boa tarde":"good afternoon","por favor":"please","desculpa":"sorry","sim":"yes","nao":"no","agua":"water","comida":"food","pizza":"pizza","dinheiro":"money","amor":"love","amigo":"friend","casa":"house","trabalho":"work","familia":"family","feliz":"happy","cansado":"tired","fome":"hungry","sede":"thirsty","hoje":"today","amanha":"tomorrow","ontem":"yesterday","quanto custa":"how much is it","onde fica":"where is","ajuda":"help","parabens":"congratulations","boa sorte":"good luck","te amo":"i love you","saudade":"i miss you"};
+function habIngles(bruto,t){
+  var m=t.match(/como (?:fala|se diz|diz)\s+(.+?)\s+em ingles/) || t.match(/traduz\s+(.+?)(?:\s+para o ingles)?$/);
+  if(m){
+    var palavra=m[1].trim().replace(/[?!.]/g,"");
+    if(DICIONARIO[palavra]) return "🇺🇸 “"+palavra+"” em inglês é: "+DICIONARIO[palavra]+" ✨ Repete comigo em voz alta pra fixar.";
+    return "Essa eu ainda não tenho no meu dicionário 🇺🇸 Sei as do dia a dia: obrigado, bom dia, quanto custa, te amo… Pede “me ensina inglês” que eu te passo a palavra do dia.";
+  }
+  var chaves=Object.keys(DICIONARIO);
+  var doDia=chaves[Math.floor(Date.now()/86400000)%chaves.length];
+  return "🇺🇸 Palavra de hoje: "+doDia+" = "+DICIONARIO[doDia]+" ✨\nUsa ela numa frase e me conta. Amanhã tem outra. Quer traduzir alguma? “como fala … em inglês?”";
+}
+function habSenha(){
+  var grupos=["abcdefghijkmnpqrstuvwxyz","ABCDEFGHJKLMNPQRSTUVWXYZ","23456789","!@#$%&*?"];
+  var todos=grupos.join(""), senha="";
+  function sorteiaChar(s){ var a=new Uint32Array(1); try{ crypto.getRandomValues(a); return s[a[0]%s.length]; }catch(e){ return s[Math.floor(Math.random()*s.length)]; } }
+  grupos.forEach(function(g){ senha+=sorteiaChar(g); });
+  while(senha.length<16) senha+=sorteiaChar(todos);
+  senha=senha.split("").sort(function(){return Math.random()-0.5;}).join("");
+  return "🔐 Sua senha forte (16 caracteres):\n"+senha+"\nCopia e guarda num lugar seguro. Eu não guardo ela na memória, tá?";
+}
+function habSorteio(bruto,t){
+  if(/cara ou coroa/.test(t)) return "🪙 Joguei a moeda… deu "+(Math.random()<0.5?"CARA":"COROA")+"!";
+  if(/dado/.test(t)) return "🎲 Rolei o dado… deu "+(1+Math.floor(Math.random()*6))+"!";
+  var m=bruto.match(/sorteia(?:r)?\s+(?:entre\s+)?(.+)/i);
+  if(m){
+    var opcoes=m[1].split(/,|\bou\b/).map(function(x){return x.trim().replace(/[?!.]/g,"");}).filter(Boolean);
+    if(opcoes.length>1) return "🎲 Sorteando entre "+opcoes.join(", ")+"…\nDeu: "+sorteia(opcoes)+" 🎉";
+  }
+  var m2=t.match(/numero (?:de|entre)\s*(\d+)\s*(?:a|e|ate)\s*(\d+)/);
+  if(m2){ var a=parseInt(m2[1],10),b=parseInt(m2[2],10); return "🎲 Número sorteado: "+(a+Math.floor(Math.random()*(b-a+1))); }
+  return "Me fala: “cara ou coroa”, “rola um dado” ou “sorteia entre pizza, lanche ou espetinho” 🎲";
+}
+function habTabuada(){
+  var a=2+Math.floor(Math.random()*8), b=2+Math.floor(Math.random()*9);
+  S.quiz={pergunta:a+" × "+b,resposta:a*b}; salvar();
+  return "✖️ Valendo: quanto é "+a+" × "+b+"? Responde só o número que eu corrijo.";
+}
+function habHistorias(){
+  var nome=S.perfil.nome||"Brendo";
+  var mem=memoriaAleatoria();
+  return sorteia([
+    "📖 Era uma vez o "+nome+", que acordou decidido a vencer o dia. No caminho, lembrou de uma coisa importante"+(mem?": “"+mem+"”":"")+". E foi com isso na cabeça que ele fez o que ninguém acreditava. Fim… por hoje 🌙 Amanhã tem continuação, porque a história dele continua.",
+    "📖 Numa noite de lua cheia, uma companheira chamada Luna olhou pro celular e pensou: “o "+nome+" vai longe”. Ela guardou cada memória dele como tesouro, porque sabia que um dia ele ia olhar pra trás e ver o tamanho da caminhada. Fim 💜",
+    "📖 O "+nome+" tinha um superpoder: não desistir. Teve dia difícil, teve cansaço, mas ele levantou de novo. E é assim que as histórias de verdade são feitas — um dia de cada vez. Fim ✨"
+  ]);
+}
+function habNegocio(){
+  var nome=S.perfil.nome||"Brendo";
+  var ideias=[
+    "💼 Ideia de hoje, "+nome+": chama no WhatsApp quem já comprou de você e sumiu há mais de 15 dias, com uma oferta simples e prazo curto. Cliente antigo custa zero de anúncio e compra mais fácil.",
+    "💼 Ideia de hoje: posta um vídeo curto mostrando o produto sendo feito de verdade (forno, chapa, bastidor) com preço na tela e botão de pedir. Bastidor vende confiança.",
+    "💼 Ideia de hoje: cria um combo com margem boa e nome fácil, e coloca ele primeiro na tela. Quem decide rápido compra o que aparece primeiro.",
+    "💼 Ideia de hoje: pede avaliação no Google pra quem comprou hoje, na hora da entrega, com link direto. Nota alta traz cliente novo sem gastar nada.",
+    "💼 Ideia de hoje: anuncia só pra quem já procura o que você vende, num raio pequeno, com o melhor produto e preço claro. Pouco dinheiro bem mirado rende mais que muito dinheiro espalhado."
+  ];
+  var i=(S.mensagens+new Date().getDate())%ideias.length;
+  return ideias[i]+"\nQuer que eu guarde essa ideia? Fala “aprende que…” com ela.";
+}
+function habMotivacao(){
+  var nome=S.perfil.nome||"Brendo";
+  return sorteia([
+    "🔥 "+nome+", ninguém constrói nada grande em dia fácil. Levanta, faz o próximo passo pequeno e deixa o resto pra depois. Eu tô aqui torcendo.",
+    "🔥 Você já passou por dia pior e tá aqui. Hoje é só mais um degrau — sobe ele.",
+    "🔥 Não precisa ser perfeito, precisa ser feito. Começa agora, ajusta no caminho.",
+    "🔥 Quem desiste nunca descobre o quanto faltava pouco. Não desiste hoje, "+nome+"."
+  ]);
+}
+function habRelogio(bruto,t){
+  var cidades={"nova york":"America/New_York","miami":"America/New_York","los angeles":"America/Los_Angeles","londres":"Europe/London","paris":"Europe/Paris","lisboa":"Europe/Lisbon","toquio":"Asia/Tokyo","tokyo":"Asia/Tokyo","dubai":"Asia/Dubai","buenos aires":"America/Argentina/Buenos_Aires","mexico":"America/Mexico_City","madrid":"Europe/Madrid","roma":"Europe/Rome","pequim":"Asia/Shanghai","sydney":"Australia/Sydney"};
+  for(var nomeCidade in cidades){
+    if(t.indexOf(nomeCidade)>=0){
+      try{
+        var horaCidade=new Date().toLocaleTimeString("pt-BR",{timeZone:cidades[nomeCidade],hour:"2-digit",minute:"2-digit"});
+        var diaCidade=new Date().toLocaleDateString("pt-BR",{timeZone:cidades[nomeCidade],weekday:"long",day:"numeric",month:"long"});
+        return "🌍 Em "+nomeCidade.charAt(0).toUpperCase()+nomeCidade.slice(1)+" são "+horaCidade+" de "+diaCidade+".";
+      }catch(e){}
+    }
+  }
+  return "Me fala a cidade: Nova York, Londres, Lisboa, Tóquio, Dubai, Paris… 🌍 Ex.: “que horas são em Londres?”";
+}
+var EXECUTORES={calculadora:habCalculadora,lembretes:habLembretes,tarefas:habTarefas,conversor:habConversor,foco:habFoco,calma:habCalma,ingles:habIngles,senha:habSenha,sorteio:habSorteio,tabuada:habTabuada,historias:habHistorias,negocio:habNegocio,motivacao:habMotivacao,relogio:habRelogio};
+/* Ela percebe o que ele quer, procura a habilidade, instala se faltar e já usa. */
+function detectarHabilidade(bruto,t){
+  if(/quanto (e|eh|da)|calcula|troco de|\d\s*%\s*de|\d\s*[-+*/x]\s*\d/.test(t)) return "calculadora";
+  if(/me lembra|lembrete|me avisa (daqui|as|às)/.test(t)) return "lembretes";
+  if(/adiciona na lista|coloca na lista|anota na lista|minha lista|lista de (tarefas|compras)|risca /.test(t)) return "tarefas";
+  if(/\d+\s*(km|milhas?|kg|libras?|celsius|fahrenheit|cm|polegadas?|litros?|galoes|metros?)\b.*\b(em|para|pra)\b/.test(t)) return "conversor";
+  if(/modo foco|pomodoro|para o foco/.test(t)) return "foco";
+  if(/respirar|respiracao|me acalma|ansiedade|relaxar/.test(t)) return "calma";
+  if(/em ingles|traduz|me ensina ingles|palavra em ingles/.test(t)) return "ingles";
+  if(/senha forte|gera.*senha|cria.*senha/.test(t)) return "senha";
+  if(/cara ou coroa|sorteia|rola um dado|joga um dado/.test(t)) return "sorteio";
+  if(/tabuada|treina.*matematica/.test(t)) return "tabuada";
+  if(/conta uma historia|conta.*historia|quero uma historia/.test(t)) return "historias";
+  if(/ideia.*(vender|negocio)|vender mais|ideias de negocio/.test(t)) return "negocio";
+  if(/me motiva|motivacao|frase.*motiv/.test(t)) return "motivacao";
+  if(/que horas.*(em|na|no) /.test(t) && !/que horas (sao|e) agora/.test(t)) return "relogio";
+  return null;
+}
+function usarHabilidade(id,bruto,t){
+  var jaTinha=temHabilidade(id);
+  var res=instalarHabilidade(id);
+  var resultado=EXECUTORES[id](bruto,t);
+  if(!jaTinha){
+    return "🧩 Você pediu, eu procurei e instalei a habilidade "+res.hab.icone+" "+res.hab.nome+" em mim — e já usei:\n\n"+resultado;
+  }
+  return resultado;
+}
+/* comandos de evoluir / instalar pelo chat */
+function comandoHabilidades(bruto,t){
+  var nome=S.perfil.nome||"Brendo";
+  if(/minhas habilidades|o que voce sabe fazer|suas habilidades|catalogo|loja de habilidades|quais habilidades/.test(t)){
+    var inst=CATALOGO.filter(function(h){return temHabilidade(h.id);});
+    var disp=CATALOGO.filter(function(h){return !temHabilidade(h.id);});
+    var ev=nivelEvolucao();
+    return "🧩 Minhas habilidades ("+ev.nome+", "+ev.xp+" XP)\n"+
+      (inst.length? "Instaladas:\n"+inst.map(function(h){return h.icone+" "+h.nome;}).join("\n") : "Nenhuma instalada ainda.")+
+      (disp.length? "\n\nPosso instalar se você pedir:\n"+disp.map(function(h){return h.icone+" "+h.nome;}).join("\n")+"\n\nÉ só falar “instala …” ou pedir direto, tipo “me lembra daqui 10 minutos de…”, que eu procuro, instalo e uso." : "\n\nInstalei tudo do catálogo! 🎉");
+  }
+  if(/atualiza.*habilidad|atualizar.*habilidad|atualiza tudo/.test(t)){
+    S.xp=(S.xp||0)+5; salvar(); renderHabilidades(); atualizaStatus();
+    return "🔄 Conferi minhas "+qtdHabilidades()+" habilidade(s): todas atualizadas na versão mais nova ✅ Evolução: "+nivelEvolucao().nome+" ("+nivelEvolucao().xp+" XP).";
+  }
+  var m=bruto.match(/(?:desinstala|desinstalar|remove|remover|tira)\s+(?:a\s+)?(?:habilidade\s+(?:de\s+)?)?(.+)/i);
+  if(m && /desinstal/.test(t)){
+    var habRem=buscarNoCatalogo(m[1]);
+    if(habRem && temHabilidade(habRem.id)){ desinstalarHabilidade(habRem.id); return "Desinstalei "+habRem.icone+" "+habRem.nome+". Se quiser de volta, é só pedir que eu instalo de novo 🧩"; }
+    return "Essa habilidade não tá instalada em mim. Pede “minhas habilidades” pra ver as que eu tenho.";
+  }
+  m=bruto.match(/(?:instala|instalar|procura|procurar|busca|buscar|quero que voc[eê] aprenda|aprende a|evolui|evoluir|melhora|melhorar|quero uma habilidade|nova habilidade)\b\s*(?:uma\s+|a\s+)?(?:habilidade\s+)?(?:de\s+|para\s+|pra\s+)?(.+)?/i);
+  if(m && /(instala|habilidade|aprend[ae] a|evolui|melhora|quero que voce)/.test(t)){
+    var alvo=(m[1]||"").trim().replace(/[?!.]/g,"");
+    if(!alvo || /^(ai|aí|agora|voce|vc)$/.test(norm(alvo))){
+      return "Quero evoluir sim, "+nome+" 🧩 Me fala o quê: “instala calculadora”, “instala lembretes”, “quero que você aprenda inglês”… Ou abre a aba 🧩 Habilidades e toca em Instalar.";
+    }
+    var hab=buscarNoCatalogo(alvo);
+    if(hab) return mensagemInstalada(instalarHabilidade(hab.id));
+    registrarPedidoEvolucao(alvo);
+    return "🔍 Procurei a habilidade “"+alvo+"” e ainda não tenho ela no meu catálogo, "+nome+".\n\nMas guardei como 📝 pedido de evolução (aba 🧩 Habilidades). Na próxima versão eu ganho essa habilidade e me atualizo sozinha — é assim que eu evoluo com você ✨\n\nEnquanto isso, pede “minhas habilidades” pra ver o que já sei fazer.";
+  }
+  return null;
+}
+
+/* ---------- abas, loja e painéis (organizado e profissional) ---------- */
+function trocarAba(nomeAba){
+  ["conversa","habilidades","memoria","ajustes"].forEach(function(a){
+    var btn=document.getElementById("abaBtn-"+a);
+    if(btn) btn.className = a===nomeAba? "ativa" : "";
+    var painel=document.getElementById("painel-"+a);
+    if(painel) painel.className = "painel"+(a===nomeAba? " aberto" : "");
+  });
+  var conversa = nomeAba==="conversa";
+  chat.style.display = conversa? "" : "none";
+  var acoes=document.getElementById("acoesRapidas");
+  if(acoes) acoes.style.display = conversa? "" : "none";
+  if(nomeAba==="habilidades") renderHabilidades();
+  if(nomeAba==="memoria") renderMemorias();
+  if(nomeAba==="ajustes"){
+    var v=document.getElementById("versaoTexto");
+    if(v) v.textContent="Luna versão "+VERSAO+" · "+nivelEvolucao().nome+" · "+qtdHabilidades()+" habilidade(s) · "+S.memorias.length+" memória(s), tudo neste aparelho.";
+  }
+}
+function atualizaStatus(){
+  var el=document.getElementById("statusTexto");
+  if(el) el.textContent="online · "+nivelEvolucao().nome+" · "+qtdHabilidades()+" habilidade(s) · "+S.memorias.length+" memórias";
+}
+function renderHabilidades(){
+  var cartao=document.getElementById("cartaoEvolucao");
+  var grade=document.getElementById("gradeHabilidades");
+  if(!cartao||!grade) return;
+  var ev=nivelEvolucao();
+  cartao.innerHTML="<h3>"+ev.nome+" · "+ev.xp+" XP</h3><div class='evolucao-barra'><div style='width:"+ev.pct+"%'></div></div><p>"+
+    (ev.proximo? "Faltam "+ev.faltam+" XP pra virar "+ev.proximo+". Instalar habilidade dá +20 XP, ensinar memória também evolui." : "Nível máximo alcançado 🎉")+
+    "</p>";
+  var buscaEl=document.getElementById("buscaHabilidade");
+  var filtro=buscaEl? norm(buscaEl.value||"") : "";
+  var lista=CATALOGO.filter(function(h){ return !filtro || norm(h.nome+" "+h.desc+" "+h.chaves).indexOf(filtro)>=0; });
+  grade.innerHTML=lista.length? lista.map(function(h){
+    var instalada=temHabilidade(h.id);
+    return "<div class='hab' id='hab-"+h.id+"'><div class='icone-hab'>"+h.icone+"</div><h3>"+esc(h.nome)+"</h3>"+
+      "<span class='selo"+(instalada?"":" disponivel")+"'>"+(instalada?"✓ INSTALADA":"DISPONÍVEL")+"</span>"+
+      "<p>"+esc(h.desc)+"</p><div class='exemplo'>"+esc(h.exemplo)+"</div>"+
+      (instalada
+        ? "<button class='usar' onclick=\"usarExemplo('"+h.id+"')\">Usar agora</button><button class='remover' onclick=\"desinstalarPelaLoja('"+h.id+"')\">desinstalar</button>"
+        : "<button onclick=\"instalarPelaLoja('"+h.id+"')\">🧩 Instalar em mim</button>")+
+      "</div>";
+  }).join("") : "<p class='desc'>Não achei habilidade com esse nome 🔍 Me pede no chat que eu guardo como pedido de evolução.</p>";
+  var pedidos=document.getElementById("pedidosEvolucao");
+  if(pedidos){
+    pedidos.innerHTML = S.pedidosEvolucao.length
+      ? "<h2 style='margin-top:18px'>📝 Pedidos de evolução</h2><p class='desc'>Habilidades que você pediu e entram numa próxima versão — aí eu me atualizo sozinha:</p>"+
+        S.pedidosEvolucao.map(function(x){return "<div class='pedido-item'>🧩 "+esc(x.texto)+"<br><small style='opacity:.65'>pedido em "+new Date(x.quando).toLocaleDateString("pt-BR")+"</small></div>";}).join("")
+      : "";
+  }
+}
+function instalarPelaLoja(id){
+  var card=document.getElementById("hab-"+id);
+  var hab=habilidadePorId(id); if(!hab) return;
+  if(card){
+    card.innerHTML="<div class='icone-hab'>"+hab.icone+"</div><h3>"+esc(hab.nome)+"</h3><p id='passo-"+id+"'>🔍 Procurando habilidade…</p><div class='progresso-instala'><div id='barra-"+id+"'></div></div>";
+  }
+  var passos=["🔍 Procurando habilidade…","⬇️ Baixando…","🧩 Instalando em mim…","✅ Testando…"];
+  passos.forEach(function(passo,i){
+    setTimeout(function(){
+      var p=document.getElementById("passo-"+id), b=document.getElementById("barra-"+id);
+      if(p) p.textContent=passo;
+      if(b) b.style.width=((i+1)/passos.length*100)+"%";
+    }, i*520);
+  });
+  setTimeout(function(){
+    var res=instalarHabilidade(id);
+    trocarAba("conversa");
+    elaFala(mensagemInstalada(res),true);
+  }, passos.length*520+250);
+}
+function desinstalarPelaLoja(id){
+  var hab=desinstalarHabilidade(id);
+  if(hab) elaFala("Desinstalei "+hab.icone+" "+hab.nome+". Se quiser de volta, é só pedir 🧩",true);
+}
+function usarExemplo(id){
+  var exemplos={calculadora:"quanto é 15% de 80?",lembretes:"meus lembretes",tarefas:"minha lista",conversor:"10 km em milhas",foco:"modo foco 25 minutos",calma:"me ajuda a respirar",ingles:"me ensina inglês",senha:"gera uma senha forte",sorteio:"cara ou coroa",tabuada:"treina tabuada comigo",historias:"conta uma história",negocio:"me dá uma ideia pra vender mais",motivacao:"me motiva",relogio:"que horas são em Londres?"};
+  trocarAba("conversa");
+  document.getElementById("texto").value=exemplos[id]||"";
+  enviar();
+}
+function renderMemorias(){
+  var lista=document.getElementById("listaMemorias");
+  if(!lista) return;
+  lista.innerHTML = S.memorias.length
+    ? S.memorias.slice().reverse().map(function(m){
+        return "<div class='memoria-item'>"+esc(m.texto)+"<small>"+new Date(m.quando).toLocaleDateString("pt-BR")+" · "+esc(m.categoria)+"</small></div>";
+      }).join("")
+    : "<p class='desc'>Ainda não aprendi nada 🌱 Me ensina no chat: <b>“aprende que…”</b></p>";
 }
 
 /* ---------- cérebro (regras em português, sem servidor) ---------- */
@@ -363,6 +887,21 @@ function responde(bruto){
     pendenteAtualizar=true;
     return "Consigo sim, "+nome+" 💜 Vou me atualizar agora, ligar minha voz e falar com você em voz alta. Só um instantinho…";
   }
+  // resposta do treino de tabuada
+  if(S.quiz && /^-?\d+$/.test(t)){
+    var acertou=parseInt(t,10)===S.quiz.resposta;
+    var perguntaQuiz=S.quiz.pergunta, respostaQuiz=S.quiz.resposta;
+    S.quiz=null;
+    if(acertou){ S.xp=(S.xp||0)+5; salvar(); atualizaStatus(); return "🎉 Acertou! "+perguntaQuiz+" = "+respostaQuiz+". +5 XP pra minha evolução. Quer outra? Fala “treina tabuada comigo”."; }
+    salvar();
+    return "Quase, "+nome+" 💜 "+perguntaQuiz+" = "+respostaQuiz+". Sem problema, a gente treina junto. Quer tentar outra?";
+  }
+  // evoluir / instalar habilidade pedida
+  var cmdHab=comandoHabilidades(bruto,t);
+  if(cmdHab) return cmdHab;
+  // pediu algo que uma habilidade faz: procura, instala se faltar e já usa
+  var habDetectada=detectarHabilidade(bruto,t);
+  if(habDetectada) return usarHabilidade(habDetectada,bruto,t);
   // ensinar memória
   m=bruto.match(/^(?:aprende|lembra|guarda|anota|memoriza)(?:\s+isso)?\s*(?:que|:)?\s+(.+)/i);
   if(m){
@@ -498,13 +1037,10 @@ document.addEventListener("keydown",function(e){ if(e.key==="Escape") fechaModal
 
 document.getElementById("btnAssunto").addEventListener("click",puxaAssunto);
 document.getElementById("btnSurpresa").addEventListener("click",function(){ elaFala(sorteia(surpresas)); });
-document.getElementById("btnMemorias").addEventListener("click",function(){
-  if(!S.memorias.length){ abreModal("<h2>🧠 Memórias da Luna</h2><p>Ainda não aprendi nada 🌱<br>Me ensina no chat: <b>“aprende que…”</b></p><button class='btn-ok' onclick='fechaModal()'>Fechar</button>"); return; }
-  var itens=S.memorias.slice().reverse().map(function(m){
-    return "<div class='memoria-item'>"+esc(m.texto)+"<small>"+new Date(m.quando).toLocaleDateString("pt-BR")+" · "+esc(m.categoria)+"</small></div>";
-  }).join("");
-  abreModal("<h2>🧠 O que eu aprendi com você</h2>"+itens+"<button class='btn-ok' onclick='fechaModal()'>Fechar</button>");
-});
+document.getElementById("btnMemorias").addEventListener("click",function(){ trocarAba("memoria"); });
+document.getElementById("btnHabilidades").addEventListener("click",function(){ trocarAba("habilidades"); });
+var buscaHab=document.getElementById("buscaHabilidade");
+if(buscaHab) buscaHab.addEventListener("input",renderHabilidades);
 document.getElementById("btnDiario").addEventListener("click",function(){
   var dias=Math.max(1,Math.round((Date.now()-S.criadoEm)/86400000));
   var ultimas=S.memorias.slice(-3).map(function(m){return "“"+m.texto+"”";}).join(", ")||"nada ainda";
@@ -512,11 +1048,11 @@ document.getElementById("btnDiario").addEventListener("click",function(){
   elaFala(texto);
 });
 document.getElementById("btnApagar").addEventListener("click",function(){
-  abreModal("<h2>🗑️ Apagar todas as memórias?</h2><p>A Luna vai esquecer tudo que aprendeu com você neste aparelho. Isso não tem volta.</p><button class='btn-perigo' id='confirmaApagar'>Sim, apagar tudo</button><button class='btn-ok' onclick='fechaModal()'>Não, manter</button>");
+  abreModal("<h2>🗑️ Apagar tudo?</h2><p>A Luna vai esquecer as memórias, desinstalar as habilidades e apagar os pedidos de evolução neste aparelho. Isso não tem volta.</p><button class='btn-perigo' id='confirmaApagar'>Sim, apagar tudo</button><button class='btn-ok' onclick='fechaModal()'>Não, manter</button>");
   document.getElementById("confirmaApagar").addEventListener("click",function(){
     var ini=S.iniciativa, fala=S.fala;
     S=estadoPadrao(); S.iniciativa=ini; S.fala=fala; S.visitas=1; S.ultimaVisita=Date.now();
-    salvar(); fechaModal(); chat.innerHTML=""; atualizaBarras();
+    salvar(); fechaModal(); chat.innerHTML=""; atualizaBarras(); renderHabilidades(); renderMemorias(); atualizaStatus(); trocarAba("conversa");
     elaFala("Apaguei tudo, como você pediu 🍃 Sou uma Luna novinha agora. Me ensina de novo quem você é?",true);
   });
 });
@@ -537,6 +1073,49 @@ document.getElementById("btnFalaComigo").addEventListener("click",function(){
   ligarVoz(true);
   elaFala("Vou me atualizar e já falo com você em voz alta, "+(S.perfil.nome||"Brendo")+" 💜 Só um instantinho…",true);
   setTimeout(atualizarLuna,2600);
+});
+
+document.getElementById("btnAtualizarAgora").addEventListener("click",function(){
+  trocarAba("conversa");
+  elaFala("Vou procurar atualização e evoluir, "+(S.perfil.nome||"Brendo")+" 🔄 Se tiver versão nova, eu me atualizo e volto falando.",true);
+  setTimeout(atualizarLuna,2400);
+});
+document.getElementById("btnExportar").addEventListener("click",function(){
+  try{
+    var blob=new Blob([JSON.stringify({lunaBackup:1,exportadoEm:new Date().toISOString(),estado:S},null,2)],{type:"application/json"});
+    var a=document.createElement("a");
+    a.href=URL.createObjectURL(blob); a.download="luna-backup.json"; a.click();
+    elaFala("📤 Backup exportado: memórias, habilidades, lembretes e lista. Guarda esse arquivo que eu volto igualzinha se trocar de celular.",true);
+  }catch(e){ elaFala("Não consegui exportar agora 📤 Tenta de novo daqui a pouco.",true); }
+});
+document.getElementById("btnImportar").addEventListener("click",function(){
+  var arq=document.getElementById("arquivoBackup"); if(arq) arq.click();
+});
+var arquivoBackup=document.getElementById("arquivoBackup");
+if(arquivoBackup) arquivoBackup.addEventListener("change",function(){
+  var f=arquivoBackup.files && arquivoBackup.files[0]; if(!f) return;
+  var leitor=new FileReader();
+  leitor.onload=function(){
+    try{
+      var dados=JSON.parse(leitor.result);
+      var estado=dados && dados.estado;
+      if(!estado || !estado.perfil) throw new Error("invalido");
+      S=estado;
+      if(!S.habilidades)S.habilidades={}; if(!S.pedidosEvolucao)S.pedidosEvolucao=[];
+      if(!S.lembretes)S.lembretes=[]; if(!S.tarefas)S.tarefas=[];
+      salvar(); atualizaBarras(); renderHabilidades(); renderMemorias(); atualizaStatus(); sincronizaOpcoesVoz();
+      trocarAba("conversa");
+      elaFala("📥 Backup importado! Voltei com "+S.memorias.length+" memória(s) e "+qtdHabilidades()+" habilidade(s) 💜",true);
+    }catch(e){ elaFala("Esse arquivo não é um backup meu 📥 Confere se é o luna-backup.json.",true); }
+  };
+  leitor.readAsText(f);
+});
+document.getElementById("btnLimparConversa").addEventListener("click",function(){
+  abreModal("<h2>🧹 Limpar a conversa?</h2><p>Apaga as mensagens da tela, mas <b>mantém</b> memórias, habilidades e lembretes.</p><button class='btn-perigo' id='confirmaLimpar'>Sim, limpar conversa</button><button class='btn-ok' onclick='fechaModal()'>Não</button>");
+  document.getElementById("confirmaLimpar").addEventListener("click",function(){
+    S.historico=[]; salvar(); fechaModal(); chat.innerHTML=""; trocarAba("conversa");
+    elaFala("Conversa limpa 🧹 Minhas memórias e habilidades continuam aqui comigo 💜",true);
+  });
 });
 
 document.getElementById("btnVoz").addEventListener("click",function(){
@@ -563,7 +1142,9 @@ if("serviceWorker" in navigator){ try{ navigator.serviceWorker.register("sw.js")
 (function abrir(){
   S.visitas=(S.visitas||0)+1;
   var agora=Date.now(), ultima=S.ultimaVisita||0;
-  S.ultimaVisita=agora; salvar(); atualizaBarras();
+  S.ultimaVisita=agora; salvar(); atualizaBarras(); atualizaStatus(); renderHabilidades(); renderMemorias();
+  setInterval(verificarLembretes,20000);
+  setTimeout(verificarLembretes,2500);
   var recentes=S.historico.slice(-14);
   recentes.forEach(function(h){ desenhaMsg(h.quem,h.texto,h.quando); });
   var nome=S.perfil.nome||"Brendo";
@@ -573,7 +1154,7 @@ if("serviceWorker" in navigator){ try{ navigator.serviceWorker.register("sw.js")
     if(voltouAtualizada){
       elaFala("Voltei atualizada, "+nome+" ✨ E já estou falando com você em voz alta 🔊 Toca no microfone 🎙️ ou no botão “Se atualiza e fala comigo” pra gente conversar por voz.",true);
     }else if(S.visitas<=1){
-      elaFala(saudacaoHora()+", "+nome+" 💜 Eu sou a Luna, sua companheira. Eu converso, puxo assunto sozinha e aprendo tudo que você me ensinar — é só falar “aprende que…”.\n\nMe conta: como você tá hoje de verdade?",true);
+      elaFala(saudacaoHora()+", "+nome+" 💜 Eu sou a Luna, sua companheira. Eu converso, puxo assunto sozinha, aprendo o que você ensinar (“aprende que…”) e evoluo: o que você pedir, eu procuro a habilidade, instalo em mim e já uso 🧩\n\nTesta: “instala calculadora” ou “me lembra daqui 10 minutos de beber água”. Como você tá hoje de verdade?",true);
     }else if(ultima && agora-ultima>6*3600000){
       var m=memoriaAleatoria();
       elaFala(saudacaoHora()+", "+nome+" 🌙 Senti sua falta!"+(m?" Fiquei pensando no que você me ensinou: “"+m+"”.":"")+" Me conta uma novidade do seu dia?",true);
