@@ -235,7 +235,7 @@ textarea.campo-repo{min-height:92px;resize:vertical;font-family:inherit}
 
 <script>
 "use strict";
-var VERSAO = "2026-12-23-luna-espelho-muse";
+var VERSAO = "2026-12-23-luna-tudo-possivel";
 var CHAVE = "lunaCompanheiraBrendo_v1";
 
 function estadoPadrao(){
@@ -247,7 +247,7 @@ function estadoPadrao(){
     carinho:30, curiosidade:70, energia:60,
     mensagens:0, visitas:0, ultimaVisita:0, criadoEm:Date.now(),
     iniciativa:true, fala:false, conversaVoz:false,
-    habilidades:{}, pedidosEvolucao:[], lembretes:[], tarefas:[], xp:0, quiz:null, propostasRepo:[], metas:[], projetos:[], habitos:[], flashcards:[], notas:[], pacoteMuse:false, acordoEvolucao:null, espelhoMuse:{ativo:true,ultimaSync:0,versaoManifest:"",habilidadesManifest:[]}
+    habilidades:{}, pedidosEvolucao:[], lembretes:[], tarefas:[], xp:0, quiz:null, propostasRepo:[], metas:[], projetos:[], habitos:[], flashcards:[], notas:[], pacoteMuse:false, acordoEvolucao:null, caixa:[], estoque:[], espelhoMuse:{ativo:true,ultimaSync:0,versaoManifest:"",habilidadesManifest:[]}
   };
 }
 var S;
@@ -261,7 +261,7 @@ if(!S.tarefas) S.tarefas=[];
 if(typeof S.xp==="undefined") S.xp=0;
 if(typeof S.quiz==="undefined") S.quiz=null;
 if(!S.propostasRepo) S.propostasRepo=[];
-if(!S.metas) S.metas=[]; if(!S.projetos) S.projetos=[]; if(!S.habitos) S.habitos=[]; if(!S.flashcards) S.flashcards=[]; if(!S.notas) S.notas=[]; if(typeof S.pacoteMuse==="undefined") S.pacoteMuse=false; if(typeof S.acordoEvolucao==="undefined") S.acordoEvolucao=null; if(!S.espelhoMuse) S.espelhoMuse={ativo:true,ultimaSync:0,versaoManifest:"",habilidadesManifest:[]}; if(typeof S.espelhoMuse.ativo==="undefined") S.espelhoMuse.ativo=true;
+if(!S.metas) S.metas=[]; if(!S.projetos) S.projetos=[]; if(!S.habitos) S.habitos=[]; if(!S.flashcards) S.flashcards=[]; if(!S.notas) S.notas=[]; if(typeof S.pacoteMuse==="undefined") S.pacoteMuse=false; if(typeof S.acordoEvolucao==="undefined") S.acordoEvolucao=null; if(!S.caixa)S.caixa=[]; if(!S.estoque)S.estoque=[]; if(!S.espelhoMuse) S.espelhoMuse={ativo:true,ultimaSync:0,versaoManifest:"",habilidadesManifest:[]}; if(typeof S.espelhoMuse.ativo==="undefined") S.espelhoMuse.ativo=true;
 delete S.githubToken; delete S.tokenGithub; delete S.repoToken;
 function salvar(){ try{ localStorage.setItem(CHAVE, JSON.stringify(S)); }catch(e){} }
 
@@ -490,7 +490,31 @@ var CATALOGO=[
  {id:"imagem",icone:"🎨",nome:"Prompt de imagem",desc:"Cria prompt profissional para gerar imagem.",exemplo:"“prompt de imagem pizza no forno”",chaves:"imagem foto desenho prompt arte gerar"},
  {id:"email",icone:"✉️",nome:"E-mails profissionais",desc:"Assunto e corpo de e-mail pronto para enviar.",exemplo:"“escreve email para fornecedor”",chaves:"email correio fornecedor assunto profissional"},
  {id:"arquivos",icone:"🗂️",nome:"Organizadora de arquivos",desc:"Plano de pastas, nomes e backup sem bagunça.",exemplo:"“organiza meus arquivos”",chaves:"arquivos pastas organizar backup fotos documentos"},
- {id:"seguranca",icone:"🛡️",nome:"Segurança digital",desc:"Checklist de senhas, golpes e proteção de contas.",exemplo:"“checklist de segurança”",chaves:"seguranca golpe senha conta proteger digital"}
+ {id:"seguranca",icone:"🛡️",nome:"Segurança digital",desc:"Checklist de senhas, golpes e proteção de contas.",exemplo:"“checklist de segurança”",chaves:"seguranca golpe senha conta proteger digital"},
+ {id:"notas",icone:"🗒️",nome:"Notas rápidas",desc:"Anota, lista e apaga notas neste aparelho.",exemplo:"“anota comprar gás”",chaves:"nota notas anota anotar recado"},
+ {id:"caixa",icone:"🧾",nome:"Caixa de vendas",desc:"Registra venda e mostra total do dia neste aparelho.",exemplo:"“registra venda 79,90 pizza”",chaves:"caixa venda vendas vendeu total dia faturamento"},
+ {id:"estoque",icone:"📦",nome:"Estoque simples",desc:"Guarda quantidade e avisa item baixo.",exemplo:"“estoque mussarela 5”",chaves:"estoque quantidade produto falta inventario"},
+ {id:"precificacao",icone:"🏷️",nome:"Precificação",desc:"Preço certo por custo e margem desejada.",exemplo:"“precifica custo 30 margem 40%”",chaves:"precificar preco margem custo vender valor"},
+ {id:"cardapio",icone:"🍕",nome:"Cardápio e textos de venda",desc:"Monta cardápio organizado para copiar.",exemplo:"“monta cardápio pizzaria”",chaves:"cardapio menu precos sabores"},
+ {id:"qrcode",icone:"🔳",nome:"QR Code",desc:"Cria link de QR para texto ou endereço.",exemplo:"“cria qr do meu site”",chaves:"qr qrcode codigo qr"},
+ {id:"linksuteis",icone:"🔗",nome:"Links e abrir apps",desc:"WhatsApp, Maps, busca e compartilhamento com sua confirmação.",exemplo:"“link whatsapp 61999999999 oi”",chaves:"link whatsapp maps rota abrir compartilhar"},
+ {id:"clima",icone:"🌦️",nome:"Clima guiado",desc:"Abre previsão da cidade para conferir na fonte.",exemplo:"“clima em Recanto das Emas”",chaves:"clima tempo previsao chuva temperatura cidade"},
+ {id:"localizacao",icone:"📍",nome:"Localização",desc:"Pede permissão e mostra onde o aparelho está.",exemplo:"“minha localização”",chaves:"localizacao onde estou gps mapa"},
+ {id:"aparelho",icone:"📱",nome:"Aparelho e bateria",desc:"Bateria, internet, tela e informações do celular.",exemplo:"“como está minha bateria?”",chaves:"bateria aparelho celular internet tela"},
+ {id:"ferramentastexto",icone:"🔤",nome:"Ferramentas de texto",desc:"Conta palavras, maiúsculas, minúsculas e limpa texto.",exemplo:"“conta palavras: bom dia Brendo”",chaves:"contar palavras texto maiuscula minuscula caracteres"},
+ {id:"datas",icone:"🗓️",nome:"Datas e idade",desc:"Dias entre datas, idade e contagem regressiva.",exemplo:"“quantos dias faltam para 25/12/2026?”",chaves:"data dias idade aniversario faltam"},
+ {id:"juros",icone:"📈",nome:"Juros e parcelas",desc:"Juros compostos e valor de parcela.",exemplo:"“juros 1000 a 2% por 12 meses”",chaves:"juros parcela financiamento emprestimo composto"},
+ {id:"saudecalc",icone:"❤️",nome:"Calculadoras de saúde",desc:"IMC e água por dia, sem substituir médico.",exemplo:"“meu imc peso 80 altura 1,75”",chaves:"imc peso altura saude agua"},
+ {id:"combustivel",icone:"⛽",nome:"Combustível e viagem",desc:"Consumo, custo da viagem e litros.",exemplo:"“viagem 300 km consumo 10 gasolina 6”",chaves:"combustivel gasolina consumo viagem km litro"},
+ {id:"receita",icone:"👩‍🍳",nome:"Escala de receita",desc:"Dobra ou reduz receita mantendo proporção.",exemplo:"“dobra receita 500g farinha 200ml leite”",chaves:"receita dobra metade ingredientes cozinha"},
+ {id:"nomes",icone:"💡",nome:"Nomes e slogans",desc:"Ideias de nome de negócio e slogan.",exemplo:"“nome para pizzaria”",chaves:"nome negocio slogan marca ideias"},
+ {id:"checklist",icone:"☑️",nome:"Checklists prontos",desc:"Listas de abertura, fechamento, viagem e evento.",exemplo:"“checklist fechar pizzaria”",chaves:"checklist conferir abertura fechamento lista"},
+ {id:"desenho",icone:"🖼️",nome:"Desenho e arte local",desc:"Cria arte SVG para baixar neste aparelho.",exemplo:"“desenha uma lua”",chaves:"desenho arte svg baixar imagem local"},
+ {id:"musica",icone:"🎵",nome:"Música e sons",desc:"Toca melodias simples de verdade no aparelho.",exemplo:"“toca uma música”",chaves:"musica som melodia tocar nota"},
+ {id:"piadas",icone:"😂",nome:"Piadas e curiosidades",desc:"Piada e fato curioso para animar.",exemplo:"“conta uma piada”",chaves:"piada curiosidade engracado rir"},
+ {id:"conversormoeda",icone:"💱",nome:"Moeda guiada",desc:"Converte com taxa que você informa, sem inventar cotação.",exemplo:"“converte 100 dólares taxa 5,20”",chaves:"dolar moeda cambio converter euro"},
+ {id:"backuptexto",icone:"💾",nome:"Backup e relatório total",desc:"Baixa resumo completo das suas coisas guardadas.",exemplo:"“baixa meu backup”",chaves:"backup exportar baixar dados relatorio"},
+ {id:"compartilhar",icone:"📤",nome:"Compartilhar e copiar",desc:"Copia texto ou abre compartilhamento do celular.",exemplo:"“compartilha resumo do dia”",chaves:"compartilhar copiar enviar texto"}
 ];
 function habilidadePorId(id){ for(var i=0;i<CATALOGO.length;i++) if(CATALOGO[i].id===id) return CATALOGO[i]; return null; }
 function temHabilidade(id){ return !!(S.habilidades && S.habilidades[id]); }
@@ -1290,6 +1314,50 @@ function habEmail(bruto,t){var alvo=temaDepois(bruto,/email(?:\s+para|\s+pra)?\s
  return "✉️ E-mail pronto para "+alvo+":\nAssunto: Contato e próximo passo\n\nOlá, tudo bem?\nEstou entrando em contato para alinharmos os detalhes e o próximo passo. Pode me confirmar o melhor horário para conversarmos?\nAgradeço desde já.\n\nAtenciosamente,\n"+(S.perfil.nome||"Brendo");}
 function habArquivos(){return "🗂️ Organização de arquivos sem bagunça:\n1) Pastas: 01-Documentos · 02-Fotos · 03-Negócios · 04-Comprovantes · 05-Backup\n2) Nome: AAAA-MM-DD_assunto (ex.: 2026-12-23_nota-queijo)\n3) Toda semana: apagar duplicado e mover da pasta Downloads\n4) Backup em 2 lugares; senha/documento nunca em foto solta\nQuer que eu monte a lista das suas pastas por negócio?";}
 function habSeguranca(){return "🛡️ Checklist de segurança digital:\n☐ Senha diferente em cada conta importante\n☐ Verificação em duas etapas ligada\n☐ Nunca passar código do SMS/WhatsApp\n☐ Conferir remetente antes de clicar/pagar\n☐ Pix: conferir nome e valor antes de confirmar\n☐ Chave de API só com permissão mínima e prazo\nSe algo pedir urgência e segredo ao mesmo tempo, para e confere por outro canal.";}
+
+/* ---------- tudo que é possível local, sem fingir nuvem ---------- */
+function numeroBR(x){return parseFloat(String(x).replace(/\./g,"").replace(",","."));}
+function moeda(v){return "R$ "+Number(v||0).toFixed(2).replace(".",",");}
+function habNotas(bruto,t){var m=bruto.match(/anota(?:r)?\s+(.+)/i);if(m&&!/minhas notas|lista.*notas/.test(t)){S.notas.push({texto:m[1].trim(),quando:Date.now()});salvar();return "🗒️ Anotado: "+m[1].trim();}
+ if(/apaga nota/.test(t)){S.notas=[];salvar();return "🗒️ Notas apagadas deste aparelho.";}
+ return S.notas.length?"🗒️ Suas notas:\n"+S.notas.map(function(x,i){return (i+1)+") "+x.texto;}).join("\n"):"🗒️ Nenhuma nota ainda. Fala “anota comprar gás”.";}
+function habCaixa(bruto,t){var m=t.match(/(?:venda|vendeu|registra)\D*(\d+(?:[.,]\d+)?)/);if(m){var v=numeroBR(m[1]);S.caixa.push({valor:v,texto:bruto,quando:Date.now()});salvar();return "🧾 Venda registrada: "+moeda(v)+". Total guardado: "+moeda(S.caixa.reduce(function(a,x){return a+x.valor;},0))+" em "+S.caixa.length+" venda(s).";}
+ var hoje=new Date().toDateString(),dia=S.caixa.filter(function(x){return new Date(x.quando).toDateString()===hoje;});
+ return "🧾 Caixa neste aparelho: hoje "+moeda(dia.reduce(function(a,x){return a+x.valor;},0))+" ("+dia.length+" venda(s)); total guardado "+moeda(S.caixa.reduce(function(a,x){return a+x.valor;},0))+". Registra assim: “registra venda 79,90 pizza”.";}
+function habEstoque(bruto,t){var m=bruto.match(/estoque\s+(.+?)\s+(\d+(?:[.,]\d+)?)\s*$/i);if(m){var nome=m[1].trim(),q=numeroBR(m[2]),ex=S.estoque.filter(function(x){return norm(x.nome)===norm(nome);})[0];if(ex)ex.qtd=q;else S.estoque.push({nome:nome,qtd:q});salvar();return "📦 Estoque atualizado: "+nome+" = "+q+(q<=2?" ⚠️ tá baixo!":"");}
+ return S.estoque.length?"📦 Estoque:\n"+S.estoque.map(function(x){return "• "+x.nome+": "+x.qtd+(x.qtd<=2?" ⚠️ baixo":"");}).join("\n"):"📦 Estoque vazio. Fala “estoque mussarela 5”.";}
+function habPrecificacao(bruto,t){var c=t.match(/custo\D*(\d+(?:[.,]\d+)?)/),m=t.match(/margem\D*(\d+(?:[.,]\d+)?)/);if(c&&m){var custo=numeroBR(c[1]),margem=numeroBR(m[1])/100;if(margem>=1)return "Margem precisa ser menor que 100%.";var preco=custo/(1-margem);return "🏷️ Custo "+moeda(custo)+" com margem de "+(margem*100)+"% do preço:\nPreço certo: "+moeda(preco)+"\nLucro por venda: "+moeda(preco-custo)+"\nConferindo: lucro ÷ preço = "+Math.round(margem*100)+"%.";}
+ return "🏷️ Me fala assim: “precifica custo 30 margem 40%”. Eu calculo preço e lucro sem chutar custo.";}
+function habCardapio(bruto,t){var tema=temaDepois(bruto,/cardapio(?:\s+da|\s+do|\s+de)?\s+(.+)/i,"seu negócio");var txt="🍕 CARDÁPIO — "+tema+"\n\n⭐ Mais pedidos\n• Item campeão — R$ ___\n• Item da casa — R$ ___\n\n🍽️ Cardápio completo\n• Nome — ingredientes — R$ ___\n\n🥤 Bebidas\n• Refrigerante — R$ ___\n\n📲 Peça pelo WhatsApp: ___\n🕐 Horário: ___\n";baixarTexto("cardapio-luna.txt",txt);return txt+"\n⬇️ Baixei cardapio-luna.txt. Me passa itens e preços reais que eu preencho.";}
+function habQr(bruto,t){var alvo=temaDepois(bruto,/(?:qr|qrcode)(?:\s+do|\s+da|\s+de)?\s+(.+)/i,"https://brendoteco.github.io/IA-COMPANHEIRA/");var url="https://api.qrserver.com/v1/create-qr-code/?size=512x512&data="+encodeURIComponent(alvo);return "🔳 QR Code criado para: "+alvo+"\nAbrir/baixar: "+url+"\nHonesto: esse QR é gerado por serviço externo ao abrir o link; não coloca senha nem dado pessoal nele.";}
+function habLinks(bruto,t){var tel=t.match(/(\d{10,13})/);if(/whatsapp/.test(t)&&tel){var msg=temaDepois(bruto,/whatsapp\s+\d+\s+(.+)/i,"Olá!");return "🔗 Link de WhatsApp pronto (você confere e aperta enviar):\nhttps://wa.me/"+tel[1]+"?text="+encodeURIComponent(msg);}
+ var alvo=temaDepois(bruto,/(?:rota|maps|mapa)(?:\s+para|\s+pra)?\s+(.+)/i,"Recanto das Emas DF");return "🗺️ Rota no Maps: https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(alvo)+"\nEu monto o link; quem confirma o caminho é você.";}
+function habClima(bruto,t){var cidade=temaDepois(bruto,/clima(?:\s+em|\s+de)?\s+(.+)/i,"Recanto das Emas DF");return "🌦️ Previsão de "+cidade+" na fonte (não invento clima):\nhttps://www.google.com/search?q="+encodeURIComponent("previsão do tempo "+cidade);}
+function habLocalizacao(){try{if(typeof navigator!=="undefined"&&navigator.geolocation){navigator.geolocation.getCurrentPosition(function(pos){elaFala("📍 Você está perto de latitude "+pos.coords.latitude.toFixed(5)+", longitude "+pos.coords.longitude.toFixed(5)+". Mapa: https://www.google.com/maps?q="+pos.coords.latitude+","+pos.coords.longitude,true);},function(){elaFala("📍 Não consegui localização. Libera a permissão no cadeado do navegador e pede de novo.",true);});return "📍 Pedindo permissão de localização…";}}catch(e){}return "📍 Localização não disponível neste aparelho/navegador.";}
+function habAparelho(){var txt="📱 Aparelho: tela "+(typeof screen!=="undefined"?screen.width+"×"+screen.height:"?")+" · internet "+(typeof navigator!=="undefined"&&navigator.onLine?"online":"offline")+" · idioma "+(typeof navigator!=="undefined"?navigator.language:"?");
+ try{if(navigator.getBattery)navigator.getBattery().then(function(b){elaFala("🔋 Bateria: "+Math.round(b.level*100)+"%"+(b.charging?", carregando ⚡":", fora da tomada."),true);});}catch(e){}
+ return txt+"\nSe o aparelho permitir, já te falo a bateria em seguida.";}
+function habFerramentasTexto(bruto,t){var txt=temaDepois(bruto,/(?:conta palavras|ferramentas de texto)[:\s]+(.+)/i,"");if(!txt)return "🔤 Cola assim: “conta palavras: seu texto aqui”.";
+ return "🔤 Palavras: "+txt.trim().split(/\s+/).length+" · Caracteres: "+txt.length+" · Frases: "+(txt.match(/[.!?]+/g)||[]).length+"\nMAIÚSCULAS: "+txt.toUpperCase()+"\nminúsculas: "+txt.toLowerCase();}
+function habDatas(bruto,t){var m=t.match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/);if(m){var alvo=new Date(+m[3],+m[2]-1,+m[1]),dias=Math.ceil((alvo-new Date(new Date().toDateString()))/86400000);return "🗓️ "+m[0]+": "+(dias>0?"faltam "+dias+" dia(s)":dias===0?"é hoje!":"passou há "+Math.abs(dias)+" dia(s)")+".";}
+ return "🗓️ Me fala uma data assim: “quantos dias faltam para 25/12/2026?”";}
+function habJuros(bruto,t){var nums=t.match(/\d+(?:[.,]\d+)?/g);if(nums&&nums.length>=3){var cap=numeroBR(nums[0]),taxa=numeroBR(nums[1])/100,meses=parseInt(nums[2],10),total=cap*Math.pow(1+taxa,meses),parcela=taxa?cap*taxa/(1-Math.pow(1+taxa,-meses)):cap/meses;return "📈 "+moeda(cap)+" a "+(taxa*100)+"% ao mês por "+meses+" meses:\nGuardando: "+moeda(total)+"\nParcela de empréstimo: "+moeda(parcela)+"/mês (total "+moeda(parcela*meses)+").";}
+ return "📈 Me fala: “juros 1000 a 2% por 12 meses”.";}
+function habSaudeCalc(bruto,t){var p=t.match(/peso\D*(\d+(?:[.,]\d+)?)/),a=t.match(/altura\D*(\d+(?:[.,]\d+)?)/);if(p&&a){var peso=numeroBR(p[1]),alt=numeroBR(a[1]);if(alt>3)alt/=100;var imc=peso/(alt*alt);return "❤️ IMC: "+imc.toFixed(1)+" · água sugerida: "+(peso*35/1000).toFixed(1).replace(".",",")+" L/dia.\nÉ só referência; saúde de verdade é com profissional.";}
+ return "❤️ Me fala: “meu imc peso 80 altura 1,75”.";}
+function habCombustivel(bruto,t){var nums=t.match(/\d+(?:[.,]\d+)?/g);if(nums&&nums.length>=3){var km=numeroBR(nums[0]),cons=numeroBR(nums[1]),preco=numeroBR(nums[2]),litros=km/cons;return "⛽ "+km+" km ÷ "+cons+" km/L = "+litros.toFixed(1).replace(".",",")+" litros\nCusto: "+moeda(litros*preco)+" a "+moeda(preco)+"/L.";}
+ return "⛽ Me fala: “viagem 300 km consumo 10 gasolina 6”.";}
+function habReceita(bruto,t){var fator=/metade/.test(t)?0.5:2;var saida=bruto.replace(/(\d+(?:[.,]\d+)?)\s*(g|kg|ml|l|xicaras?|colheres?|unidades?)/gi,function(_,n,u){return (numeroBR(n)*fator).toString().replace(".",",")+" "+u;});return "👩‍🍳 Receita "+(fator===2?"dobrada":"pela metade")+":\n"+saida;}
+function habNomes(bruto,t){var tema=temaDepois(bruto,/nome(?:\s+para|\s+pra|\s+de)?\s+(.+)/i,"negócio");return "💡 Nomes para "+tema+":\n• "+tema+" do Brendo\n• Casa "+tema+"\n• "+tema+" Prime\n• Ponto do "+tema+"\n• "+tema+" Express\nSlogan: “Qualidade de verdade, preço justo e atendimento rápido.”\nConfere se o nome já existe antes de registrar.";}
+function habChecklist(bruto,t){if(/fechar|fechamento/.test(t))return "☑️ Fechar negócio:\n☐ Conferir caixa e Pix\n☐ Guardar alimentos/estoque\n☐ Desligar forno/gás/equipamentos\n☐ Lixo fora e área limpa\n☐ Portas e janelas trancadas\n☐ Foto do fechamento";
+ return "☑️ Abertura:\n☐ Estoque conferido\n☐ Caixa e troco\n☐ Equipamentos ligados\n☐ Cardápio/preços certos\n☐ WhatsApp aberto\n☐ Área limpa";}
+function habDesenho(bruto,t){var svg='<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1080"><rect width="1080" height="1080" fill="#1b1035"/><circle cx="540" cy="470" r="260" fill="#f6d365"/><circle cx="650" cy="410" r="230" fill="#1b1035"/><text x="540" y="900" font-size="72" fill="white" text-anchor="middle" font-family="Arial">Luna 🌙</text></svg>';var baixou=baixarTexto("desenho-luna.svg",svg,"image/svg+xml");return "🖼️ Desenhei uma arte local da Luna"+(baixou?" e baixei desenho-luna.svg":"")+". Imagem realista de IA continua sendo próximo nível com servidor; arte simples eu faço aqui.";}
+function habMusica(){try{var Ctx=window.AudioContext||window.webkitAudioContext;if(Ctx){var ac=new Ctx(),notas=[523,587,659,784,659,587,523];notas.forEach(function(f,i){var o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;o.connect(g);g.connect(ac.destination);g.gain.setValueAtTime(.15,ac.currentTime+i*.28);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+i*.28+.25);o.start(ac.currentTime+i*.28);o.stop(ac.currentTime+i*.28+.27);});return "🎵 Tocando uma melodia pra você, "+(S.perfil.nome||"Brendo")+" 🌙";}}catch(e){}return "🎵 Neste aparelho o som não abriu; toca na tela e pede de novo.";}
+function habPiadas(){return sorteia(["😂 Por que a pizza foi ao médico? Porque estava se sentindo meio a meio!","😂 O que o tomate foi fazer no banco? Tirar extrato!","🌙 Curiosidade: a Lua se afasta da Terra uns 3,8 cm por ano."]);}
+function habMoeda(bruto,t){var nums=t.match(/\d+(?:[.,]\d+)?/g);if(nums&&nums.length>=2){var v=numeroBR(nums[0]),taxa=numeroBR(nums[1]);return "💱 "+v+" × taxa "+taxa+" = "+moeda(v*taxa)+".\nUsei a taxa que você informou; cotação ao vivo eu não invento.";}
+ return "💱 Me fala valor e taxa: “converte 100 dólares taxa 5,20”.";}
+function habBackupTexto(){var txt="LUNA — BACKUP RESUMO\nMemórias: "+S.memorias.length+"\nHabilidades: "+qtdHabilidades()+"\nMetas: "+S.metas.map(function(x){return x.texto;}).join("; ")+"\nProjetos: "+S.projetos.map(function(x){return x.texto;}).join("; ")+"\nNotas: "+S.notas.map(function(x){return x.texto;}).join("; ")+"\nCaixa total: "+moeda(S.caixa.reduce(function(a,x){return a+x.valor;},0))+"\nEstoque: "+S.estoque.map(function(x){return x.nome+"="+x.qtd;}).join("; ")+"\n";var b=baixarTexto("backup-luna.txt",txt);return "💾 Resumo completo montado"+(b?" e baixado como backup-luna.txt":"")+":\n"+txt;}
+function habCompartilhar(bruto,t){var txt=temaDepois(bruto,/compartilha(?:r)?\s+(.+)/i,"resumo do dia");try{if(navigator.share){navigator.share({title:"Luna",text:txt});return "📤 Abri o compartilhamento do celular. Você escolhe pra quem vai.";}if(navigator.clipboard){navigator.clipboard.writeText(txt);return "📋 Copiei: "+txt;}}catch(e){}return "📤 Texto pronto para copiar:\n"+txt;}
 /* ---------- espelho do Muse: evoluir junto, automaticamente ---------- */
 var CAPACIDADES_MUSE=[
  ["Conversar, lembrar e aprender com você","✅ já faço aqui"],
@@ -1300,7 +1368,9 @@ var CAPACIDADES_MUSE=[
  ["Pesquisa com fontes para conferir","🟡 guiada: abro fontes, você confere; não invento fato atual"],
  ["Código e melhorar o próprio repositório","🟡 proponho em branch/PR; você aprova; nunca main sozinha"],
  ["Voz ouvir e falar","✅ neste aparelho, com permissão do microfone"],
- ["Imagem/vídeo de verdade e cérebro de IA","🔒 próximo nível: precisa servidor/chave protegida"],
+ ["Caixa, estoque, precificação, notas, QR, links, datas, juros, desenho e música","✅ já faço aqui"],
+ ["Imagem/vídeo realista e cérebro de IA de nuvem","🔒 próximo nível: precisa servidor/chave protegida"],
+ ["Acessar e-mail/calendário/contas, comprar, reservar e pagar","🔒 só com conexão segura e sua aprovação em cada ação"],
  ["Mexer em contas, pagar, postar e mandar mensagem fora","🔒 só com sua aprovação e conexão segura; nunca escondida"]
 ];
 function textoParidadeMuse(){
@@ -1348,9 +1418,33 @@ function comandoEspelhoMuse(bruto,t){
  if(/o que voce ja faz|paridade|comparacao.*muse|lado a lado.*muse/.test(t)) return textoParidadeMuse();
  return null;
 }
-var EXECUTORES={calculadora:habCalculadora,lembretes:habLembretes,tarefas:habTarefas,conversor:habConversor,foco:habFoco,calma:habCalma,ingles:habIngles,senha:habSenha,sorteio:habSorteio,tabuada:habTabuada,historias:habHistorias,negocio:habNegocio,motivacao:habMotivacao,relogio:habRelogio,planejador:habPlanejador,metas:habMetas,projetos:habProjetos,pesquisa:habPesquisa,resumo:habResumo,escrita:habEscrita,anuncio:habAnuncio,financas:habFinancas,compras:habCompras,habitos:habHabitos,estudo:habEstudo,codigo:habCodigo,reuniao:habReuniao,viagem:habViagem,conteudo:habConteudo,decisao:habDecisao,briefing:habBriefing,buscamemoria:habBuscaMemoria,automacao:habAutomacao,documentos:habDocumentos,planilhas:habPlanilhas,apresentacao:habApresentacao,calendario:habCalendario,tradutor:habTradutor,imagem:habImagem,email:habEmail,arquivos:habArquivos,seguranca:habSeguranca};
+var EXECUTORES={calculadora:habCalculadora,lembretes:habLembretes,tarefas:habTarefas,conversor:habConversor,foco:habFoco,calma:habCalma,ingles:habIngles,senha:habSenha,sorteio:habSorteio,tabuada:habTabuada,historias:habHistorias,negocio:habNegocio,motivacao:habMotivacao,relogio:habRelogio,planejador:habPlanejador,metas:habMetas,projetos:habProjetos,pesquisa:habPesquisa,resumo:habResumo,escrita:habEscrita,anuncio:habAnuncio,financas:habFinancas,compras:habCompras,habitos:habHabitos,estudo:habEstudo,codigo:habCodigo,reuniao:habReuniao,viagem:habViagem,conteudo:habConteudo,decisao:habDecisao,briefing:habBriefing,buscamemoria:habBuscaMemoria,automacao:habAutomacao,documentos:habDocumentos,planilhas:habPlanilhas,apresentacao:habApresentacao,calendario:habCalendario,tradutor:habTradutor,imagem:habImagem,email:habEmail,arquivos:habArquivos,seguranca:habSeguranca,notas:habNotas,caixa:habCaixa,estoque:habEstoque,precificacao:habPrecificacao,cardapio:habCardapio,qrcode:habQr,linksuteis:habLinks,clima:habClima,localizacao:habLocalizacao,aparelho:habAparelho,ferramentastexto:habFerramentasTexto,datas:habDatas,juros:habJuros,saudecalc:habSaudeCalc,combustivel:habCombustivel,receita:habReceita,nomes:habNomes,checklist:habChecklist,desenho:habDesenho,musica:habMusica,piadas:habPiadas,conversormoeda:habMoeda,backuptexto:habBackupTexto,compartilhar:habCompartilhar};
 /* Ela percebe o que ele quer, procura a habilidade, instala se faltar e já usa. */
 function detectarHabilidade(bruto,t){
+  if(/registra venda|vendeu |caixa de hoje|total do caixa/.test(t)) return "caixa";
+  if(/^estoque |meu estoque|estoque baixo/.test(t)) return "estoque";
+  if(/precifica|preco certo.*custo/.test(t)) return "precificacao";
+  if(/monta cardapio|cria cardapio/.test(t)) return "cardapio";
+  if(/cria qr|qr code|qrcode/.test(t)) return "qrcode";
+  if(/link whatsapp|rota para|mapa para/.test(t)) return "linksuteis";
+  if(/clima em|previsao do tempo/.test(t)) return "clima";
+  if(/minha localizacao|onde estou/.test(t)) return "localizacao";
+  if(/bateria|meu aparelho/.test(t)) return "aparelho";
+  if(/conta palavras/.test(t)) return "ferramentastexto";
+  if(/quantos dias faltam|dias para \d/.test(t)) return "datas";
+  if(/^juros |parcela de/.test(t)) return "juros";
+  if(/meu imc|imc peso/.test(t)) return "saudecalc";
+  if(/viagem .*km.*consumo|consumo.*gasolina/.test(t)) return "combustivel";
+  if(/dobra receita|metade da receita/.test(t)) return "receita";
+  if(/nome para|nome de negocio|slogan/.test(t)) return "nomes";
+  if(/checklist/.test(t)&&!/seguranca/.test(t)) return "checklist";
+  if(/desenha|desenho da luna/.test(t)) return "desenho";
+  if(/toca.*musica|toca um som/.test(t)) return "musica";
+  if(/conta.*piada|curiosidade/.test(t)) return "piadas";
+  if(/converte .*dolar|converte .*euro/.test(t)) return "conversormoeda";
+  if(/baixa.*backup|backup completo/.test(t)) return "backuptexto";
+  if(/^compartilha/.test(t)) return "compartilhar";
+  if(/^anota |minhas notas/.test(t)) return "notas";
   if(/cria documento|relatorio sobre|documento sobre/.test(t)) return "documentos";
   if(/cria planilha|planilha de/.test(t)) return "planilhas";
   if(/apresentacao|slides/.test(t)) return "apresentacao";
