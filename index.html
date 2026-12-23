@@ -203,7 +203,7 @@ select.campo-repo{appearance:auto}
   <button class="btn-largo" id="btnServidorContas">🔎 Ver contas conectadas (celular + servidor)</button>
   <button class="btn-largo" id="btnServidorGuia">🧭 Guia: quais chaves vão no servidor</button>
   <button class="btn-largo perigo" id="btnServidorDesconectar">🗑️ Desconectar servidor deste aparelho</button>
-  <p id="servidorStatus"></p></div></details>
+  <p id="servidorStatus"></p><div id="guiaContas"></div></div></details>
   <details class="grupo"><summary>✅ Botão final oficial — eu executo depois do seu “aprovo”</summary><div class="grupo-corpo">
   <p>Conecte só os canais que você usa. Depois eu mostro <b>destino + texto/valor exatos</b>; você toca em <b>Executar agora</b> ou fala <b>“aprovo”</b>, e eu faço a chamada oficial de enviar/postar/criar cobrança. <b>Nunca cole senha da conta aqui.</b> Cole só token/chave oficial do canal; fica só neste aparelho, fora do backup/sincronização, some da tela ao salvar e pode ser apagado/revogado. Facebook/Instagram/Threads/WhatsApp usam app/permissões da Meta; X pode cobrar créditos por post; WhatsApp Cloud pode cobrar e texto livre exige janela de 24h do cliente. Banco/Pix: eu gero cobrança/link oficial, mas quem confirma pagamento é a pessoa no banco.</p>
   <h4>Meta oficial</h4>
@@ -403,7 +403,7 @@ select.campo-repo{appearance:auto}
 
 <script>
 "use strict";
-var VERSAO = "2026-12-23-luna-contas-ao-vivo";
+var VERSAO = "2026-12-23-luna-guia-contas";
 var CHAVE = "lunaCompanheiraBrendo_v1";
 
 function estadoPadrao(){
@@ -2179,7 +2179,7 @@ function aplicarStatusServidor(dados){
     kv:!!dados.kv,cron:!!dados.tarefasAgendadas};
   Object.keys(S.servidorStatus.provedores).forEach(function(k){S.servidorStatus.provedores[k]=!!S.servidorStatus.provedores[k];});
   Object.keys(S.servidorStatus.canais).forEach(function(k){S.servidorStatus.canais[k]=!!S.servidorStatus.canais[k];});
-  salvar(); statusServidorHtml(); statusBotaoFinalHtml(); statusCerebroHtml();
+  salvar(); statusServidorHtml(); statusBotaoFinalHtml(); statusCerebroHtml(); if(typeof renderGuiaContas==="function")renderGuiaContas();
   return S.servidorStatus;
 }
 function testarServidor(){
@@ -2280,11 +2280,78 @@ function habServidorContas(bruto,t){
   return resumoServidor()+"\n\n"+guiaServidorContas();
 }
 function comandoServidorContas(bruto,t){
+  var mGuia=t.match(/(?:conecta|conectar|liga|ligar|guia).{0,20}(facebook|instagram|threads|whatsapp|google|gmail|telegram|discord|mercado ?pago|bluesky|mastodon|slack|linkedin|pinterest|webhook|\bx\b)/);
+  if(mGuia){
+    var mapaGuia={gmail:"google","mercado pago":"mercadopago",mercadopago:"mercadopago"};
+    var idGuia=mapaGuia[mGuia[1]]||mGuia[1].replace(" ","");
+    var cGuia=contaGuia(idGuia);
+    if(cGuia){ setTimeout(function(){ abrirGuiaConta(idGuia); },50); return "🧭 Te guio no "+cGuia.nome+", Brendo: abri o passo a passo com a página oficial e o nome exato de cada chave. Você autoriza uma vez e cola no servidor; depois eu uso sozinha com seu “aprovo”."; }
+  }
   if(/servidor|quais contas|contas conectadas|conta conectada|canais conectados/.test(t)){
     return usarHabilidade("servidorcontas",bruto,t);
   }
   return null;
 }
+
+/* ===== Guia conta por conta: ela guia, Brendo autoriza uma vez ===== */
+var GUIA_CONTAS=[
+ {id:"facebook",nome:"Facebook Página",icone:"📘",secrets:["FACEBOOK_PAGE_ID","FACEBOOK_PAGE_TOKEN"],link:"https://developers.facebook.com/tools/explorer/",linkNome:"Graph API Explorer da Meta",passos:["Abre o Explorer logado na sua conta e escolhe o app Luna Perfect.","Gera o token de usuário com pages_show_list, pages_read_engagement e pages_manage_posts, autorizando só a Página Pizza Perfect.","Consulta a Página pelo ID dela e copia o access_token que aparece na resposta.","Na Cloudflare: luna-servidor → Configurações → Variáveis e segredos → Adicionar, cria os dois Secrets abaixo (ID da Página e token), marcando Segredo.","Volta aqui e toca Já colei — conferir."]},
+ {id:"instagram",nome:"Instagram",icone:"📸",secrets:["INSTAGRAM_USER_ID","INSTAGRAM_ACCESS_TOKEN"],link:"https://developers.facebook.com/tools/explorer/",linkNome:"Graph API Explorer da Meta",passos:["O Instagram precisa ser conta profissional ligada à Página Pizza Perfect.","No Explorer, com o app Luna Perfect, adiciona as permissões instagram_basic e instagram_content_publish e gera o token autorizando a Página.","Consulta a Página pedindo o campo instagram_business_account: o número que volta é o INSTAGRAM_USER_ID; o token da Página é o INSTAGRAM_ACCESS_TOKEN.","Na Cloudflare, cria os dois Secrets abaixo no luna-servidor, marcando Segredo.","Volta aqui e toca Já colei — conferir."]},
+ {id:"threads",nome:"Threads",icone:"🧵",secrets:["THREADS_USER_ID","THREADS_ACCESS_TOKEN"],link:"https://developers.facebook.com/apps/",linkNome:"Apps da Meta",passos:["No app Luna Perfect, adiciona o caso de uso do Threads e autoriza sua conta.","Gera o token do Threads com permissão de publicar e anota o ID do seu usuário.","Na Cloudflare, cria os dois Secrets abaixo no luna-servidor, marcando Segredo.","Volta aqui e toca Já colei — conferir."]},
+ {id:"whatsapp",nome:"WhatsApp Cloud",icone:"💬",secrets:["WHATSAPP_PHONE_NUMBER_ID","WHATSAPP_ACCESS_TOKEN"],link:"https://developers.facebook.com/apps/",linkNome:"Apps da Meta",passos:["No app Luna Perfect, adiciona o caso de uso WhatsApp e cadastra um número (pode ser o de teste da Meta pra começar).","Na tela do WhatsApp do app, copia o Phone Number ID e gera o token de acesso.","Texto livre só dentro da janela de 24h do cliente; fora dela, modelo aprovado. A Meta pode cobrar por conversa.","Na Cloudflare, cria os dois Secrets abaixo, marcando Segredo.","Volta aqui e toca Já colei — conferir."]},
+ {id:"google",nome:"Google Gmail/Agenda",icone:"📧",secrets:["GOOGLE_CLIENT_ID","GOOGLE_CLIENT_SECRET","GOOGLE_REFRESH_TOKEN"],link:"https://console.cloud.google.com/apis/credentials",linkNome:"Google Cloud Console",passos:["No Google Cloud, cria um projeto e ativa Gmail API e Google Calendar API.","Cria credencial OAuth (tipo aplicativo web) e anota Client ID e Client Secret.","Autoriza sua conta no fluxo OAuth pedindo refresh token (acesso offline) para Gmail enviar e Agenda.","Na Cloudflare, cria os três Secrets abaixo, marcando Segredo. Nunca sua senha do Google.","Volta aqui e toca Já colei — conferir."]},
+ {id:"telegram",nome:"Telegram",icone:"✈️",secrets:["TELEGRAM_BOT_TOKEN","TELEGRAM_CHAT_ID"],link:"https://t.me/BotFather",linkNome:"BotFather no Telegram",passos:["Abre o BotFather, manda /newbot e cria o bot da Luna; ele te entrega o token.","Manda qualquer mensagem pro seu bot novo.","O chat ID é o número da conversa com o bot (dá pra ver chamando getUpdates do bot no navegador).","Na Cloudflare, cria os dois Secrets abaixo, marcando Segredo.","Volta aqui e toca Já colei — conferir."]},
+ {id:"discord",nome:"Discord",icone:"🎮",secrets:["DISCORD_WEBHOOK_URL"],link:"https://discord.com/channels/@me",linkNome:"Discord",passos:["No seu servidor do Discord: Configurações do canal → Integrações → Webhooks → Novo webhook.","Copia a URL do webhook.","Na Cloudflare, cria o Secret abaixo com essa URL, marcando Segredo.","Volta aqui e toca Já colei — conferir."]},
+ {id:"mercadopago",nome:"Mercado Pago",icone:"💳",secrets:["MERCADOPAGO_ACCESS_TOKEN"],link:"https://www.mercadopago.com.br/developers/panel/app",linkNome:"Painel de desenvolvedores Mercado Pago",passos:["Entra no painel de desenvolvedores com sua conta e cria/abre uma aplicação.","Copia o Access Token de produção.","Na Cloudflare, cria o Secret abaixo, marcando Segredo. Quem paga confirma no banco dele.","Volta aqui e toca Já colei — conferir."]},
+ {id:"bluesky",nome:"Bluesky",icone:"🦋",secrets:["BLUESKY_HANDLE","BLUESKY_APP_PASSWORD"],link:"https://bsky.app/settings/app-passwords",linkNome:"Senhas de app do Bluesky",passos:["No Bluesky, cria uma senha de app (não é sua senha principal).","Na Cloudflare, cria os dois Secrets: seu @ e a senha de app, marcando Segredo.","Volta aqui e toca Já colei — conferir."]},
+ {id:"mastodon",nome:"Mastodon",icone:"🐘",secrets:["MASTODON_INSTANCE","MASTODON_ACCESS_TOKEN"],link:"https://mastodon.social/settings/applications",linkNome:"Aplicativos do Mastodon",passos:["Na sua instância, Configurações → Desenvolvimento → Novo aplicativo, com permissão de escrever.","Copia o token de acesso.","Na Cloudflare, cria os dois Secrets: endereço da instância e token, marcando Segredo.","Volta aqui e toca Já colei — conferir."]},
+ {id:"slack",nome:"Slack",icone:"💼",secrets:["SLACK_WEBHOOK_URL"],link:"https://api.slack.com/apps",linkNome:"Apps do Slack",passos:["Cria um app no Slack e ativa Incoming Webhooks no canal que quiser.","Copia a URL do webhook.","Na Cloudflare, cria o Secret abaixo, marcando Segredo.","Volta aqui e toca Já colei — conferir."]},
+ {id:"x",nome:"X",icone:"𝕏",secrets:["X_ACCESS_TOKEN"],link:"https://developer.x.com/en/portal/dashboard",linkNome:"Portal de desenvolvedor do X",passos:["No portal do X, cria projeto/app com permissão de escrever e gera o token de acesso.","O X pode cobrar créditos por post; confere seu saldo lá.","Na Cloudflare, cria o Secret abaixo, marcando Segredo.","Volta aqui e toca Já colei — conferir."]},
+ {id:"linkedin",nome:"LinkedIn",icone:"💼",secrets:["LINKEDIN_PERSON_URN","LINKEDIN_ACCESS_TOKEN"],link:"https://www.linkedin.com/developers/apps",linkNome:"Apps do LinkedIn",passos:["Cria um app no LinkedIn Developers e pede o produto de compartilhamento.","Autoriza sua conta e gera o token; o URN é o identificador da sua pessoa.","Na Cloudflare, cria os dois Secrets abaixo, marcando Segredo.","Volta aqui e toca Já colei — conferir."]},
+ {id:"pinterest",nome:"Pinterest",icone:"📌",secrets:["PINTEREST_BOARD_ID","PINTEREST_ACCESS_TOKEN"],link:"https://developers.pinterest.com/apps/",linkNome:"Apps do Pinterest",passos:["Cria um app no Pinterest Developers e autoriza sua conta.","Anota o ID do quadro onde vou publicar e o token.","Na Cloudflare, cria os dois Secrets abaixo, marcando Segredo.","Volta aqui e toca Já colei — conferir."]},
+ {id:"webhook",nome:"Webhook próprio",icone:"🔗",secrets:["LUNA_WEBHOOK_URL"],link:"https://dash.cloudflare.com",linkNome:"Cloudflare",passos:["Se você tem um endereço que recebe POST (seu sistema/automação), é só ele.","Na Cloudflare, cria o Secret abaixo com a URL, marcando Segredo.","Volta aqui e toca Já colei — conferir."]}
+];
+function contaGuia(id){ for(var i=0;i<GUIA_CONTAS.length;i++) if(GUIA_CONTAS[i].id===id) return GUIA_CONTAS[i]; return null; }
+function renderGuiaContas(){
+  var el=document.getElementById("guiaContas"); if(!el) return;
+  var canais=(S.servidorStatus&&S.servidorStatus.canais)||{};
+  el.innerHTML="<h4>🧭 Conectar conta por conta — eu te guio</h4><p>Toca numa conta: eu mostro o passo a passo, abro a página oficial e digo o nome exato de cada chave. Você autoriza uma vez e cola no servidor; depois eu uso sozinha, com seu “aprovo” em cada ação. Nunca me passe senha.</p>"+
+    GUIA_CONTAS.map(function(c){
+      var ok=!!canais[c.id];
+      return "<button class='btn-largo' data-guia-conta='"+c.id+"'>"+(ok?"✅":"➕")+" "+c.icone+" "+c.nome+(ok?" — conectado":" — conectar com guia")+"</button>";
+    }).join("");
+  var botoes=el.querySelectorAll?el.querySelectorAll("[data-guia-conta]"):[];
+  for(var i=0;i<botoes.length;i++)(function(b){ b.addEventListener("click",function(){ abrirGuiaConta(b.getAttribute("data-guia-conta")); }); })(botoes[i]);
+}
+function abrirGuiaConta(id){
+  var c=contaGuia(id); if(!c) return;
+  if(!temHabilidade("servidorcontas"))instalarHabilidade("servidorcontas");
+  var ok=!!(S.servidorStatus&&S.servidorStatus.canais&&S.servidorStatus.canais[id]);
+  var passos=c.passos.map(function(p,i){ return "<li>"+esc(p)+"</li>"; }).join("");
+  var secrets=c.secrets.map(function(s){ return "<button class='btn-largo' data-copia-secret='"+s+"'>📋 Copiar nome: "+s+"</button>"; }).join("");
+  abreModal("<h2>"+c.icone+" "+esc(c.nome)+(ok?" ✅":"")+"</h2>"+
+    (ok?"<p>Já tá conectado no servidor. Se a chave vencer um dia, refaz os passos e troca o Secret.</p>":"<p>Eu te guio, Brendo. Você autoriza uma vez na página oficial e cola a chave no servidor — eu nunca vejo sua senha.</p>")+
+    "<ol class='passos-repo'>"+passos+"</ol>"+
+    "<p><b>Secrets no luna-servidor</b> (Configurações → Variáveis e segredos → Adicionar, marcando <b>Segredo</b>):</p>"+secrets+
+    "<button class='btn-ok' id='guiaAbrirOficial'>🌐 Abrir página oficial: "+esc(c.linkNome)+"</button>"+
+    "<button class='btn-ok' id='guiaConferir'>✅ Já colei — conferir agora</button>"+
+    "<button class='btn-largo' onclick='fechaModal()'>Fechar</button>");
+  var bs=document.querySelectorAll?document.querySelectorAll("[data-copia-secret]"):[];
+  for(var i=0;i<bs.length;i++)(function(b){ b.addEventListener("click",function(){ try{ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(b.getAttribute("data-copia-secret")); }catch(e){} b.textContent="✅ Copiado: "+b.getAttribute("data-copia-secret"); }); })(bs[i]);
+  var bo=document.getElementById("guiaAbrirOficial");
+  if(bo)bo.addEventListener("click",function(){ window.open(c.link,"_blank","noopener"); });
+  var bc=document.getElementById("guiaConferir");
+  if(bc)bc.addEventListener("click",function(){
+    bc.textContent="🔎 Conferindo no servidor…";
+    testarServidor().then(function(){
+      renderGuiaContas();
+      var ligado=!!(S.servidorStatus&&S.servidorStatus.canais&&S.servidorStatus.canais[id]);
+      fechaModal(); trocarAba("conversa");
+      elaFala(ligado?("✅ "+c.nome+" conectado no servidor, Brendo! Agora é só pedir (“posta no "+c.nome+": …”) que eu mostro a ação exata e executo depois do seu “aprovo”."):("Ainda não apareceu o "+c.nome+" no servidor. Confere se os Secrets estão com o nome exato ("+c.secrets.join(" + ")+"), marcados como Segredo, e se você tocou em Adicionar variável e implantar. Depois toca conferir de novo."),true);
+    }).catch(function(){ bc.textContent="⚠️ Servidor não respondeu — toca pra tentar de novo"; });
+  });
+}
+
 function ligarServidorContas(){
   var porId=function(id){return document.getElementById(id);};
   var acao=function(id,fn){var b=porId(id); if(b)b.addEventListener("click",fn);};
@@ -2305,7 +2372,7 @@ function ligarServidorContas(){
       elaFala("🖥️ Salvei URL/segredo só neste aparelho, mas o teste falhou: "+limparSegredos(e.message)+"\nConfere Worker publicado + Secret LUNA_PAIRING_SECRET igual. Não marquei como conectado sem responder.",true);
     });
   });
-  acao("btnServidorContas",function(){ trocarAba("conversa"); elaFala(textoContasConectadas(),true); });
+  acao("btnServidorContas",function(){ trocarAba("conversa"); if(servidorConfigurado()){ elaFala("🔎 Conferindo suas contas no servidor agora…",true); testarServidor().then(function(){ elaFala(textoContasConectadas(),true); }).catch(function(){ elaFala(textoContasConectadas(),true); }); } else elaFala(textoContasConectadas(),true); });
   acao("btnServidorContasRapido",function(){ trocarAba("conversa"); elaFala(usarHabilidade("servidorcontas","status do servidor",norm("status do servidor")),true); });
   acao("btnServidorGuia",function(){ trocarAba("conversa"); elaFala(guiaServidorContas(),true); });
   acao("btnServidorDesconectar",function(){
@@ -2313,7 +2380,7 @@ function ligarServidorContas(){
     var b=document.getElementById("confirmaDesconectarServidor");
     if(b)b.addEventListener("click",function(){ apagarServidor(); fechaModal(); trocarAba("conversa"); elaFala("🗑️ Servidor desconectado deste aparelho. Continuo com os cérebros e canais locais.",true); });
   });
-  statusServidorHtml();
+  statusServidorHtml(); renderGuiaContas();
 }
 
 /* ============================================================
