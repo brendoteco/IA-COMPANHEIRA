@@ -1,7 +1,7 @@
 // Luna — servidor próprio (Cloudflare Worker, plano grátis)
 // Chaves ficam SÓ nos Secrets do Worker. Nunca coloque chave neste arquivo,
 // no GitHub, no chat ou na Luna. Veja README.md nesta pasta.
-const VERSAO_SERVIDOR = "2026-12-23-luna-servidor-2";
+const VERSAO_SERVIDOR = "2026-12-23-luna-servidor-3";
 const executadasMemoria = new Map(); // idempotência quando não há KV
 const limiteMemoria = new Map();
 
@@ -92,6 +92,7 @@ async function fetchJson(url, opcoes = {}, ms = 25000) {
 }
 function provedores(env) {
   return {
+    claude: !!env.ANTHROPIC_API_KEY,
     gemini: !!env.GEMINI_API_KEY,
     openrouter: !!env.OPENROUTER_API_KEY,
     groq: !!env.GROQ_API_KEY,
@@ -137,7 +138,7 @@ async function pensarOpenAI(url, chave, modelos, msgs) {
       const { dados } = await fetchJson(url, {
         method: "POST",
         headers: { "Content-Type": "application/json", ...(chave ? { Authorization: "Bearer " + chave } : {}) },
-        body: JSON.stringify({ model: modelo, messages: msgs, max_tokens: 700, temperature: 0.7 })
+        body: JSON.stringify({ model: modelo, messages: msgs, max_tokens: 1500, temperature: 0.7 })
       }, 25000);
       const txt = dados && dados.choices && dados.choices[0] && dados.choices[0].message && dados.choices[0].message.content;
       if (txt) return String(txt).trim();
@@ -146,6 +147,25 @@ async function pensarOpenAI(url, chave, modelos, msgs) {
   }
   throw ultimo || new Error("provedor não respondeu");
 }
+
+async function pensarClaude(env, msgs) {
+  const sistema = msgs.filter(m => m.role === "system").map(m => m.content).join("\n");
+  const mensagens = msgs.filter(m => m.role !== "system").map(m => ({
+    role: m.role === "assistant" ? "assistant" : "user",
+    content: String(m.content || "")
+  }));
+  if (!mensagens.length || mensagens[0].role !== "user") mensagens.unshift({ role: "user", content: "Oi" });
+  const modelo = env.ANTHROPIC_MODEL || "claude-sonnet-4-5";
+  const { dados } = await fetchJson("https://api.anthropic.com/v1/messages", {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "x-api-key": env.ANTHROPIC_API_KEY, "anthropic-version": "2023-06-01" },
+    body: JSON.stringify({ model: modelo, max_tokens: 1500, system: sistema || undefined, messages: mensagens })
+  }, 40000);
+  const txt = dados && Array.isArray(dados.content) ? dados.content.filter(b => b.type === "text").map(b => b.text).join("") : "";
+  if (!txt) throw new Error("Claude respondeu vazio");
+  return txt.trim();
+}
+
 async function pensarGemini(env, msgs) {
   const sistema = msgs.filter(m => m.role === "system").map(m => m.content).join("\n");
   const contents = msgs.filter(m => m.role !== "system").map(m => ({
@@ -156,7 +176,7 @@ async function pensarGemini(env, msgs) {
   const { dados } = await fetchJson("https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(modelo) + ":generateContent", {
     method: "POST",
     headers: { "Content-Type": "application/json", "x-goog-api-key": env.GEMINI_API_KEY },
-    body: JSON.stringify({ systemInstruction: sistema ? { parts: [{ text: sistema }] } : undefined, contents, generationConfig: { maxOutputTokens: 700, temperature: 0.7 } })
+    body: JSON.stringify({ systemInstruction: sistema ? { parts: [{ text: sistema }] } : undefined, contents, generationConfig: { maxOutputTokens: 1500, temperature: 0.7 } })
   }, 25000);
   const txt = dados && dados.candidates && dados.candidates[0] && dados.candidates[0].content &&
     (dados.candidates[0].content.parts || []).map(p => p.text || "").join("");
@@ -170,13 +190,14 @@ async function chat(env, corpo) {
     content: limpar(m && m.content).slice(0, 6000)
   })).filter(m => m.content);
   if (!msgs.length) throw Object.assign(new Error("sem mensagens"), { status: 400 });
-  const ordemPadrao = ["gemini", "openrouter", "groq", "huggingface", "personalizado", "llm7", "pollinations"];
+  const ordemPadrao = ["claude", "gemini", "openrouter", "groq", "huggingface", "personalizado", "llm7", "pollinations"];
   const ordem = String(env.AI_PROVIDER_ORDER || ordemPadrao.join(",")).split(",").map(s => s.trim()).filter(id => ordemPadrao.includes(id));
   const erros = [];
   for (const id of ordem) {
     try {
       let texto = "";
-      if (id === "gemini" && env.GEMINI_API_KEY) texto = await pensarGemini(env, msgs);
+      if (id === "claude" && env.ANTHROPIC_API_KEY) texto = await pensarClaude(env, msgs);
+      else if (id === "gemini" && env.GEMINI_API_KEY) texto = await pensarGemini(env, msgs);
       else if (id === "openrouter" && env.OPENROUTER_API_KEY)
         texto = await pensarOpenAI("https://openrouter.ai/api/v1/chat/completions", env.OPENROUTER_API_KEY,
           String(env.OPENROUTER_MODEL || "meta-llama/llama-3.3-70b-instruct:free,google/gemini-2.0-flash-exp:free").split(","), msgs);
