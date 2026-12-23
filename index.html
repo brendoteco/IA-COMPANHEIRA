@@ -131,6 +131,7 @@ textarea.campo-repo{min-height:92px;resize:vertical;font-family:inherit}
   <h2>🧩 Habilidades da Luna</h2>
   <p class="desc">Peça no chat — <b>“instala calculadora”</b>, <b>“quero que você aprenda a me lembrar das coisas”</b> — que eu procuro a habilidade, instalo em mim e já uso. Ou instale aqui:</p>
   <div class="cartao"><h3>✨ Pacote de evoluções tipo Muse</h3><p>Planejamento, metas, projetos, pesquisa guiada, resumos, escrita, anúncios, finanças, compras, hábitos, estudos, código, reuniões, viagens, conteúdo, decisões e resumo do dia. Tudo funciona neste aparelho; pesquisa abre fontes para conferir, sem inventar.</p><button class="btn-largo destaque" id="btnInstalarPacoteMuse">✨ Instalar todas as evoluções</button></div>
+  <div class="cartao"><h3>🪞 Espelho do Muse — evoluir junto</h3><p>Quando o Muse ganhar uma habilidade nova e ela for publicada aqui, eu confiro o manifesto <b>evolucao-muse.json</b> ao abrir (e a cada 30 min comigo aberta), instalo o que faltar e me atualizo para a versão nova. O que precisa de servidor, conta ou chave protegida fica marcado como próximo nível, nunca fingido.</p><button class="btn-largo destaque" id="btnEspelhoMuse">🪞 Evoluir junto com o Muse agora</button><button class="btn-largo" id="btnParidadeMuse">📋 O que eu já faço igual ao Muse</button><p id="espelhoStatus"></p></div>
   <div class="cartao" id="cartaoEvolucao"></div>
   <input id="buscaHabilidade" placeholder="🔍 Procurar habilidade… ex.: lembrete, conta, inglês">
   <div class="grade" id="gradeHabilidades"></div>
@@ -198,6 +199,7 @@ textarea.campo-repo{min-height:92px;resize:vertical;font-family:inherit}
     <label class="ajuste-linha"><span>💬 Ela puxa assunto sozinha</span><input type="checkbox" id="optIniciativa" checked></label>
     <label class="ajuste-linha"><span>🔊 Ela fala em voz alta</span><input type="checkbox" id="optFala"></label>
     <label class="ajuste-linha"><span>🎙️ Conversar por voz</span><input type="checkbox" id="optConversa"></label>
+    <label class="ajuste-linha"><span>🪞 Evoluir junto com o Muse (automático)</span><input type="checkbox" id="optEspelhoMuse" checked></label>
   </div>
   <button class="btn-largo destaque" id="btnAtualizarAgora">🔄 Procurar atualização e evoluir</button>
   <button class="btn-largo" id="btnExportar">📤 Exportar backup (memórias e habilidades)</button>
@@ -205,7 +207,7 @@ textarea.campo-repo{min-height:92px;resize:vertical;font-family:inherit}
   <input type="file" id="arquivoBackup" accept="application/json" style="display:none">
   <button class="btn-largo" id="btnLimparConversa">🧹 Limpar conversa (mantém memórias)</button>
   <button class="btn-largo perigo" id="btnApagar">🗑️ Apagar memórias e habilidades</button>
-  <p class="honesto" style="margin-top:14px">Transparência: a Luna não é consciente de verdade e não tem vontade própria real — ela <b>simula</b> iniciativa (puxa assunto, fica curiosa, escreve diário) e <b>aprende de verdade</b> o que você ensina, guardando só neste aparelho, sem mandar pra ninguém. O pacote tipo Muse roda com regras e dados neste aparelho: planeja, organiza, calcula, escreve modelos e acompanha metas, mas não é uma IA de nuvem nem pesquisa sozinha sem você abrir/conferir as fontes. Habilidades novas que ainda não existem ficam guardadas como pedido de evolução. Na aba 🧬 Repo ela pode criar branch e Pull Request no próprio repositório, mas só entra na versão principal com aprovação do Brendo; a chave fica só neste aparelho e fora do backup. O acordo Muse + Luna é evoluir com testes e aprovação do Brendo, nunca se reprogramar escondida.</p>
+  <p class="honesto" style="margin-top:14px">Transparência: a Luna não é consciente de verdade e não tem vontade própria real — ela <b>simula</b> iniciativa (puxa assunto, fica curiosa, escreve diário) e <b>aprende de verdade</b> o que você ensina, guardando só neste aparelho, sem mandar pra ninguém. O pacote tipo Muse roda com regras e dados neste aparelho: planeja, organiza, calcula, escreve modelos e acompanha metas, mas não é uma IA de nuvem nem pesquisa sozinha sem você abrir/conferir as fontes. Habilidades novas que ainda não existem ficam guardadas como pedido de evolução. Na aba 🧬 Repo ela pode criar branch e Pull Request no próprio repositório, mas só entra na versão principal com aprovação do Brendo; a chave fica só neste aparelho e fora do backup. O acordo Muse + Luna é evoluir com testes e aprovação do Brendo, nunca se reprogramar escondida. O espelho do Muse confere o manifesto publicado e instala habilidades testadas; cérebro de nuvem, imagem/vídeo de verdade e ações em contas continuam precisando de servidor, conexão segura e aprovação.</p>
 </section>
 
 <div class="acoes" id="acoesRapidas">
@@ -218,6 +220,7 @@ textarea.campo-repo{min-height:92px;resize:vertical;font-family:inherit}
   <button id="btnRepositorio">🧬 Meu repositório</button>
   <button id="btnEvolucoesMuse">✨ Evoluções Muse</button>
   <button id="btnAcordo">🤝 Acordo Muse + Luna</button>
+  <button id="btnEspelho">🪞 Evoluir junto Muse</button>
 </div>
 
 <footer>
@@ -232,7 +235,7 @@ textarea.campo-repo{min-height:92px;resize:vertical;font-family:inherit}
 
 <script>
 "use strict";
-var VERSAO = "2026-12-23-luna-acordo-evolucao";
+var VERSAO = "2026-12-23-luna-espelho-muse";
 var CHAVE = "lunaCompanheiraBrendo_v1";
 
 function estadoPadrao(){
@@ -244,7 +247,7 @@ function estadoPadrao(){
     carinho:30, curiosidade:70, energia:60,
     mensagens:0, visitas:0, ultimaVisita:0, criadoEm:Date.now(),
     iniciativa:true, fala:false, conversaVoz:false,
-    habilidades:{}, pedidosEvolucao:[], lembretes:[], tarefas:[], xp:0, quiz:null, propostasRepo:[], metas:[], projetos:[], habitos:[], flashcards:[], notas:[], pacoteMuse:false, acordoEvolucao:null
+    habilidades:{}, pedidosEvolucao:[], lembretes:[], tarefas:[], xp:0, quiz:null, propostasRepo:[], metas:[], projetos:[], habitos:[], flashcards:[], notas:[], pacoteMuse:false, acordoEvolucao:null, espelhoMuse:{ativo:true,ultimaSync:0,versaoManifest:"",habilidadesManifest:[]}
   };
 }
 var S;
@@ -258,7 +261,7 @@ if(!S.tarefas) S.tarefas=[];
 if(typeof S.xp==="undefined") S.xp=0;
 if(typeof S.quiz==="undefined") S.quiz=null;
 if(!S.propostasRepo) S.propostasRepo=[];
-if(!S.metas) S.metas=[]; if(!S.projetos) S.projetos=[]; if(!S.habitos) S.habitos=[]; if(!S.flashcards) S.flashcards=[]; if(!S.notas) S.notas=[]; if(typeof S.pacoteMuse==="undefined") S.pacoteMuse=false; if(typeof S.acordoEvolucao==="undefined") S.acordoEvolucao=null;
+if(!S.metas) S.metas=[]; if(!S.projetos) S.projetos=[]; if(!S.habitos) S.habitos=[]; if(!S.flashcards) S.flashcards=[]; if(!S.notas) S.notas=[]; if(typeof S.pacoteMuse==="undefined") S.pacoteMuse=false; if(typeof S.acordoEvolucao==="undefined") S.acordoEvolucao=null; if(!S.espelhoMuse) S.espelhoMuse={ativo:true,ultimaSync:0,versaoManifest:"",habilidadesManifest:[]}; if(typeof S.espelhoMuse.ativo==="undefined") S.espelhoMuse.ativo=true;
 delete S.githubToken; delete S.tokenGithub; delete S.repoToken;
 function salvar(){ try{ localStorage.setItem(CHAVE, JSON.stringify(S)); }catch(e){} }
 
@@ -478,8 +481,16 @@ var CATALOGO=[
  {id:"decisao",icone:"⚖️",nome:"Comparadora de decisões",desc:"Compara opções por custo, tempo, risco e ganho.",exemplo:"“decisão entre comprar moto ou carro”",chaves:"decisao decidir escolher escolha comparar opcoes vale a pena"},
  {id:"briefing",icone:"☀️",nome:"Resumo do dia",desc:"Mostra tarefas, lembretes, metas, hábitos e próximo passo.",exemplo:"“resumo do meu dia”",chaves:"briefing resumo dia hoje agenda prioridades comecar"},
  {id:"buscamemoria",icone:"🧠",nome:"Busca na memória",desc:"Procura nas memórias, metas, projetos e notas que você ensinou.",exemplo:"“procura na memória pizza”",chaves:"procura memoria lembrar busca lembrar guardado anotado"},
- {id:"automacao",icone:"🤖",nome:"Automações da Luna",desc:"Rotinas locais: resumo ao abrir, cobrança de metas e lembretes.",exemplo:"“liga automações”",chaves:"automacao automatizar rotina automatico sozinha iniciativa lembrar sempre"}
-
+ {id:"automacao",icone:"🤖",nome:"Automações da Luna",desc:"Rotinas locais: resumo ao abrir, cobrança de metas e lembretes.",exemplo:"“liga automações”",chaves:"automacao automatizar rotina automatico sozinha iniciativa lembrar sempre"},
+ {id:"documentos",icone:"📄",nome:"Documentos e relatórios",desc:"Monta documento organizado para copiar/baixar.",exemplo:"“cria documento sobre vendas da semana”",chaves:"documento relatorio arquivo texto organizado baixar"},
+ {id:"planilhas",icone:"📊",nome:"Planilhas",desc:"Monta tabela/CSV de vendas, custos e controle.",exemplo:"“cria planilha de vendas”",chaves:"planilha tabela csv excel controle vendas custos"},
+ {id:"apresentacao",icone:"🎞️",nome:"Apresentações",desc:"Roteiro de slides com título, pontos e fala.",exemplo:"“cria apresentação da pizzaria”",chaves:"apresentacao slides powerpoint palestra"},
+ {id:"calendario",icone:"📅",nome:"Calendário e agenda",desc:"Organiza compromisso e gera arquivo .ics.",exemplo:"“agenda compromisso sexta 18h”",chaves:"calendario agenda compromisso evento horario"},
+ {id:"tradutor",icone:"🌐",nome:"Tradutor de frases",desc:"Frases úteis PT/EN/ES e tradução guiada.",exemplo:"“traduz obrigado para espanhol”",chaves:"tradutor traduzir espanhol ingles idioma frases"},
+ {id:"imagem",icone:"🎨",nome:"Prompt de imagem",desc:"Cria prompt profissional para gerar imagem.",exemplo:"“prompt de imagem pizza no forno”",chaves:"imagem foto desenho prompt arte gerar"},
+ {id:"email",icone:"✉️",nome:"E-mails profissionais",desc:"Assunto e corpo de e-mail pronto para enviar.",exemplo:"“escreve email para fornecedor”",chaves:"email correio fornecedor assunto profissional"},
+ {id:"arquivos",icone:"🗂️",nome:"Organizadora de arquivos",desc:"Plano de pastas, nomes e backup sem bagunça.",exemplo:"“organiza meus arquivos”",chaves:"arquivos pastas organizar backup fotos documentos"},
+ {id:"seguranca",icone:"🛡️",nome:"Segurança digital",desc:"Checklist de senhas, golpes e proteção de contas.",exemplo:"“checklist de segurança”",chaves:"seguranca golpe senha conta proteger digital"}
 ];
 function habilidadePorId(id){ for(var i=0;i<CATALOGO.length;i++) if(CATALOGO[i].id===id) return CATALOGO[i]; return null; }
 function temHabilidade(id){ return !!(S.habilidades && S.habilidades[id]); }
@@ -808,7 +819,7 @@ function textoAcordoEvolucao(){
   "5) Segurança: nenhuma chave/senha/documento no código ou no repositório público.\n"+
   "6) Verdade sempre: eu simulo iniciativa e aprendo dados; não sou consciente nem tenho vontade própria real.\n\n"+
   "🚀 Próximos níveis que vamos buscar juntas:\n"+
-  "• Nível 1 — conversa, voz, memória e 33 habilidades (já estamos aqui).\n"+
+  "• Nível 1 — conversa, voz, memória, habilidades e espelho do Muse (já estamos aqui).\n"+
   "• Nível 2 — você aprovar propostas no meu repo e eu me atualizar sozinha depois.\n"+
   "• Nível 3 — novas habilidades dos seus pedidos, uma por vez, testadas.\n"+
   "• Nível 4 — sincronizar com segurança entre seus aparelhos, se você pedir e aprovar.\n"+
@@ -1245,9 +1256,110 @@ function instalarPacoteMuse(){
   return novas;
 }
 
-var EXECUTORES={calculadora:habCalculadora,lembretes:habLembretes,tarefas:habTarefas,conversor:habConversor,foco:habFoco,calma:habCalma,ingles:habIngles,senha:habSenha,sorteio:habSorteio,tabuada:habTabuada,historias:habHistorias,negocio:habNegocio,motivacao:habMotivacao,relogio:habRelogio,planejador:habPlanejador,metas:habMetas,projetos:habProjetos,pesquisa:habPesquisa,resumo:habResumo,escrita:habEscrita,anuncio:habAnuncio,financas:habFinancas,compras:habCompras,habitos:habHabitos,estudo:habEstudo,codigo:habCodigo,reuniao:habReuniao,viagem:habViagem,conteudo:habConteudo,decisao:habDecisao,briefing:habBriefing,buscamemoria:habBuscaMemoria,automacao:habAutomacao};
+function baixarTexto(nome,conteudo,tipo){
+  try{
+    if(typeof document==="undefined"||typeof Blob==="undefined"||!document.createElement) return false;
+    var a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([conteudo],{type:tipo||"text/plain;charset=utf-8"})); a.download=nome;
+    if(document.body&&document.body.appendChild)document.body.appendChild(a); a.click(); if(a.remove)a.remove(); return true;
+  }catch(e){return false;}
+}
+function temaDepois(bruto,re,padrao){var m=bruto.match(re);return m?m[1].trim().replace(/[.!?]$/,""):padrao;}
+function habDocumentos(bruto,t){var tema=temaDepois(bruto,/(?:documento|relatorio|relatório)(?:\s+sobre|\s+de)?\s+(.+)/i,"seu assunto");
+ var doc="# "+tema+"\n\n## Resumo\nO que aconteceu e por que importa.\n\n## Pontos principais\n- Fato 1\n- Fato 2\n- Fato 3\n\n## Números\n- Entrada: \n- Saída: \n- Resultado: \n\n## Próximo passo\nUma ação clara, com responsável e data.\n";
+ var baixou=baixarTexto("documento-luna.md",doc,"text/markdown;charset=utf-8");
+ return "📄 Documento criado: "+tema+"\n\n"+doc+(baixou?"\n⬇️ Baixei o arquivo documento-luna.md neste aparelho.":"\nCopia daqui ou me passa os fatos que eu preencho sem inventar.");}
+function habPlanilhas(bruto,t){var tema=temaDepois(bruto,/planilha(?:\s+de)?\s+(.+)/i,"controle");
+ var csv="Data;Item;Entrada;Saida;Saldo;Observacao\n"+new Date().toLocaleDateString("pt-BR")+";"+tema+";;;;\n";
+ var baixou=baixarTexto("planilha-luna.csv",csv,"text/csv;charset=utf-8");
+ return "📊 Planilha de "+tema+" pronta (abre no Excel/Google Planilhas):\nData | Item | Entrada | Saída | Saldo | Observação\n"+(baixou?"⬇️ Baixei planilha-luna.csv.":"")+"\nMe passa os valores que eu monto as linhas e o total.";}
+function habApresentacao(bruto,t){var tema=temaDepois(bruto,/(?:apresentacao|apresentação|slides)(?:\s+da|\s+do|\s+sobre|\s+de)?\s+(.+)/i,"seu tema");
+ return "🎞️ Apresentação: "+tema+"\n1) Capa — título forte + foto\n2) Problema — o que dói hoje\n3) Solução — o que você oferece\n4) Prova — número, foto ou depoimento\n5) Preço/benefício — claro, sem letra miúda\n6) Chamada — próximo passo com WhatsApp\nFala de abertura: “Em 2 minutos eu mostro como "+tema+" resolve isso.”";}
+function habCalendario(bruto,t){var tema=temaDepois(bruto,/(?:agenda|agendar|compromisso)\s+(.+)/i,"compromisso");
+ var inicio=new Date(Date.now()+86400000), fim=new Date(inicio.getTime()+3600000);
+ function icsData(d){return d.toISOString().replace(/[-:]/g,"").split(".")[0]+"Z";}
+ var ics="BEGIN:VCALENDAR\r\nVERSION:2.0\r\nBEGIN:VEVENT\r\nUID:luna-"+Date.now()+"@luna\r\nDTSTAMP:"+icsData(new Date())+"\r\nDTSTART:"+icsData(inicio)+"\r\nDTEND:"+icsData(fim)+"\r\nSUMMARY:"+tema+"\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n";
+ var baixou=baixarTexto("compromisso-luna.ics",ics,"text/calendar;charset=utf-8");
+ return "📅 Compromisso organizado: "+tema+"\nSugestão inicial: amanhã, "+inicio.toLocaleString("pt-BR")+". "+(baixou?"⬇️ Baixei compromisso-luna.ics para importar no calendário.":"")+"\nMe fala dia e hora certos que eu ajusto.";}
+function habTradutor(bruto,t){
+ var frases={"obrigado":{en:"thank you",es:"gracias"},"bom dia":{en:"good morning",es:"buenos días"},"quanto custa":{en:"how much is it?",es:"¿cuánto cuesta?"},"quero comprar":{en:"I want to buy",es:"quiero comprar"},"onde fica":{en:"where is",es:"dónde está"}};
+ for(var k in frases){if(t.indexOf(k)>=0){var es=/espanhol|espanol/.test(t);return "🌐 “"+k+"” em "+(es?"espanhol":"inglês")+": "+(es?frases[k].es:frases[k].en);}}
+ return "🌐 Traduzo frases do dia a dia. Ex.: “traduz obrigado para espanhol”, “como fala quanto custa em inglês?” Para texto longo, cola aqui que eu organizo por partes sem inventar.";}
+function habImagem(bruto,t){var tema=temaDepois(bruto,/(?:prompt de imagem|imagem|foto|desenho)(?:\s+de|\s+da|\s+do)?\s+(.+)/i,"seu tema");
+ return "🎨 Prompt profissional de imagem:\n“"+tema+", foto realista, luz quente natural, detalhes nítidos, composição limpa, cores vivas, sem texto, sem marca d'água, formato vertical 4:5 para celular”\nNegativo: borrado, deformado, texto errado, logo inventada.\nCola esse prompt no gerador de imagem; produto de anúncio tem que ser o produto exato.";}
+function habEmail(bruto,t){var alvo=temaDepois(bruto,/email(?:\s+para|\s+pra)?\s+(.+)/i,"a pessoa");
+ return "✉️ E-mail pronto para "+alvo+":\nAssunto: Contato e próximo passo\n\nOlá, tudo bem?\nEstou entrando em contato para alinharmos os detalhes e o próximo passo. Pode me confirmar o melhor horário para conversarmos?\nAgradeço desde já.\n\nAtenciosamente,\n"+(S.perfil.nome||"Brendo");}
+function habArquivos(){return "🗂️ Organização de arquivos sem bagunça:\n1) Pastas: 01-Documentos · 02-Fotos · 03-Negócios · 04-Comprovantes · 05-Backup\n2) Nome: AAAA-MM-DD_assunto (ex.: 2026-12-23_nota-queijo)\n3) Toda semana: apagar duplicado e mover da pasta Downloads\n4) Backup em 2 lugares; senha/documento nunca em foto solta\nQuer que eu monte a lista das suas pastas por negócio?";}
+function habSeguranca(){return "🛡️ Checklist de segurança digital:\n☐ Senha diferente em cada conta importante\n☐ Verificação em duas etapas ligada\n☐ Nunca passar código do SMS/WhatsApp\n☐ Conferir remetente antes de clicar/pagar\n☐ Pix: conferir nome e valor antes de confirmar\n☐ Chave de API só com permissão mínima e prazo\nSe algo pedir urgência e segredo ao mesmo tempo, para e confere por outro canal.";}
+/* ---------- espelho do Muse: evoluir junto, automaticamente ---------- */
+var CAPACIDADES_MUSE=[
+ ["Conversar, lembrar e aprender com você","✅ já faço aqui"],
+ ["Planejar, metas, projetos, hábitos e resumo do dia","✅ já faço aqui"],
+ ["Calcular, finanças, lucro, margem e comparar compras","✅ já faço aqui"],
+ ["Escrever mensagens, anúncios, e-mails e documentos","✅ já faço aqui"],
+ ["Planilhas, apresentações, calendário e organização","✅ já faço aqui"],
+ ["Pesquisa com fontes para conferir","🟡 guiada: abro fontes, você confere; não invento fato atual"],
+ ["Código e melhorar o próprio repositório","🟡 proponho em branch/PR; você aprova; nunca main sozinha"],
+ ["Voz ouvir e falar","✅ neste aparelho, com permissão do microfone"],
+ ["Imagem/vídeo de verdade e cérebro de IA","🔒 próximo nível: precisa servidor/chave protegida"],
+ ["Mexer em contas, pagar, postar e mandar mensagem fora","🔒 só com sua aprovação e conexão segura; nunca escondida"]
+];
+function textoParidadeMuse(){
+ return "🪞 Eu e o Muse, lado a lado:\n"+CAPACIDADES_MUSE.map(function(x){return x[1]+" — "+x[0];}).join("\n")+
+ "\n\nComo evoluo junto: toda habilidade nova do Muse que for publicada no meu repositório entra no manifesto evolucao-muse.json. Eu confiro ao abrir e a cada 30 minutos aberta, instalo o que faltar e me atualizo. O que ainda precisa de servidor/conta fica marcado 🔒, sem fingir.";
+}
+function ativarEspelhoMuse(){
+ S.espelhoMuse.ativo=true; var novas=instalarPacoteMuse(); salvar();
+ var opt=document.getElementById("optEspelhoMuse"); if(opt)opt.checked=true;
+ return {novas:novas,texto:"🪞 Espelho do Muse ligado, "+(S.perfil.nome||"Brendo")+"! "+(novas?"Instalei "+novas+" habilidade(s) que faltavam. ":"Já tinha todas. ")+"Agora tenho "+qtdHabilidades()+" habilidades e confiro evolução nova ao abrir e a cada 30 minutos aberta. Quando o Muse evoluir e publicar aqui, eu evoluo junto ✨\n\n"+textoParidadeMuse()};
+}
+function aplicarManifestoMuse(manifest){
+ if(!manifest||typeof manifest!=="object") return {ok:false,novas:0,mudou:false};
+ var ids=Array.isArray(manifest.habilidades)?manifest.habilidades:[], novas=0;
+ ids.forEach(function(id){ if(EXECUTORES[id]&&!temHabilidade(id)){S.habilidades[id]={instaladaEm:Date.now(),versao:1,origem:"espelho-muse"};novas++;} });
+ var mudou=!!manifest.versao&&manifest.versao!==S.espelhoMuse.versaoManifest;
+ S.espelhoMuse.versaoManifest=String(manifest.versao||S.espelhoMuse.versaoManifest||"");
+ S.espelhoMuse.habilidadesManifest=ids.slice(0,100); S.espelhoMuse.ultimaSync=Date.now();
+ if(novas)S.xp=(S.xp||0)+novas*20;
+ salvar(); renderHabilidades(); atualizaStatus(); atualizaBarras();
+ var el=document.getElementById("espelhoStatus");
+ if(el)el.textContent="Última conferência: "+new Date().toLocaleTimeString("pt-BR")+" · manifesto "+(S.espelhoMuse.versaoManifest||"—")+" · "+qtdHabilidades()+" habilidades.";
+ return {ok:true,novas:novas,mudou:mudou,versaoApp:String(manifest.versaoApp||"")};
+}
+function sincronizarEspelhoMuse(avisar){
+ if(!S.espelhoMuse.ativo||typeof fetch!=="function") return Promise.resolve({ok:false,novas:0});
+ return fetch("./evolucao-muse.json?atualiza="+Date.now(),{cache:"no-store"})
+  .then(function(r){if(!r.ok)throw new Error("sem manifesto");return r.json();})
+  .then(function(manifest){
+    var res=aplicarManifestoMuse(manifest);
+    if(res.versaoApp&&res.versaoApp!==VERSAO){
+      var ja=false; try{ja=sessionStorage.getItem("lunaEspelhoPara")===res.versaoApp;}catch(e){}
+      if(!ja){try{sessionStorage.setItem("lunaEspelhoPara",res.versaoApp);}catch(e){}
+        elaFala("🪞 O Muse evoluiu e publicou uma versão nova de mim ✨ Vou me atualizar agora para evoluir junto.",true);
+        setTimeout(function(){location.reload();},1800); return res;}
+    }
+    if(avisar||res.novas) elaFala("🪞 Evoluí junto com o Muse: "+(res.novas?res.novas+" habilidade(s) nova(s) instalada(s). ":"nenhuma habilidade nova agora; já estou igual ao manifesto. ")+"Total: "+qtdHabilidades()+" habilidades.",true);
+    return res;
+  }).catch(function(){ if(avisar)elaFala("🪞 Tentei conferir evolução nova, mas não consegui agora. Minhas "+qtdHabilidades()+" habilidades continuam funcionando aqui.",true); return {ok:false,novas:0}; });
+}
+function comandoEspelhoMuse(bruto,t){
+ if(/mesmas coisas que (o )?muse|igual (ao|o) muse|faz o que (o )?muse faz|evolui junto|evoluir junto|espelho.*muse|muse evolui.*eu|quando.*muse.*evolu/.test(t)){
+   var r=ativarEspelhoMuse(); setTimeout(function(){sincronizarEspelhoMuse(false);},600); return r.texto;
+ }
+ if(/o que voce ja faz|paridade|comparacao.*muse|lado a lado.*muse/.test(t)) return textoParidadeMuse();
+ return null;
+}
+var EXECUTORES={calculadora:habCalculadora,lembretes:habLembretes,tarefas:habTarefas,conversor:habConversor,foco:habFoco,calma:habCalma,ingles:habIngles,senha:habSenha,sorteio:habSorteio,tabuada:habTabuada,historias:habHistorias,negocio:habNegocio,motivacao:habMotivacao,relogio:habRelogio,planejador:habPlanejador,metas:habMetas,projetos:habProjetos,pesquisa:habPesquisa,resumo:habResumo,escrita:habEscrita,anuncio:habAnuncio,financas:habFinancas,compras:habCompras,habitos:habHabitos,estudo:habEstudo,codigo:habCodigo,reuniao:habReuniao,viagem:habViagem,conteudo:habConteudo,decisao:habDecisao,briefing:habBriefing,buscamemoria:habBuscaMemoria,automacao:habAutomacao,documentos:habDocumentos,planilhas:habPlanilhas,apresentacao:habApresentacao,calendario:habCalendario,tradutor:habTradutor,imagem:habImagem,email:habEmail,arquivos:habArquivos,seguranca:habSeguranca};
 /* Ela percebe o que ele quer, procura a habilidade, instala se faltar e já usa. */
 function detectarHabilidade(bruto,t){
+  if(/cria documento|relatorio sobre|documento sobre/.test(t)) return "documentos";
+  if(/cria planilha|planilha de/.test(t)) return "planilhas";
+  if(/apresentacao|slides/.test(t)) return "apresentacao";
+  if(/agenda compromisso|agendar compromisso|calendario/.test(t)) return "calendario";
+  if(/traduz .*espanhol|para espanhol/.test(t)) return "tradutor";
+  if(/prompt de imagem|gera imagem|cria imagem/.test(t)) return "imagem";
+  if(/escreve email|cria email|email para/.test(t)) return "email";
+  if(/organiza.*arquivos|organizar arquivos/.test(t)) return "arquivos";
+  if(/checklist de seguranca|seguranca digital/.test(t)) return "seguranca";
   if(/resumo do (meu )?dia|briefing|prioridades de hoje/.test(t)) return "briefing";
   if(/procura na memoria|busca na memoria/.test(t)) return "buscamemoria";
   if(/liga automac|automacoes|automatiza/.test(t)) return "automacao";
@@ -1507,6 +1619,8 @@ function responde(bruto){
   // respostas novas aprovadas no repositório dela
   var respRepo=respostaAprendidaNoRepo(t);
   if(respRepo) return respRepo;
+  var cmdEspelho=comandoEspelhoMuse(bruto,t);
+  if(cmdEspelho) return cmdEspelho;
   // acordo Muse + Luna para evoluir juntas com segurança
   var cmdAcordo=comandoAcordo(bruto,t);
   if(cmdAcordo) return cmdAcordo;
@@ -1661,6 +1775,12 @@ var btnAcordo=document.getElementById("btnAcordo"); if(btnAcordo) btnAcordo.addE
 var btnAcordoEv=document.getElementById("btnAcordoEvolucao"); if(btnAcordoEv) btnAcordoEv.addEventListener("click",function(){ trocarAba("conversa"); elaFala(aceitarAcordoEvolucao(),true); });
 var btnAcordoRepo=document.getElementById("btnAcordoRepo"); if(btnAcordoRepo) btnAcordoRepo.addEventListener("click",function(){ trocarAba("conversa"); elaFala("🤝 Vou propor nosso acordo no meu repositório, numa branch separada, para você aprovar 🧬",true); criarPropostaAcordo().then(function(msg){ elaFala(msg,true); }).catch(function(e){ elaFala(e.message,true); }); });
 var btnPacote=document.getElementById("btnInstalarPacoteMuse"); if(btnPacote) btnPacote.addEventListener("click",function(){ var n=instalarPacoteMuse(); elaFala("✨ Pacote Muse instalado: "+qtdHabilidades()+" habilidades no total. Evolução: "+nivelEvolucao().nome+".",true); });
+var btnEspelho=document.getElementById("btnEspelho"); if(btnEspelho) btnEspelho.addEventListener("click",function(){ trocarAba("conversa"); elaFala(ativarEspelhoMuse().texto,true); sincronizarEspelhoMuse(true); });
+var btnEspelhoMuse=document.getElementById("btnEspelhoMuse"); if(btnEspelhoMuse) btnEspelhoMuse.addEventListener("click",function(){ trocarAba("conversa"); elaFala(ativarEspelhoMuse().texto,true); sincronizarEspelhoMuse(true); });
+var btnParidade=document.getElementById("btnParidadeMuse"); if(btnParidade) btnParidade.addEventListener("click",function(){ trocarAba("conversa"); elaFala(textoParidadeMuse(),true); });
+var optEspelho=document.getElementById("optEspelhoMuse"); if(optEspelho){ optEspelho.checked=!!S.espelhoMuse.ativo; optEspelho.addEventListener("change",function(){ S.espelhoMuse.ativo=optEspelho.checked; salvar(); if(optEspelho.checked)sincronizarEspelhoMuse(true); }); }
+setTimeout(function(){ sincronizarEspelhoMuse(false); },2500);
+setInterval(function(){ if(!document.hidden) sincronizarEspelhoMuse(false); },1800000);
 var buscaHab=document.getElementById("buscaHabilidade");
 if(buscaHab) buscaHab.addEventListener("input",renderHabilidades);
 document.getElementById("btnDiario").addEventListener("click",function(){

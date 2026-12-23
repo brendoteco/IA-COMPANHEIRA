@@ -1,0 +1,67 @@
+{
+  "versao": "2026-12-23-espelho-muse-1",
+  "versaoApp": "2026-12-23-luna-espelho-muse",
+  "habilidades": [
+    "calculadora",
+    "lembretes",
+    "tarefas",
+    "conversor",
+    "foco",
+    "calma",
+    "ingles",
+    "senha",
+    "sorteio",
+    "tabuada",
+    "historias",
+    "negocio",
+    "motivacao",
+    "relogio",
+    "planejador",
+    "metas",
+    "projetos",
+    "pesquisa",
+    "resumo",
+    "escrita",
+    "anuncio",
+    "financas",
+    "compras",
+    "habitos",
+    "estudo",
+    "codigo",
+    "reuniao",
+    "viagem",
+    "conteudo",
+    "decisao",
+    "briefing",
+    "buscamemoria",
+    "automacao",
+    "documentos",
+    "planilhas",
+    "apresentacao",
+    "calendario",
+    "tradutor",
+    "imagem",
+    "email",
+    "arquivos",
+    "seguranca"
+  ],
+  "regra": "Muse publica habilidade testada aqui; Luna confere ao abrir e a cada 30 min aberta, instala e se atualiza. Servidor/conta/chave protegida nunca fingidos.",
+  "capacidades": [
+    {
+      "nome": "conversa memoria voz planejamento financas escrita documentos planilhas",
+      "estado": "local"
+    },
+    {
+      "nome": "pesquisa atual",
+      "estado": "guiada-fontes"
+    },
+    {
+      "nome": "repo proprio",
+      "estado": "branch-pr-aprovacao"
+    },
+    {
+      "nome": "cerebro nuvem imagem video contas pagamentos postagens",
+      "estado": "servidor-aprovacao"
+    }
+  ]
+}
