@@ -403,7 +403,7 @@ select.campo-repo{appearance:auto}
 
 <script>
 "use strict";
-var VERSAO = "2026-12-23-luna-servidor-contas";
+var VERSAO = "2026-12-23-luna-contas-ao-vivo";
 var CHAVE = "lunaCompanheiraBrendo_v1";
 
 function estadoPadrao(){
@@ -2263,7 +2263,14 @@ function habServidorContas(bruto,t){
     trocarAba("habilidades");
     return guiaServidorContas();
   }
-  if(/conta|canal|conectad/.test(t))return textoContasConectadas();
+  if(/conta|canal|conectad/.test(t)){
+    if(servidorConfigurado()){
+      testarServidor().then(function(){ elaFala(textoContasConectadas(),true); })
+        .catch(function(){ elaFala(textoContasConectadas()+"\n\n⚠️ Não consegui reler o servidor agora; a lista do servidor pode estar atrasada.",true); });
+      return "🔎 Conferindo suas contas no servidor agora…";
+    }
+    return textoContasConectadas();
+  }
   if(/testa|confere|status/.test(t)&&servidorConfigurado()){
     testarServidor().then(function(){ elaFala(resumoServidor()+"\n\n"+textoContasConectadas(),true); })
       .catch(function(e){ elaFala("🖥️ Testei o servidor e não respondeu direito: "+limparSegredos(e.message)+"\nConfere se o Worker tá publicado e se o segredo aqui é igual ao LUNA_PAIRING_SECRET dele. Não fingi conectado.",true); });
