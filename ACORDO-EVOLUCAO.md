@@ -23,6 +23,7 @@ Conversa e acordo de evolução da Luna, companheira do Brendo.
 - [ ] Nível 4: sincronização segura entre aparelhos, só com pedido e aprovação dele.
 - [x] Nível 5: cérebro de IA de nuvem grátis e sem chave exposta (Pollinations sem conta; reserva Puter opcional com login do Brendo).
 - [x] Nível 6: imagem de IA grátis sem chave; vídeo pelo Puter com aprovação; contas/ações preparadas e aprovadas pelo Brendo, sem senha na Luna.
+- [x] Nível 7: modo agente nas contas — plano numerado, aprovação por ação, Luna executa copiar/abrir destino preenchido, permissões revogáveis, fila, parar e histórico; enviar/postar/pagar é botão final do Brendo no site oficial.
 
 ## Espelho do Muse (23/12)
 - Luna confere `evolucao-muse.json` ao abrir e a cada 30 min aberta, instala habilidades testadas que faltarem e se atualiza para a versão publicada.
