@@ -428,6 +428,8 @@ footer{order:4;padding:6px 14px 8px;background:transparent}
 
 <footer id="rodapeChat">
   <div class="linha">
+    <button class="icone" id="btnAnexo" type="button" title="Enviar foto, vídeo ou arquivo" aria-label="Enviar foto, vídeo ou arquivo">📎</button>
+    <input type="file" id="anexoLuna" accept="image/*,video/*,.txt,.md,.csv,.json,.pdf" style="display:none">
     <button class="icone" id="btnVoz" type="button" title="Falar por voz" aria-label="Falar por voz" aria-pressed="false">🎙️</button>
     <textarea id="texto" rows="1" placeholder="Mensagem para a Luna…" autocomplete="off" autocapitalize="sentences" enterkeyhint="send" aria-label="Mensagem para a Luna"></textarea>
     <button class="icone" id="enviar" type="button" disabled>Enviar</button>
@@ -438,7 +440,7 @@ footer{order:4;padding:6px 14px 8px;background:transparent}
 
 <script>
 "use strict";
-var VERSAO = "2026-12-23-luna-cerebro-claude";
+var VERSAO = "2026-12-24-luna-anexo";
 var CHAVE = "lunaCompanheiraBrendo_v1";
 
 function estadoPadrao(){
@@ -3772,6 +3774,27 @@ function carregarScriptLuna(src){
 function lerArquivoLuna(arquivo){
   if(!arquivo) return Promise.reject(new Error("escolhe um arquivo primeiro"));
   var nome=arquivo.name||"arquivo", tipo=arquivo.type||"";
+  if(/video\//.test(tipo)){
+    return new Promise(function(resolve,reject){
+      var url=URL.createObjectURL(arquivo), v=document.createElement("video");
+      v.muted=true; v.playsInline=true; v.preload="metadata"; v.src=url;
+      v.onloadedmetadata=function(){ v.currentTime=Math.min(1,(v.duration||2)/2); };
+      v.onseeked=function(){
+        try{
+          var c=document.createElement("canvas"); c.width=v.videoWidth||720; c.height=v.videoHeight||1280;
+          c.getContext("2d").drawImage(v,0,0,c.width,c.height);
+          var dur=Math.round(v.duration||0); URL.revokeObjectURL(url);
+          c.toBlob(function(blob){
+            if(!blob){ resolve("🎬 Recebi o vídeo “"+nome+"” ("+dur+"s). Não consegui tirar uma foto dele aqui, mas ele ficou comigo nesta conversa."); return; }
+            lerArquivoLuna(new File([blob],"quadro-do-video.jpg",{type:"image/jpeg"})).then(function(msg){
+              resolve("🎬 Recebi o vídeo “"+nome+"” ("+dur+"s). Tirei uma foto do meio dele e li:\n\n"+msg);
+            }).catch(function(){ resolve("🎬 Recebi o vídeo “"+nome+"” ("+dur+"s). Vi a imagem dele, mas não achei texto legível no quadro. Me fala o que você quer que eu faça com ele."); });
+          },"image/jpeg",0.85);
+        }catch(e){ reject(e); }
+      };
+      v.onerror=function(){ URL.revokeObjectURL(url); reject(new Error("não consegui abrir esse vídeo aqui")); };
+    });
+  }
   if(/image\//.test(tipo)){
     return carregarScriptLuna("https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js").then(function(){
       if(!window.Tesseract) throw new Error("OCR não abriu");
@@ -5781,6 +5804,15 @@ document.getElementById("btnRepoAtualizarPropostas").addEventListener("click",fu
   }).catch(function(e){ elaFala(e.message,true); });
 });
 
+document.getElementById("btnAnexo").addEventListener("click",function(){ document.getElementById("anexoLuna").click(); });
+document.getElementById("anexoLuna").addEventListener("change",function(){
+  var arq=this.files&&this.files[0]; this.value="";
+  if(!arq)return;
+  desenhaMsg("eu","📎 "+arq.name);
+  elaFala("📂 Recebi, lendo agora… foto e vídeo podem demorar um pouquinho.",true);
+  lerArquivoLuna(arq).then(function(msg){ elaFala(msg,true); })
+   .catch(function(e){ elaFala("📂 Não consegui ler: "+e.message,true); });
+});
 document.getElementById("btnVoz").addEventListener("click",function(){
   ligarVoz(true);
   ouvir();
